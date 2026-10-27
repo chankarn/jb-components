@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
-import { ciTheme, ciThemeCss, parseHex, toHex, DEFAULT_DECOR, DEFAULT_SECONDARY } from '@/lib/ci-theme';
-import { chartThemeCss } from '@/lib/chart-palette';
+import { DEFAULT_DECOR, DEFAULT_SECONDARY } from '@/lib/ci-theme';
+import { ciStyleCss, type CiState } from '@/lib/ci-css';
 import { STATE_KEY } from '@/lib/ci-script';
 
 export { CI_INIT_SCRIPT, CSS_KEY, STATE_KEY, STYLE_ID } from '@/lib/ci-script';
@@ -10,31 +10,14 @@ export { CI_INIT_SCRIPT, CSS_KEY, STATE_KEY, STYLE_ID } from '@/lib/ci-script';
  *
  * - เก็บที่เดียว: `useCiState()` อ่าน · `setCiState()` แก้ · จำใน localStorage · แท็บอื่นเปลี่ยนก็ตามด้วย (storage event)
  * - ตัวทาสีจริงคือ <CiThemeApplier/> ที่ root layout — ไม่ผูกกับหน้าไหน จึงเลือกสีหน้าหลักแล้วไปหน้า dashboard ได้สีเดียวกัน
- * - `ciStyleCss()` เป็นฟังก์ชันล้วน (ทดสอบได้) · ผลลัพธ์ถูกเก็บไว้ใน localStorage อีกที (`CSS_KEY`) ให้สคริปต์ใน <head>
+ * - `ciStyleCss()` อยู่ใน `ci-css.ts` (ฟังก์ชันล้วน ไม่พึ่ง React — server component import ได้ · ที่นี่ re-export ให้เหมือนเดิม) · ผลลัพธ์ถูกเก็บไว้ใน localStorage อีกที (`CSS_KEY`) ให้สคริปต์ใน <head>
  *   (`CI_INIT_SCRIPT`) ทาก่อน React โหลด ไม่เห็นสีตั้งต้นกระพริบทุกครั้งที่เปิดหน้า
  */
-export type CiState = {
-  /** ลำดับ = บทบาท: หลัก → รอง → ตกแต่ง (สีที่ 4 ขึ้นไปสำรอง) */
-  colors: string[];
-  /** ปรับโทนสีรอง/ตกแต่ง/พื้นหลังให้เข้ากับสีหลัก */
-  harmonize: boolean;
-  /** false = ใช้สีตั้งต้นของระบบ (globals.css) */
-  active: boolean;
-};
+export type { CiState };
+export { ciStyleCss };
 
 export const DEFAULT_COLORS = ['#FF0000', DEFAULT_SECONDARY, DEFAULT_DECOR];
 export const DEFAULT_CI: CiState = { colors: DEFAULT_COLORS, harmonize: true, active: false };
-
-const valid = (s: string | undefined) => !!s && parseHex(s) !== null;
-const norm = (s: string) => toHex(parseHex(s)!);
-
-/** CSS ที่ทับตัวแปรสีทั้งหมด (แบรนด์ + สีกราฟ) · null = ไม่ต้องทาอะไร (ปิดอยู่ หรือสีหลักยังพิมพ์ไม่ครบ) */
-export function ciStyleCss(s: CiState): string | null {
-  if (!s.active || !valid(s.colors[0])) return null;
-  const [primary, secondary, decor] = s.colors.slice(0, 3).map((c) => (valid(c) ? norm(c) : undefined));
-  const theme = ciTheme({ primary: primary!, secondary, decor, harmonize: s.harmonize });
-  return `${ciThemeCss(theme)}\n${chartThemeCss({ primary: primary!, secondary: theme.info.secondary, decor: theme.info.decor })}`;
-}
 
 // ── store ────────────────────────────────────────────────────────────────
 let state: CiState = DEFAULT_CI;

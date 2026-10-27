@@ -10,4 +10,4 @@
 - [สื่อและการเคลื่อนไหว](./05-media.md) — MediaLightbox, Carousel, Marquee, BlobArt
 - [กราฟและแดชบอร์ด](./06-charts.md) — ChartCard, TrendChart, BarsChart, DonutChart, Heatmap, CalendarHeatmap, KpiCard, Sparkline, RankList, theme
 - [บล็อกหน้าบ้าน (landing/marketing)](./07-blocks.md) — Reveal, SiteNav, Hero, Sections, Closing
-- [ฟังก์ชันช่วย (lib)](./08-lib.md) — utils, motion-fx, platform, toast-store, ci-theme, ci-store, chart-palette, chart-math, calendar, media, tags, file-drop, placement
+- [ฟังก์ชันช่วย (lib)](./08-lib.md) — utils, motion-fx, platform, toast-store, ci-theme, ci-css, ci-store, chart-palette, chart-math, calendar, media, tags, file-drop, placement

@@ -332,18 +332,43 @@ type CiInput = { primary: string; secondary?: string; decor?: string; harmonize?
 ชนิด: `"#00B295"`
 
 
-## `@/lib/ci-store`
+## `@/lib/ci-css`
 
 ```ts
-import { ciStyleCss, hydrateCi, setCiState, CI_INIT_SCRIPT, CSS_KEY, STATE_KEY, STYLE_ID, CiState, DEFAULT_COLORS, DEFAULT_CI, resetCi, useCiState } from '@/lib/ci-store';
+import { ciStyleCss, CiState } from '@/lib/ci-css';
 ```
 
 ### ฟังก์ชัน `ciStyleCss`
 
 CSS ที่ทับตัวแปรสีทั้งหมด (แบรนด์ + สีกราฟ) · null = ไม่ต้องทาอะไร (ปิดอยู่ หรือสีหลักยังพิมพ์ไม่ครบ)
 
+ฟังก์ชันล้วน ไม่พึ่ง React — import จาก server component (root layout) ได้ ใช้ไฟล์นี้ ไม่ใช่ `ci-store`
+(ci-store ใช้ hook จึงใช้ได้เฉพาะฝั่ง client)
+
 ```ts
 ciStyleCss(s: CiState) => string | null
+```
+
+### type `CiState`
+
+สถานะสี CI ระดับทั้งแอป (หลายหน้า/หลายแท็บใช้ร่วมกัน) — ดู `ci-store.ts`
+
+```ts
+type CiState = {
+  /** ลำดับ = บทบาท: หลัก → รอง → ตกแต่ง (สีที่ 4 ขึ้นไปสำรอง) */
+  colors: string[];
+  /** ปรับโทนสีรอง/ตกแต่ง/พื้นหลังให้เข้ากับสีหลัก */
+  harmonize: boolean;
+  /** false = ใช้สีตั้งต้นของระบบ (globals.css) */
+  active: boolean;
+};
+```
+
+
+## `@/lib/ci-store`
+
+```ts
+import { hydrateCi, setCiState, CI_INIT_SCRIPT, CSS_KEY, STATE_KEY, STYLE_ID, CiState, ciStyleCss, DEFAULT_COLORS, DEFAULT_CI, resetCi, useCiState } from '@/lib/ci-store';
 ```
 
 ### ฟังก์ชัน `hydrateCi`
@@ -381,24 +406,15 @@ setCiState(patch: Partial<CiState>) => void
 
 ชนิด: `"ci-theme"`
 
-### type `CiState`
+### ฟังก์ชัน `ciStyleCss` (มาจาก ci-css.ts)
 
-สถานะสี CI ระดับทั้งแอป (หลายหน้า/หลายแท็บใช้ร่วมกัน)
+CSS ที่ทับตัวแปรสีทั้งหมด (แบรนด์ + สีกราฟ) · null = ไม่ต้องทาอะไร (ปิดอยู่ หรือสีหลักยังพิมพ์ไม่ครบ)
 
-- เก็บที่เดียว: `useCiState()` อ่าน · `setCiState()` แก้ · จำใน localStorage · แท็บอื่นเปลี่ยนก็ตามด้วย (storage event)
-- ตัวทาสีจริงคือ <CiThemeApplier/> ที่ root layout — ไม่ผูกกับหน้าไหน จึงเลือกสีหน้าหลักแล้วไปหน้า dashboard ได้สีเดียวกัน
-- `ciStyleCss()` เป็นฟังก์ชันล้วน (ทดสอบได้) · ผลลัพธ์ถูกเก็บไว้ใน localStorage อีกที (`CSS_KEY`) ให้สคริปต์ใน <head>
-  (`CI_INIT_SCRIPT`) ทาก่อน React โหลด ไม่เห็นสีตั้งต้นกระพริบทุกครั้งที่เปิดหน้า
+ฟังก์ชันล้วน ไม่พึ่ง React — import จาก server component (root layout) ได้ ใช้ไฟล์นี้ ไม่ใช่ `ci-store`
+(ci-store ใช้ hook จึงใช้ได้เฉพาะฝั่ง client)
 
 ```ts
-type CiState = {
-  /** ลำดับ = บทบาท: หลัก → รอง → ตกแต่ง (สีที่ 4 ขึ้นไปสำรอง) */
-  colors: string[];
-  /** ปรับโทนสีรอง/ตกแต่ง/พื้นหลังให้เข้ากับสีหลัก */
-  harmonize: boolean;
-  /** false = ใช้สีตั้งต้นของระบบ (globals.css) */
-  active: boolean;
-};
+ciStyleCss(s: CiState) => string | null
 ```
 
 ### `DEFAULT_COLORS`

@@ -84,11 +84,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
 ```tsx
 // src/lib/brand.ts
-import { ciStyleCss } from '@/lib/ci-store';
+import { ciStyleCss } from '@/lib/ci-css';
 
 /** สีแบรนด์: [สีหลัก, สีรอง, สีตกแต่ง] — สีรอง/ตกแต่งไม่ใส่ก็ได้ · harmonize = ปรับสีรองให้เข้ากับสีหลัก */
 export const BRAND_CSS = ciStyleCss({ colors: ['#0057B8', '#F5A623', '#00B295'], harmonize: true, active: true }) ?? '';
 ```
+
+> import จาก `@/lib/ci-css` (ไม่ใช่ `ci-store`): `brand.ts` ถูก import จาก root layout ซึ่งเป็น server component ส่วน `ci-store` ใช้ React hook จึงใช้ได้เฉพาะฝั่ง client — ถ้า import ผิด `next build` จะพัง
 
 อยากเห็นผลก่อนตัดสินใจ: เปิด Gallery ของคลังนี้ (`npm run dev` → `/`) แล้วลองสีในแผง "สี CI" ด้านบน — เห็นทุกคอมโพเนนต์เปลี่ยนตาม
 

@@ -167,7 +167,7 @@ import ทั้งหมดจาก `@/components/blocks` · ลำดับ�
 | ขนาดไฟล์ "2.4 MB" | `formatBytes` | `@/lib/file-drop` |
 | ข้อความปุ่มลัดตามระบบ (⌘K / Ctrl+K) | `useShortcutLabel('mod+K')`, `<Kbd keys="mod+K" />` | `c/Kbd` |
 | ข้อความแปล | `useT()` (client) · `getT()` (server) | `@/lib/i18n/client` · `@/lib/i18n/server` |
-| สีแบรนด์ตามโปรเจกต์ | `ciStyleCss({ colors })` | `@/lib/ci-store` ([02-setup](./02-setup.md#4-สีแบรนด์-ci-ของโปรเจกต์)) |
+| สีแบรนด์ตามโปรเจกต์ | `ciStyleCss({ colors })` | `@/lib/ci-css` ([02-setup](./02-setup.md#4-สีแบรนด์-ci-ของโปรเจกต์)) |
 | สีของซีรีส์กราฟ (ใช้ใน UI ที่ทำเอง) | `seriesColor(slot)` หรือคลาส `bg-[rgb(var(--chart-1))]` | `@/components/charts` |
 
 ---

@@ -70,6 +70,7 @@
 - `page.tsx` ควรเป็น server component (ใส่ `metadata`, ดึงข้อมูล) แล้ว render client component ที่ทำ UI
 - `useSearchParams()` ใน client component → ห่อด้วย `<Suspense>` ใน page (ไม่งั้น build พัง)
 - `toast`/`confirmDialog` เรียกได้จาก client เท่านั้น
+- สีแบรนด์ใน server component (root layout): import `ciStyleCss` จาก `@/lib/ci-css` ไม่ใช่ `@/lib/ci-store` (ตัวหลังใช้ hook ฝั่ง client)
 - ใช้ได้ใน server: `Card`, `Chip`, `Field`/`Input` (ไม่มี handler), `getT()`, `getLang()`
 
 ## Hydration

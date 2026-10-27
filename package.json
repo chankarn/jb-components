@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "docs:api": "node scripts/gen-api-docs.mjs",
-    "docs:check": "node scripts/check-doc-examples.mjs"
+    "docs:check": "node scripts/check-doc-examples.mjs",
+    "kit:check": "node scripts/check-kit.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
