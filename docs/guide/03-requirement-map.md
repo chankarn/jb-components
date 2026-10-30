@@ -89,6 +89,20 @@
 | กล่องหมายเหตุ/คำเตือน/เคล็ดลับในหน้า | `InfoNote` | `c/admin/kit` | `tone`: info tip success warn danger |
 | การ์ดทั่วไป | `Card` | `c/ui` | |
 
+## 4.1 ปฏิทิน / ตารางนัด / จองทรัพยากร
+
+import จาก `@/components/Scheduler` · วิธีใช้ [components/scheduler.md](./components/scheduler.md)
+
+| requirement | ใช้ | หมายเหตุ |
+|---|---|---|
+| ปฏิทินรายสัปดาห์, ตารางนัด, ตารางเรียน/ตารางสอน/ตารางเวร 7 วัน | `CalendarWeek` | ลากย้าย/ปรับเวลา/ลากสร้าง · ใส่ `resources` เพื่อใช้สีตามทรัพยากร |
+| คิวหมอ/ทันตแพทย์ · คิวช่างทำผม/สปา · จองห้องวันเดียว เทียบกันเป็นคอลัมน์ | `ResourceDay` | คอลัมน์ละทรัพยากร · ลากข้ามคอลัมน์ได้ |
+| จองห้อง: ช่วงปิด/วันหยุด จองไม่ได้ · ช่วงที่ผ่านไปแล้ว · ป้ายช่วงว่าง · หัวคอลัมน์ติดป้าย · สีห้องเอง · สัปดาห์จันทร์–ศุกร์ · เลือกช่องด้วยคีย์บอร์ด | `blocked` `blockPast` `freeLabels` `renderHeader` `Resource.color` `hiddenWeekdays` | ของ `ResourceDay` / `CalendarWeek` | รายละเอียดใน [components/scheduler.md](./components/scheduler.md) |
+| ทรัพยากรเยอะ, ดูภาพรวมทั้งวันแนวนอน (Gantt รายวัน) · จ่ายงานช่าง/รถ · ห้องประชุมทั้งตึก | `ResourceTimeline` | แถบ "ใช้งาน x%" ต่อทรัพยากร · แถวสูงตามจำนวนที่ทับกัน |
+| แถบหัวปฏิทิน ‹ วันนี้ › + ชื่อช่วง + สลับมุมมอง | `CalendarHeader` + `weekTitle`/`dayTitle` + `SegmentedControl` | |
+| เลือกวันเดียว/ช่วงวันที่ในฟอร์ม | `DatePicker` / `DateRangePicker` | ไม่ใช่ปฏิทินนัด |
+| ปฏิทินรายเดือน (month grid) | **ยังไม่มี** → สร้างใหม่โดยใช้ `monthGrid()` จาก `@/lib/calendar` | |
+
 ## 5. กราฟ / แดชบอร์ด
 
 กราฟทุกตัววางใน `ChartCard` (หัวข้อ + ปุ่มสลับเป็นตาราง + loading/empty) · import จาก `@/components/charts`

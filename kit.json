@@ -115,6 +115,7 @@
     "ProgressRing",
     "SegmentedControl",
     "Select",
+    "Scheduler (CalendarWeek, ResourceDay, ResourceTimeline, CalendarHeader, weekTitle, dayTitle)",
     "ShareButtons",
     "Slider",
     "StatusBadge",
@@ -146,7 +147,8 @@
     "Stored and API dates are ISO Gregorian (YYYY-MM-DD); DatePicker value is a string, empty = ''; NumberInput empty = null; Combobox empty = null; DataTable rows need a numeric id (docs/guide/05-rules.md \"ฟอร์มและข้อมูล\").",
     "List filters, search and page live in the URL (useSearchParams + router.replace), reset page on filter change; confirmDialog before delete; keep pure logic in .ts files for vitest (docs/guide/05-rules.md \"ฟอร์มและข้อมูล\").",
     "Shortcuts are written 'mod+K' (never ctrlKey||metaKey or a hard-coded \"Ctrl+K\"); icon-only buttons need aria-label; no 375px horizontal scroll; min-h-dvh not min-h-screen (docs/guide/05-rules.md).",
-    "Server components (the root layout, brand.ts) import ciStyleCss from @/lib/ci-css, never from @/lib/ci-store (a client module; next build fails) (docs/guide/05-rules.md \"Server / Client component\")."
+    "Server components (the root layout, brand.ts) import ciStyleCss from @/lib/ci-css, never from @/lib/ci-store (a client module; next build fails) (docs/guide/05-rules.md \"Server / Client component\").",
+    "Calendars, appointment books and room/resource booking grids (day columns per resource, 7-day week, horizontal timeline) use Scheduler (CalendarWeek, ResourceDay, ResourceTimeline, CalendarHeader) with time logic from @/lib/schedule; do not hand-write a time grid (docs/guide/03-requirement-map.md 4.1, docs/guide/components/scheduler.md)."
   ],
   "exclude": [
     "__tests__",

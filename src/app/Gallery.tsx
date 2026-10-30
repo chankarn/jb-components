@@ -21,6 +21,7 @@ import { toast, confirmDialog } from '@/components/feedback';
 import { DataTable, Toolbar, FilterSelect, Pagination, Dialog, Drawer, SectionCard, StatCard, AdminPageHeader, InfoNote } from '@/components/admin/kit';
 import { RowMenu } from '@/components/admin/RowMenu';
 import { Pencil, Trash2 } from 'lucide-react';
+import { SchedulerApp } from './scheduler/SchedulerApp';
 import { BlobArt, LoginBackdrop, LoginPattern, AdminLoginBackdrop, HeroPattern } from '@/components/BlobArt';
 import { ImagePicker } from '@/components/admin/ImagePicker';
 import { OtpInput } from '@/components/OtpInput';
@@ -995,6 +996,10 @@ export function Gallery() {
           <ImagePicker value={img} onChange={setImg} upload={async (f) => URL.createObjectURL(f)} resolveUrl={(v) => v} />
           <ImagePicker value={null} onChange={() => {}} size="sm" label="แนบรูป" upload={async () => { throw new Error('อัปโหลดไม่สำเร็จ (ตัวอย่าง error)'); }} resolveUrl={(v) => v} />
         </div>
+      </Section>
+
+      <Section title="Scheduler: CalendarWeek · ResourceDay · ResourceTimeline">
+        <SchedulerApp embedded />
       </Section>
 
       <Section title="BlobArt: Backdrops / Patterns">

@@ -28,6 +28,7 @@
 | `/demo/login` → `/demo` | `src/app/demo/**` | แอปหลังบ้านครบ flow: login · AppShell · แดชบอร์ด · รายการ (ตัวกรองใน URL) · ฟอร์มเพิ่ม/แก้ไข · ⌘K |
 | `/landing` | `src/app/landing/LandingPage.tsx` | เว็บหน้าบ้านที่ประกอบจากบล็อก |
 | `/dashboard` | `src/app/dashboard/DashboardDemo.tsx` | กราฟทุกแบบ + KPI |
+| `/scheduler` | `src/app/scheduler/**` | ปฏิทินนัด/จองทรัพยากรเต็มจอ 5 ประเภทงาน (คลินิก ช่าง ร้านเสริมสวย ห้องประชุม ตารางสอน) |
 
 บัญชีทดลองของ `/demo`: `demo@jb.dev` / `demo1234` (ข้อมูลจำลองใน localStorage)
 

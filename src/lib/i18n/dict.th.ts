@@ -797,6 +797,20 @@ export const th = {
   'admin.pre.not_passed': 'ยังไม่ผ่าน {n}',
   'admin.pre.must_pass': 'ต้องสอบผ่านก่อนจึงเรียนขั้นถัดไปได้',
   'admin.pre.note': 'เงื่อนไขคือ "สอบผ่าน" (ผลยังไม่หมดอายุ) ไม่ใช่แค่เรียนจบ · ผู้เรียนที่ยังไม่ผ่าน Step ก่อนหน้าจะเห็นคอร์สถูกล็อก · แก้ไข Prerequisite ทำใน wizard ขั้นที่ 2 เท่านั้น',
+  'sched.today': 'วันนี้',
+  'sched.prev': 'ก่อนหน้า',
+  'sched.next': 'ถัดไป',
+  'sched.hint': 'ลูกศรเลื่อนเวลา · Shift+ลูกศรปรับความยาว · Enter เปิด',
+  'sched.moved': 'ย้ายไป {when}',
+  'sched.events': '{n} นัด',
+  'sched.booked': 'ใช้งาน {p}%',
+  'sched.now': 'ตอนนี้',
+  'sched.new': 'เพิ่มนัดหมาย',
+  'sched.locked': 'ล็อกไว้',
+  'sched.free': 'ว่าง {when}',
+  'sched.blocked': 'จองไม่ได้',
+  'sched.slot': 'ลูกศรเลือกช่อง · Enter สร้าง',
+  'sched.slotAt': '{name} {when}',
 } as const;
 
 export type DictKey = keyof typeof th;

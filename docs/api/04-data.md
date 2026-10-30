@@ -507,3 +507,159 @@ import { ShareButtons } from '@/components/ShareButtons';
 | `url` | `string` |  |  |
 | `className` | `string` |  |  |
 
+
+## `@/components/Scheduler`
+
+```ts
+import { CalendarWeek, ResourceDay, ResourceTimeline, weekTitle, dayTitle, CalendarHeader, Blocked, Resource, SchedEvent, EventChange } from '@/components/Scheduler';
+```
+
+### `CalendarWeek`
+
+CalendarWeek: ปฏิทินรายสัปดาห์ (7 วัน × ชั่วโมง)
+- event ที่เวลาทับกันแบ่งช่องเอง (ตัวที่ข้างขวาว่างขยายกว้าง) · event ข้ามวันถูกตัดเป็นชิ้นต่อวัน
+- ลากย้าย (ข้ามวันได้) · ลากขอบล่างปรับเวลาจบ · ลากบนช่องว่างเพื่อสร้าง · ระหว่างลาก event อื่นหลบให้แบบสด + ป้ายเวลา
+- เส้น "ตอนนี้" มีจุดเต้น · เปิดมาเลื่อนไปที่เวลาปัจจุบัน · วันนี้/เสาร์อาทิตย์/นอกเวลาทำการมีพื้นต่างกัน
+- คีย์บอร์ด: Tab ไปที่ event · ↑↓ เลื่อนเวลา · Shift+↑↓ ปรับความยาว · ←→ ย้ายวัน · Enter เปิด
+- จอแคบเลื่อนแนวนอนได้ (คอลัมน์ไม่แคบกว่า `minColumnWidth`) · หัววันและคอลัมน์เวลาติดขอบ
+
+
+| prop | ชนิด | ค่าตั้งต้น | คำอธิบาย |
+|---|---|---|---|
+| `events` **(จำเป็น)** | `SchedEvent[]` |  |  |
+| `startHour` | `number` |  | ชั่วโมงแรก/สุดท้ายที่แสดง (ค่าตั้งต้น 7–21) |
+| `endHour` | `number` |  |  |
+| `step` | `number` |  | ช่วงนาทีที่ลาก/ปรับได้ (ค่าตั้งต้น 15) |
+| `businessHours` | `false \| [number, number]` |  | เวลาทำการ [เริ่ม, จบ] — นอกช่วงเป็นพื้นลายจาง · false = ไม่แสดง |
+| `onEventClick` | `((ev: SchedEvent) => void)` |  | กดที่ event (หรือ Enter ตอนโฟกัส) |
+| `onEventChange` | `((ev: SchedEvent, next: EventChange) => void)` |  | มีค่า = ลากย้าย/ลากขอบปรับเวลา/คีย์บอร์ดได้ · ฝั่งที่ใช้ต้องอัปเดต events เอง (ไม่อัปเดต = เด้งกลับที่เดิม) |
+| `onCreate` | `((slot: EventChange) => void)` |  | มีค่า = กด/ลากบนช่องว่างเพื่อสร้าง (กดเฉยๆ ได้ช่วง 1 ชั่วโมง) |
+| `renderEvent` | `((ev: SchedEvent, info: { start: number; end: number; compact: boolean; }) => ReactNode)` |  | วาดเนื้อหาในกล่อง event เอง |
+| `blocked` | `Blocked[]` |  | ช่วงที่สร้างไม่ได้ (ห้องปิด วันหยุด ลา) — วาดเป็นพื้นลายทแยง (+ `label`) กดหรือลากทับแล้วไม่เรียก `onCreate` ระวัง: ยังย้าย/ปรับ event เข้าช่วงนี้ได้ ตรวจใน `onEventChange` เอง |
+| `blockPast` | `boolean` |  | true = ช่วงที่ผ่านไปแล้ว (ก่อน "ตอนนี้") เป็นช่วงปิดด้วย |
+| `now` | `string` |  | เวลา "ตอนนี้" `YYYY-MM-DDTHH:mm` (เช่น เวลาจาก server / Asia/Bangkok) · ไม่ใส่ = นาฬิกาเครื่อง และเดินเองทุก 30 วินาที |
+| `createDuration` | `number` |  | ความยาว (นาที) ของช่วงที่สร้างเมื่อกดเฉยๆ หรือกด Enter บนช่อง (ค่าตั้งต้น 60) |
+| `freeLabels` | `boolean` |  | true = เขียน "ว่าง 11:00–14:00" ในช่วงว่างที่ยาวพอ (ไม่นับช่วงปิดและนอกเวลาทำการ) |
+| `freeMin` | `number` |  | ช่วงว่างที่สั้นกว่านี้ (นาที) ไม่แสดงป้าย (ค่าตั้งต้น 60) |
+| `renderFree` | `((r: { start: number; end: number; resourceId?: string \| undefined; ymd: string; }) => ReactNode)` |  | วาดเนื้อหาช่วงว่างเอง (ใช้แทนข้อความตั้งต้นของ `freeLabels`) |
+| `renderHeader` | `((info: { resourceId?: string \| undefined; ymd: string; node: ReactNode; }) => ReactNode)` |  | ปรับหัวคอลัมน์: รับหัวตั้งต้น (`node`) คืนอันที่จะวาง — ใช้ติดป้ายวันหยุด/ห้องปิด หรือเปลี่ยนทั้งหัว |
+| `height` | `string \| number` |  | ความสูงของกรอบ (เลื่อนในกรอบ) · ค่าตั้งต้น 640 |
+| `className` | `string` |  |  |
+| `label` | `string` |  | ชื่อสำหรับ screen reader |
+| `date` **(จำเป็น)** | `string` |  | วันใดก็ได้ในสัปดาห์ที่จะแสดง `YYYY-MM-DD` |
+| `resources` | `Resource[]` |  | ใส่เพื่อให้ event ใช้สีของ resource ที่จอง (ไม่ใส่ = สีคำนวณจาก resourceId) |
+| `weekStartsOn` | `0 \| 1` | `1` |  |
+| `hiddenWeekdays` | `number[]` |  | วันในสัปดาห์ที่ซ่อน (0 = อาทิตย์ … 6 = เสาร์) เช่น `[0, 6]` แสดงจันทร์–ศุกร์ |
+| `hourHeight` | `number` | `56` | ความสูงต่อชั่วโมง (px) |
+| `minColumnWidth` | `number` | `116` |  |
+
+### `ResourceDay`
+
+ResourceDay: วันเดียว คอลัมน์ละทรัพยากร (ห้อง · หมอ · ช่าง · รถ) — เห็นว่าใครว่างช่วงไหน
+พฤติกรรมเหมือน CalendarWeek: ลากย้าย (ข้ามทรัพยากรได้) · ปรับเวลา · ลากสร้าง · คีย์บอร์ด ←→ ย้ายทรัพยากร
+สีของ event = `event.tone` หรือ `resource.tone`
+
+
+| prop | ชนิด | ค่าตั้งต้น | คำอธิบาย |
+|---|---|---|---|
+| `events` **(จำเป็น)** | `SchedEvent[]` |  |  |
+| `startHour` | `number` |  | ชั่วโมงแรก/สุดท้ายที่แสดง (ค่าตั้งต้น 7–21) |
+| `endHour` | `number` |  |  |
+| `step` | `number` |  | ช่วงนาทีที่ลาก/ปรับได้ (ค่าตั้งต้น 15) |
+| `businessHours` | `false \| [number, number]` |  | เวลาทำการ [เริ่ม, จบ] — นอกช่วงเป็นพื้นลายจาง · false = ไม่แสดง |
+| `onEventClick` | `((ev: SchedEvent) => void)` |  | กดที่ event (หรือ Enter ตอนโฟกัส) |
+| `onEventChange` | `((ev: SchedEvent, next: EventChange) => void)` |  | มีค่า = ลากย้าย/ลากขอบปรับเวลา/คีย์บอร์ดได้ · ฝั่งที่ใช้ต้องอัปเดต events เอง (ไม่อัปเดต = เด้งกลับที่เดิม) |
+| `onCreate` | `((slot: EventChange) => void)` |  | มีค่า = กด/ลากบนช่องว่างเพื่อสร้าง (กดเฉยๆ ได้ช่วง 1 ชั่วโมง) |
+| `renderEvent` | `((ev: SchedEvent, info: { start: number; end: number; compact: boolean; }) => ReactNode)` |  | วาดเนื้อหาในกล่อง event เอง |
+| `blocked` | `Blocked[]` |  | ช่วงที่สร้างไม่ได้ (ห้องปิด วันหยุด ลา) — วาดเป็นพื้นลายทแยง (+ `label`) กดหรือลากทับแล้วไม่เรียก `onCreate` ระวัง: ยังย้าย/ปรับ event เข้าช่วงนี้ได้ ตรวจใน `onEventChange` เอง |
+| `blockPast` | `boolean` |  | true = ช่วงที่ผ่านไปแล้ว (ก่อน "ตอนนี้") เป็นช่วงปิดด้วย |
+| `now` | `string` |  | เวลา "ตอนนี้" `YYYY-MM-DDTHH:mm` (เช่น เวลาจาก server / Asia/Bangkok) · ไม่ใส่ = นาฬิกาเครื่อง และเดินเองทุก 30 วินาที |
+| `createDuration` | `number` |  | ความยาว (นาที) ของช่วงที่สร้างเมื่อกดเฉยๆ หรือกด Enter บนช่อง (ค่าตั้งต้น 60) |
+| `freeLabels` | `boolean` |  | true = เขียน "ว่าง 11:00–14:00" ในช่วงว่างที่ยาวพอ (ไม่นับช่วงปิดและนอกเวลาทำการ) |
+| `freeMin` | `number` |  | ช่วงว่างที่สั้นกว่านี้ (นาที) ไม่แสดงป้าย (ค่าตั้งต้น 60) |
+| `renderFree` | `((r: { start: number; end: number; resourceId?: string \| undefined; ymd: string; }) => ReactNode)` |  | วาดเนื้อหาช่วงว่างเอง (ใช้แทนข้อความตั้งต้นของ `freeLabels`) |
+| `renderHeader` | `((info: { resourceId?: string \| undefined; ymd: string; node: ReactNode; }) => ReactNode)` |  | ปรับหัวคอลัมน์: รับหัวตั้งต้น (`node`) คืนอันที่จะวาง — ใช้ติดป้ายวันหยุด/ห้องปิด หรือเปลี่ยนทั้งหัว |
+| `height` | `string \| number` |  | ความสูงของกรอบ (เลื่อนในกรอบ) · ค่าตั้งต้น 640 |
+| `className` | `string` |  |  |
+| `label` | `string` |  | ชื่อสำหรับ screen reader |
+| `date` **(จำเป็น)** | `string` |  |  |
+| `resources` **(จำเป็น)** | `Resource[]` |  |  |
+| `hourHeight` | `number` | `56` |  |
+| `minColumnWidth` | `number` | `168` |  |
+
+### `ResourceTimeline`
+
+ResourceTimeline: แถวละทรัพยากร เวลาไหลแนวนอน — เหมาะกับทรัพยากรเยอะ/ช่วงเวลายาว (ห้องประชุมทั้งตึก · ตารางงานช่าง)
+- คอลัมน์ทรัพยากรติดซ้าย มีแถบ "ใช้งาน x%" ของวันนั้น · หัวชั่วโมงติดบน · เส้น "ตอนนี้" แนวตั้ง
+- แถวสูงขึ้นเองเมื่อ event ทับกัน (แบ่งเป็นชั้น) และขยับนุ่มๆ ตอนจำนวนชั้นเปลี่ยน
+- ลากย้าย (ข้ามแถวได้) · ลากขอบขวาปรับเวลาจบ · ลากสร้าง · คีย์บอร์ด ←→ เวลา · Shift ปรับความยาว · ↑↓ ย้ายแถว
+
+
+| prop | ชนิด | ค่าตั้งต้น | คำอธิบาย |
+|---|---|---|---|
+| `events` **(จำเป็น)** | `SchedEvent[]` |  |  |
+| `startHour` | `number` |  | ชั่วโมงแรก/สุดท้ายที่แสดง (ค่าตั้งต้น 7–21) |
+| `endHour` | `number` |  |  |
+| `step` | `number` |  | ช่วงนาทีที่ลาก/ปรับได้ (ค่าตั้งต้น 15) |
+| `businessHours` | `false \| [number, number]` |  | เวลาทำการ [เริ่ม, จบ] — นอกช่วงเป็นพื้นลายจาง · false = ไม่แสดง |
+| `onEventClick` | `((ev: SchedEvent) => void)` |  | กดที่ event (หรือ Enter ตอนโฟกัส) |
+| `onEventChange` | `((ev: SchedEvent, next: EventChange) => void)` |  | มีค่า = ลากย้าย/ลากขอบปรับเวลา/คีย์บอร์ดได้ · ฝั่งที่ใช้ต้องอัปเดต events เอง (ไม่อัปเดต = เด้งกลับที่เดิม) |
+| `onCreate` | `((slot: EventChange) => void)` |  | มีค่า = กด/ลากบนช่องว่างเพื่อสร้าง (กดเฉยๆ ได้ช่วง 1 ชั่วโมง) |
+| `renderEvent` | `((ev: SchedEvent, info: { start: number; end: number; compact: boolean; }) => ReactNode)` |  | วาดเนื้อหาในกล่อง event เอง |
+| `blocked` | `Blocked[]` |  | ช่วงที่สร้างไม่ได้ (ห้องปิด วันหยุด ลา) — วาดเป็นพื้นลายทแยง (+ `label`) กดหรือลากทับแล้วไม่เรียก `onCreate` ระวัง: ยังย้าย/ปรับ event เข้าช่วงนี้ได้ ตรวจใน `onEventChange` เอง |
+| `blockPast` | `boolean` |  | true = ช่วงที่ผ่านไปแล้ว (ก่อน "ตอนนี้") เป็นช่วงปิดด้วย |
+| `now` | `string` |  | เวลา "ตอนนี้" `YYYY-MM-DDTHH:mm` (เช่น เวลาจาก server / Asia/Bangkok) · ไม่ใส่ = นาฬิกาเครื่อง และเดินเองทุก 30 วินาที |
+| `createDuration` | `number` |  | ความยาว (นาที) ของช่วงที่สร้างเมื่อกดเฉยๆ หรือกด Enter บนช่อง (ค่าตั้งต้น 60) |
+| `freeLabels` | `boolean` |  | true = เขียน "ว่าง 11:00–14:00" ในช่วงว่างที่ยาวพอ (ไม่นับช่วงปิดและนอกเวลาทำการ) |
+| `freeMin` | `number` |  | ช่วงว่างที่สั้นกว่านี้ (นาที) ไม่แสดงป้าย (ค่าตั้งต้น 60) |
+| `renderFree` | `((r: { start: number; end: number; resourceId?: string \| undefined; ymd: string; }) => ReactNode)` |  | วาดเนื้อหาช่วงว่างเอง (ใช้แทนข้อความตั้งต้นของ `freeLabels`) |
+| `renderHeader` | `((info: { resourceId?: string \| undefined; ymd: string; node: ReactNode; }) => ReactNode)` |  | ปรับหัวคอลัมน์: รับหัวตั้งต้น (`node`) คืนอันที่จะวาง — ใช้ติดป้ายวันหยุด/ห้องปิด หรือเปลี่ยนทั้งหัว |
+| `height` | `string \| number` | `'auto'` | ความสูงของกรอบ (เลื่อนในกรอบ) · ค่าตั้งต้น 640 |
+| `className` | `string` |  |  |
+| `label` | `string` |  | ชื่อสำหรับ screen reader |
+| `date` **(จำเป็น)** | `string` |  |  |
+| `resources` **(จำเป็น)** | `Resource[]` |  |  |
+| `hourWidth` | `number` | `132` | ความกว้างต่อชั่วโมง (px) |
+| `resourceWidth` | `string` | `'clamp(124px, 24vw, 240px)'` | ความกว้างคอลัมน์ทรัพยากร (CSS) |
+
+### ฟังก์ชัน `weekTitle`
+
+ชื่อช่วงสัปดาห์ เช่น "26 ต.ค. – 1 พ.ย. 2569"
+
+```ts
+weekTitle(date: string, lang: "th" | "en", weekStartsOn?: 0 | 1) => string
+```
+
+### ฟังก์ชัน `dayTitle`
+
+ชื่อวัน เช่น "พฤ. 29 ต.ค. 2569"
+
+```ts
+dayTitle(date: string, lang: "th" | "en") => string
+```
+
+### `CalendarHeader`
+
+แถบหัวของปฏิทิน: ชื่อช่วง (เปลี่ยนแล้วเลื่อนเข้าตามทิศ) · ปุ่ม ‹ วันนี้ › · ช่องขวาสำหรับตัวสลับมุมมอง
+`direction` = ทิศล่าสุดที่กด (-1 ก่อนหน้า · 1 ถัดไป) ให้ชื่อเลื่อนเข้าถูกทาง
+
+
+| prop | ชนิด | ค่าตั้งต้น | คำอธิบาย |
+|---|---|---|---|
+| `title` **(จำเป็น)** | `string` |  |  |
+| `subtitle` | `ReactNode` |  |  |
+| `onPrev` **(จำเป็น)** | `() => void` |  |  |
+| `onNext` **(จำเป็น)** | `() => void` |  |  |
+| `onToday` | `(() => void)` |  |  |
+| `direction` | `1 \| -1` | `1` |  |
+| `children` | `ReactNode` |  |  |
+| `className` | `string` |  |  |
+
+### type `EventChange`
+
+ค่าที่ส่งออกเมื่อย้าย/ย่อขยาย/สร้าง event — เวลาเป็น `YYYY-MM-DDTHH:mm`
+
+```ts
+type EventChange = { start: string; end: string; resourceId?: string };
+```
+

@@ -3,7 +3,7 @@
  * ตรวจ kit.json (manifest ที่ autopilot / install-kit.mjs อ่าน) ให้ตรงกับคลังจริง
  * รัน: npm run kit:check (รันทุกครั้งที่เพิ่ม/ลบ/ย้ายไฟล์ใน src หรือเปลี่ยน dependency)
  *
- * ตรวจ: ทุก path ใน copy มีอยู่จริง · dependency ตรงกับ package.json · ชื่อคอมโพเนนต์มีไฟล์จริง
+ * ตรวจ: ทุก path ใน copy มีอยู่จริง · dependency ตรงกับ package.json · ชื่อคอมโพเนนต์มีไฟล์จริง · ทุกไฟล์ใน src/components อยู่ในรายการ
  * · template ของ brand ถูก import ฝั่ง server ได้ (ไฟล์ที่ไล่ตาม @/ ไม่ใช้ React และไม่เป็น 'use client')
  */
 import fs from 'node:fs';
@@ -33,6 +33,14 @@ for (const name of Object.keys(pkg.dependencies || {})) if (!listed.has(name) &&
 for (const entry of kit.components || []) {
   const base = entry.split(' ')[0];
   if (!['tsx', 'ts'].some((x) => exists(`src/components/${base}.${x}`)) && !exists(`src/components/${base}`)) err(`components: ไม่พบไฟล์ของ "${entry}"`);
+}
+// ทุกไฟล์/โฟลเดอร์ใน src/components ต้องอยู่ในรายการ components (ไม่งั้น designer/dev ไม่รู้ว่ามี และเขียนซ้ำเอง)
+const listedBases = new Set((kit.components || []).map((e) => e.split(' ')[0]));
+for (const e of fs.readdirSync(path.join(ROOT, 'src/components'), { withFileTypes: true })) {
+  const name = e.isDirectory() ? e.name : e.name.replace(/\.tsx?$/, '');
+  if (!/\.tsx?$|^[^.]+$/.test(e.name)) continue;
+  const covered = listedBases.has(name) || [...listedBases].some((b) => b.startsWith(`${name}/`));
+  if (!covered) err(`components: src/components/${e.name} ไม่อยู่ใน kit.json (เพิ่มชื่อคอมโพเนนต์ที่ export)`);
 }
 for (const [k, v] of Object.entries(kit.docs || {})) if (!exists(v)) err(`docs.${k}: ไม่มี ${v}`);
 

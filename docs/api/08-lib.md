@@ -768,6 +768,259 @@ displayYear(y: number, lang: "th" | "en") => number
 ```
 
 
+## `@/lib/schedule`
+
+```ts
+import { parseDateTime, absMinutes, joinDateTime, addDaysYmd, weekDays, weekdayOf, snap, formatTime, timeRangeLabel, durationLabel, daySegments, layoutLanes, bookedMinutes, ymdParts, blockedRanges, freeRanges, tapRange, SchedEvent, Resource, Blocked, Range, clamp, Segment, Laid, DAY_NAMES, overlap } from '@/lib/schedule';
+```
+
+### ฟังก์ชัน `parseDateTime`
+
+แยกวันที่และนาทีของวัน · รูปแบบผิด = null
+
+```ts
+parseDateTime(s: string) => { ymd: string; min: number; } | null
+```
+
+### ฟังก์ชัน `absMinutes`
+
+นาทีนับจากจุดอ้างอิง (ใช้คำนวณระยะ/ข้ามวัน)
+
+```ts
+absMinutes(s: string) => number
+```
+
+### ฟังก์ชัน `joinDateTime`
+
+วันที่ + นาที → `YYYY-MM-DDTHH:mm` · นาทีเกินหรือติดลบเลื่อนวันให้เอง (1440 = 00:00 ของวันถัดไป)
+
+```ts
+joinDateTime(ymd: string, min: number) => string
+```
+
+### ฟังก์ชัน `addDaysYmd`
+
+```ts
+addDaysYmd(ymd: string, n: number) => string
+```
+
+### ฟังก์ชัน `weekDays`
+
+7 วันของสัปดาห์ที่มีวันนี้อยู่ · weekStartsOn 1 = จันทร์ (ค่าตั้งต้น) · 0 = อาทิตย์
+
+```ts
+weekDays(anchor: string, weekStartsOn?: 0 | 1) => string[]
+```
+
+### ฟังก์ชัน `weekdayOf`
+
+```ts
+weekdayOf(ymd: string) => number
+```
+
+### ฟังก์ชัน `snap`
+
+ปัดนาทีเข้าหาช่วง step (เช่น 15/30) · mode: round ใกล้สุด · floor ลง · ceil ขึ้น
+
+```ts
+snap(min: number, step: number, mode?: "round" | "floor" | "ceil") => number
+```
+
+### ฟังก์ชัน `formatTime`
+
+570 → "09:30" · 1440 → "24:00"
+
+```ts
+formatTime(min: number) => string
+```
+
+### ฟังก์ชัน `timeRangeLabel`
+
+"09:00–10:30"
+
+```ts
+timeRangeLabel(start: number, end: number) => string
+```
+
+### ฟังก์ชัน `durationLabel`
+
+ระยะเวลาอ่านง่าย: 90 → "1 ชม. 30 นาที" / "1h 30m"
+
+```ts
+durationLabel(min: number, lang?: "th" | "en") => string
+```
+
+### ฟังก์ชัน `daySegments`
+
+event ที่ตกในวันนั้น ในช่วงนาที [from, to) · event ข้ามวันถูกตัดเป็นชิ้นของแต่ละวัน
+
+```ts
+daySegments(events: SchedEvent[], ymd: string, from?: number, to?: number) => Segment[]
+```
+
+### ฟังก์ชัน `layoutLanes`
+
+จัด event ที่เวลาทับกันให้อยู่คนละช่อง (lane) — แบบ Google Calendar
+- กลุ่ม = ชุดที่ทับกันต่อเนื่อง · ทุกตัวในกลุ่มแบ่งความกว้างเท่ากัน (lanes)
+- ตัวที่ช่องขวามือว่างตลอดช่วงของมัน ขยายกว้างกินช่องนั้น (span)
+`minDur` = ความยาวขั้นต่ำที่ใช้คิดการทับ (กล่องสั้นๆ วาดสูงกว่าเวลาจริง จะได้ไม่ซ้อนกันบนจอ)
+
+```ts
+layoutLanes<T extends { start: number; end: number; }>(items: T[], minDur?: number) => Laid<T>[]
+```
+
+### ฟังก์ชัน `bookedMinutes`
+
+ชั่วโมงที่จองแล้วของทรัพยากรในวันนั้น (รวมช่วงที่ทับกันครั้งเดียว) — ใช้แถบ "ใช้งาน x%"
+
+```ts
+bookedMinutes(segments: { start: number; end: number; }[]) => number
+```
+
+### ฟังก์ชัน `ymdParts`
+
+```ts
+ymdParts(ymd: string) => YMD
+```
+
+### ฟังก์ชัน `blockedRanges`
+
+ช่วงนาทีที่ถูกปิดของคอลัมน์ (วัน `ymd`, ทรัพยากร `resourceId`) ภายในช่วงแสดง [from,to) · `past` = ปิดทุกอย่างก่อน `now`
+
+```ts
+blockedRanges(blocked: Blocked[] | undefined, ymd: string, resourceId: string | undefined, from: number, to: number, past?: { ymd: string; min: number; } | null | undefined) => (Range & { label?: string | undefined; })[]
+```
+
+### ฟังก์ชัน `freeRanges`
+
+ช่วงว่าง = [from,to) ลบช่วงที่ถูกใช้ (busy) · ทิ้งช่วงที่สั้นกว่า minLen
+
+```ts
+freeRanges(busy: Range[], from: number, to: number, minLen?: number) => Range[]
+```
+
+### ฟังก์ชัน `tapRange`
+
+กดเฉยๆ บนช่องว่าง → ช่วงที่จะสร้าง: เริ่มที่ช่อง (ปัดลงตาม step) ยาว `duration` นาที ตัดที่ท้ายช่วงแสดงและที่ช่วงปิดถัดไป
+(กดช่อง 17:30 ตอนจบ 18:00 ได้ 17:30–18:00 ไม่ใช่ 17:00) · ช่องที่ถูกปิด = null
+
+```ts
+tapRange(downT: number, o: { step: number; from: number; to: number; duration: number; blocked?: Range[] | undefined; }) => Range | null
+```
+
+### type `SchedEvent`
+
+```ts
+type SchedEvent = {
+  id: string;
+  title: string;
+  /** `YYYY-MM-DDTHH:mm` */
+  start: string;
+  /** `YYYY-MM-DDTHH:mm` (มากกว่า start) */
+  end: string;
+  /** ทรัพยากรที่จอง (ห้อง/คน/รถ) — ใช้ใน ResourceDay และ ResourceTimeline */
+  resourceId?: string;
+  /** ช่องสีกราฟ 0–7 (ตามสี CI) · ไม่ใส่ = สีของ resource หรือช่อง 0 */
+  tone?: number;
+  /** สี CSS ใดก็ได้ (`#f97316`, `rgb(var(--ok-500))`) · มีค่า = ชนะ tone และสีของ resource */
+  color?: string;
+  /** บรรทัดรอง (สถานที่ ลูกค้า) แสดงเมื่อกล่องสูงพอ */
+  description?: string;
+  /** true = ลาก/ย่อขยายไม่ได้ (ยังกดดูได้) */
+  locked?: boolean;
+};
+```
+
+### type `Resource`
+
+```ts
+type Resource = {
+  id: string;
+  name: string;
+  subtitle?: string;
+  /** seed ของ Avatar (เลขคงที่ต่อทรัพยากร) */
+  seed?: number;
+  /** ช่องสีเริ่มต้นของ event ในทรัพยากรนี้ 0–7 */
+  tone?: number;
+  /** สี CSS ใดก็ได้ของทรัพยากรนี้ (เช่น สีห้องที่กำหนดเอง) · มีค่า = ชนะ tone */
+  color?: string;
+};
+```
+
+### type `Blocked`
+
+ช่วงเวลาที่จอง/สร้างไม่ได้ (ห้องปิด วันหยุด ลา ช่วงที่ผ่านไปแล้ว) — เวลาแบบเดียวกับ SchedEvent
+
+```ts
+type Blocked = {
+  /** `YYYY-MM-DDTHH:mm` */
+  start: string;
+  end: string;
+  /** ไม่ใส่ = ใช้กับทุกคอลัมน์ · ใส่ = เฉพาะทรัพยากรนั้น (ใน ResourceDay/ResourceTimeline) */
+  resourceId?: string;
+  /** ข้อความสั้นในแถบ (เช่น "ห้องปิด" "วันหยุด") */
+  label?: string;
+};
+```
+
+### type `Range`
+
+ช่วงนาทีของวัน [start, end)
+
+```ts
+type Range = { start: number; end: number };
+```
+
+### ฟังก์ชัน `clamp`
+
+```ts
+clamp(v: number, lo: number, hi: number) => number
+```
+
+### type `Segment`
+
+ชิ้นของ event ที่อยู่ในวันหนึ่ง (ตัดให้อยู่ในช่วงเวลาที่แสดง)
+
+```ts
+type Segment = {
+  event: SchedEvent;
+  ymd: string;
+  /** นาทีของวัน (ตัดตามช่วงที่แสดงแล้ว) */
+  start: number;
+  end: number;
+  /** เริ่มก่อนช่วงที่แสดง/ก่อนวันนี้ */
+  clippedStart: boolean;
+  /** จบหลังช่วงที่แสดง/หลังวันนี้ */
+  clippedEnd: boolean;
+};
+```
+
+### type `Laid`
+
+```ts
+type Laid<T> = T & {
+  /** ช่องที่วาง (เริ่ม 0) */
+  lane: number;
+  /** จำนวนช่องในกลุ่มที่ทับกัน */
+  lanes: number;
+  /** กว้างกี่ช่อง (ขยายไปทางขวาได้ถ้าช่องข้างๆ ว่างตลอดช่วงเวลา) */
+  span: number;
+};
+```
+
+### `DAY_NAMES`
+
+ชนิด: `{ readonly th: readonly ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."]; readonly en: readonly ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "S…`
+
+### ฟังก์ชัน `overlap`
+
+ช่วง [a,b) ทับกับ [c,d) ไหม
+
+```ts
+overlap(a: number, b: number, c: number, d: number) => boolean
+```
+
+
 ## `@/lib/media`
 
 ```ts

@@ -9,6 +9,7 @@ props ครบทุกตัวอยู่ที่ [docs/api](../../api/READ
 | [overlays.md](./overlays.md) | toast · confirmDialog · Dialog · Drawer · Popover · DropdownMenu · Tooltip · CommandPalette · HelpTip · useModal / useFloating |
 | [navigation.md](./navigation.md) | AppShell · Tabs · Breadcrumb · Stepper · Accordion · Collapse · ThemeProvider · PillSwitch · Kbd / useShortcut |
 | [data.md](./data.md) | DataTable · Toolbar · FilterSelect · Pagination · RowMenu · Table · AdminPageHeader · StatCard · SectionCard · InfoNote · StatusBadge · Chip · Avatar · Progress · ProgressRing · AnimatedNumber · Skeleton · EmptyState · Loader · LoadingOverlay · TopProgress · ShareButtons · ExpandButton |
+| [scheduler.md](./scheduler.md) | CalendarWeek · ResourceDay · ResourceTimeline · CalendarHeader (ปฏิทินนัดหมาย/จองทรัพยากร) |
 | [charts.md](./charts.md) | ChartCard · TrendChart · BarsChart · DonutChart · RankList · KpiCard · Sparkline · Heatmap · CalendarHeatmap |
 | [media.md](./media.md) | MediaGallery · MediaLightbox · ZoomImage · Carousel · Marquee · BlobArt |
 | [blocks.md](./blocks.md) | SiteNav · Hero · LogoCloud · StatsBand · FeatureBento · Steps · Testimonials · FaqSection · CtaBand · SiteFooter · Reveal · SectionHeading |
