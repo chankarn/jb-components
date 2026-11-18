@@ -378,6 +378,19 @@ export function Attachments() {
 }
 ```
 
+**ไฟล์ที่เก็บไว้แล้ว** (เช่น แก้ไขรายการเดิม): ส่ง `files={[{ id, name, type, url, size? }]}` ให้แสดงในรายการเดียวกัน (นับรวมใน `maxFiles`) · `onRemoveFile` = ลบที่เซิร์ฟเวอร์ (คืน Promise ได้ แถวรอจนเสร็จ) · `onRemove` = ผู้ใช้ลบไฟล์ที่เพิ่งอัปโหลดในรอบนี้ · ไฟล์ที่เพิ่งอัปโหลดซึ่ง `value` ตรงกับ `id` ใน `files` (รีเฟรชรายการแล้ว) แสดงแถวเดียว · กดภาพย่อของรูปเปิดดูเต็มจอด้วย MediaLightbox (`preview={false}` ปิด)
+
+```tsx
+<FileDrop
+  upload={uploadTo(requestId)}
+  files={attachments.map((a) => ({ id: a.id, name: a.fileName, type: a.contentType, size: a.sizeBytes, url: `/api/attachments/${a.id}` }))}
+  onRemoveFile={(f) => api.delete(`/attachments/${f.id}`).then(refresh)}
+  onRemove={(f) => api.delete(`/attachments/${f.value}`)}
+  onChange={refresh}
+  maxFiles={3}
+/>
+```
+
 - ถ้าใช้ presigned URL (S3/R2): ใน `upload` ขอ URL ก่อน แล้ว `PUT` ไฟล์ด้วย XHR แบบเดียวกัน คืน key
 - ดูไฟล์ที่อัปโหลด: `MediaGallery` / `MediaLightbox` ([media.md](./media.md))
 

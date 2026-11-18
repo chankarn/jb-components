@@ -214,6 +214,7 @@ export const en: Record<DictKey, string> = {
   'file.cancel': 'Cancel',
   'file.cancel_name': 'Cancel uploading {name}',
   'file.remove': 'Remove {name}',
+  'file.view': 'View {name}',
   'file.dismiss': 'Dismiss',
   'file.reject_type': '{name}: file type not accepted',
   'file.reject_size': '{name}: larger than {size}',

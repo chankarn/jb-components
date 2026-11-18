@@ -232,6 +232,7 @@ export const th = {
   'file.cancel': 'ยกเลิก',
   'file.cancel_name': 'ยกเลิกการอัปโหลด {name}',
   'file.remove': 'ลบ {name}',
+  'file.view': 'ดู {name}',
   'file.dismiss': 'ปิด',
   'file.reject_type': '{name}: ไม่ใช่ชนิดไฟล์ที่รับ',
   'file.reject_size': '{name}: ใหญ่เกิน {size}',

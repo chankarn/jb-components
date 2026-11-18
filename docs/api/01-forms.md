@@ -650,7 +650,7 @@ OTP 6 ช่อง (FR-L-02): เลื่อนช่องอัตโนม�
 ## `@/components/FileDrop`
 
 ```ts
-import { FileDrop, UploadFn, UploadedFile } from '@/components/FileDrop';
+import { FileDrop, UploadFn, UploadedFile, ExistingFile } from '@/components/FileDrop';
 ```
 
 ### `FileDrop`
@@ -660,12 +660,20 @@ FileDrop: ลากไฟล์มาวางหรือกดเลือก 
 - ตรวจชนิด (`accept` แบบเดียวกับ <input accept>) ขนาด (`maxSize` ไบต์) จำนวน (`maxFiles`) ก่อนอัปโหลด — ไฟล์ที่ไม่ผ่านแจ้งเป็นรายไฟล์ ไม่ทำให้ไฟล์อื่นตก
 - รูปภาพมีภาพย่อ · ไฟล์อื่นมีไอคอนตามชนิด · แถวเข้า/ออกแบบนุ่มๆ
 - กล่องวางไฟล์กด Tab ถึงและกด Enter/Space เปิดหน้าต่างเลือกไฟล์ได้ · สถานะอัปโหลดประกาศผ่าน aria-live
+- `files`: ไฟล์ที่เก็บไว้แล้วแสดงก่อน (นับรวมใน `maxFiles`) · ลบได้เมื่อมี `onRemoveFile` · ไฟล์ที่เพิ่งอัปโหลดซึ่ง `value` ตรงกับ `id` ใน `files`
+  (โปรเจกต์รีเฟรชรายการแล้ว) แสดงแถวเดียว ไม่ซ้ำ
+- `onRemove`: ผู้ใช้ลบไฟล์ที่อัปโหลดเสร็จในรอบนี้ (ลบฝั่งเซิร์ฟเวอร์ต่อได้)
+- กดภาพย่อของรูปเพื่อเปิดดูเต็มจอ (MediaLightbox เลื่อนดูทุกรูปในรายการได้) · ปิดด้วย `preview={false}`
 
 
 | prop | ชนิด | ค่าตั้งต้น | คำอธิบาย |
 |---|---|---|---|
 | `upload` **(จำเป็น)** | `UploadFn` |  |  |
 | `onChange` | `((files: UploadedFile[]) => void)` |  |  |
+| `files` | `ExistingFile[]` | `[]` | ไฟล์ที่เก็บไว้แล้ว แสดงในรายการเดียวกัน (นับรวมใน maxFiles) |
+| `onRemoveFile` | `((file: ExistingFile) => void \| Promise<unknown>)` |  | ลบไฟล์ที่เก็บไว้แล้ว (ไม่ใส่ = ไม่มีปุ่มลบ) · คืน Promise ได้ แถวจะรอจนเสร็จ · โยน Error = คงแถวไว้ |
+| `onRemove` | `((file: UploadedFile) => void)` |  | ผู้ใช้ลบไฟล์ที่อัปโหลดเสร็จในรอบนี้ |
+| `preview` | `boolean` | `true` | กดภาพย่อของรูปเพื่อเปิดดูเต็มจอ |
 | `accept` | `string` |  |  |
 | `maxSize` | `number` |  |  |
 | `maxFiles` | `number` |  |  |
@@ -686,6 +694,14 @@ type UploadFn = (file: File, ctx: { onProgress: (ratio: number) => void; signal:
 
 ```ts
 type UploadedFile = { id: string; name: string; size: number; type: string; value: string };
+```
+
+### type `ExistingFile`
+
+ไฟล์ที่เก็บไว้แล้ว (อัปโหลดไปก่อนหน้า) ให้แสดงในรายการเดียวกัน · `url` ใช้ทำภาพย่อ/เปิดดู · `size` ไม่ทราบก็ไม่ต้องใส่
+
+```ts
+type ExistingFile = { id: string; name: string; type: string; url: string; size?: number };
 ```
 
 
