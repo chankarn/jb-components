@@ -14,6 +14,7 @@ import ทั้งหมดจาก `@/components/charts` (ต้องติ�
 | อันดับ Top 5–10 | `RankList` | แท่งนอนที่ตัดชื่อ |
 | ความหนาแน่นสองมิติ (วัน × ชั่วโมง) | `Heatmap` | |
 | กิจกรรมรายวันทั้งปี | `CalendarHeatmap` | |
+| กิจกรรมรายวันทั้งปีแบบ "ว้าว" (หน้าโปรไฟล์ สรุปปี หน้าโชว์) | `CalendarSkyline` | ข้อมูลเดียวกับ `CalendarHeatmap` สลับแบน/3 มิติได้ |
 | แนวโน้มจิ๋วข้างตัวเลข | `Sparkline` / `trend` ใน KpiCard/StatCard | |
 
 **ห้าม:** กราฟสองแกน y (แยกเป็นสองกราฟ) · สีรุ้ง/สีที่สร้างเอง · เกิน 8 ซีรีส์ (รวมเป็น "อื่นๆ" หรือแยกกราฟ) · สีแดง/เขียวสถานะใช้เป็นสีซีรีส์ · ตัวเลขบนทุกจุด
@@ -160,6 +161,42 @@ export function Activity() {
   );
 }
 ```
+
+## CalendarSkyline (heatmap ที่ยกขึ้นเป็น 3 มิติ)
+
+ข้อมูลชุดเดียวกับ `CalendarHeatmap` (`days: {date, value}[]` ระดับสีเหมือนกัน) แต่วาดเป็นฉากเดียวที่สลับได้ระหว่างตารางแบน กับเมืองตึก 3 มิติ (ความสูง = ค่า) · ตอนเลื่อนมาเห็นครั้งแรกแท่งจะยกขึ้นเป็นคลื่นจากสัปดาห์เก่าไปใหม่ · มีแถวสถิติ (รวม · วันที่มากที่สุด · ต่อเนื่องยาวสุด · ต่อเนื่องตอนนี้) ในตัว
+
+```tsx
+'use client';
+
+import { CalendarSkyline, ChartCard, calendarTable } from '@/components/charts';
+import { useLang } from '@/lib/i18n/client';
+
+const DAYS = Array.from({ length: 365 }, (_, i) => {
+  const d = new Date(Date.UTC(2026, 0, 1 + i));
+  return { date: d.toISOString().slice(0, 10), value: (i * 7) % 5 === 0 ? 0 : (i * 13) % 9 };
+});
+
+export function YearInReview() {
+  const { lang } = useLang();
+  return (
+    <ChartCard title="ปีนี้ของคุณ" table={calendarTable(DAYS, { lang, dateLabel: 'วันที่', valueLabel: 'commit' })}>
+      <CalendarSkyline days={DAYS} valueLabel="commit" label="commit รายวัน" onDayClick={(d) => console.log(d.date, d.value)} />
+    </ChartCard>
+  );
+}
+```
+
+| ใช้เมื่อ | ไม่ใช้เมื่อ |
+|---|---|
+| หน้าโปรไฟล์ สรุปปี (year in review) หน้าแรกของแดชบอร์ดที่อยากให้ดูมีชีวิต | หน้าทำงานที่ต้องอ่านค่าเร็วๆ ทีละหลายวัน → `CalendarHeatmap` อ่านง่ายกว่า |
+| ข้อมูลประมาณ 1 ปีหรือน้อยกว่า | ข้อมูลหลายปี → แยกทีละปี หรือ `TrendChart` รายสัปดาห์ |
+
+- ควบคุมมุมมองได้: `view` + `onViewChange` (หรือ `defaultView="flat"` ให้เริ่มแบบแบน) · `showToggle={false}` ซ่อนปุ่มสลับ · `showStats={false}` เมื่อหน้ามี `KpiCard` สรุปอยู่แล้ว
+- 3 มิติ: ลากเพื่อหมุน (นิ้วลากแนวนอนหมุน ลากแนวตั้งยังเลื่อนหน้าได้) · ดับเบิลคลิกกลับมุมเดิม · `orbit={false}` ปิด · `heightScale` ปรับความสูง
+- วาดบน canvas: screen reader อ่านสรุปรวม + ปุ่มลูกศรอ่านรายวัน (ประกาศผ่าน aria-live) — **ใส่ใน `ChartCard` พร้อม `table={calendarTable(...)}` เสมอ** ให้มีตารางข้อมูลแทน
+- จอแคบ: ย่อทั้งปีให้พอดีความกว้าง (ไม่เลื่อนแนวนอน) ช่องจะเล็กในโหมดแบน · มือถือมุมมอง 3 มิติอ่านง่ายกว่า หรือส่ง `from` ให้สั้นลง
+- สีตามสี CI/โหมดมืดเอง (อ่านโทเคนจาก CSS) และเปลี่ยนสีแบบค่อยๆ ไหลเมื่อสลับธีม
 
 ## ใช้สีกราฟใน UI ที่ทำเอง
 

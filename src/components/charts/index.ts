@@ -4,6 +4,7 @@ export { BarsChart } from './BarsChart';
 export { DonutChart, type DonutItem } from './DonutChart';
 export { Heatmap } from './Heatmap';
 export { CalendarHeatmap, calendarTable } from './CalendarHeatmap';
+export { CalendarSkyline } from './CalendarSkyline';
 export { KpiCard } from './KpiCard';
 export { RankList } from './RankList';
 export { Sparkline } from './Sparkline';

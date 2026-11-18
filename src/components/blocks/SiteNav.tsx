@@ -34,18 +34,22 @@ function useScrollSpy(ids: string[]) {
  * - ด้านบนสุดโปร่งใส เลื่อนลงแล้วเป็นพื้นเบลอมีเงา (ลอยเป็นแคปซูลบนจอกว้าง)
  * - ลิงก์แบบ `#id` เลื่อนนุ่มไป section นั้น และมีแคปซูลไฮไลต์เลื่อนตาม section ที่กำลังอ่าน (scrollspy)
  * - จอแคบ: ปุ่ม ☰ เปิดเมนูลงมาพร้อมลิงก์ไล่โผล่ทีละอัน · เลือกลิงก์/Esc แล้วปิด
+ * - `onDark`: ตอนอยู่บนสุด (ยังโปร่งใส) วางทับภาพ/วิดีโอสีเข้ม → ตัวหนังสือขาว · เลื่อนลงแล้วกลับเป็นสีปกติ
  */
-export function SiteNav({ brand, links, actions, className }: {
+export function SiteNav({ brand, links, actions, onDark = false, className }: {
   brand: { name: string; mark?: React.ReactNode; href?: string };
   links: SiteLink[];
   /** ปุ่มขวา เช่น เข้าสู่ระบบ / เริ่มใช้ฟรี (จอแคบย้ายไปอยู่ในเมนู) */
   actions?: React.ReactNode;
+  /** hero ด้านล่างเป็นภาพ/วิดีโอสีเข้ม (เช่น ScrollVideoHero) */
+  onDark?: boolean;
   className?: string;
 }) {
   const reduce = useReducedMotion();
   const [scrolled, setScrolled] = React.useState(false);
   const [open, setOpen] = React.useState(false);
   const active = useScrollSpy(links.filter((l) => l.href.startsWith('#')).map((l) => l.href.slice(1)));
+  const light = onDark && !scrolled && !open; // ตัวหนังสือขาวบนพื้นเข้ม
 
   React.useEffect(() => {
     const on = () => setScrolled(window.scrollY > 12);
@@ -68,7 +72,7 @@ export function SiteNav({ brand, links, actions, className }: {
           scrolled || open ? 'bg-surface/75 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.25),0_0_0_1px_rgb(var(--ink)/0.06)] backdrop-blur-xl' : 'bg-transparent',
         )}
       >
-        <Link href={brand.href ?? '#'} className="flex shrink-0 items-center gap-2.5 rounded-lg font-display text-lg font-semibold tracking-tight text-ink outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50">
+        <Link href={brand.href ?? '#'} className={cn('flex shrink-0 items-center gap-2.5 rounded-lg font-display text-lg font-semibold tracking-tight outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand-500/50', light ? 'text-white' : 'text-ink')}>
           <span className="grid size-8 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-[0_6px_16px_-6px_rgb(var(--brand-600)/0.7)]">{brand.mark ?? brand.name[0]}</span>
           {brand.name}
         </Link>
@@ -80,9 +84,9 @@ export function SiteNav({ brand, links, actions, className }: {
               return (
                 <a
                   key={l.href} href={l.href} aria-current={on ? 'true' : undefined}
-                  className={cn('relative rounded-pill px-3.5 py-1.5 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand-500/50', on ? 'text-ink' : 'text-ink-soft hover:text-ink')}
+                  className={cn('relative rounded-pill px-3.5 py-1.5 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand-500/50', light ? (on ? 'text-white' : 'text-white/75 hover:text-white') : on ? 'text-ink' : 'text-ink-soft hover:text-ink')}
                 >
-                  {on && <motion.span layoutId="site-nav-pill" aria-hidden className="absolute inset-0 rounded-pill bg-ink/[0.06]" transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 34 }} />}
+                  {on && <motion.span layoutId="site-nav-pill" aria-hidden className={cn('absolute inset-0 rounded-pill', light ? 'bg-white/15' : 'bg-ink/[0.06]')} transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 34 }} />}
                   <span className="relative">{l.label}</span>
                 </a>
               );
@@ -93,7 +97,7 @@ export function SiteNav({ brand, links, actions, className }: {
         <div className="ml-auto hidden items-center gap-2 md:flex">{actions}</div>
         <button
           type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="site-nav-menu" aria-label={open ? 'ปิดเมนู' : 'เปิดเมนู'}
-          className="ml-auto grid size-10 place-items-center rounded-xl text-ink transition hover:bg-ink/[0.06] md:hidden"
+          className={cn('ml-auto grid size-10 place-items-center rounded-xl transition md:hidden', light ? 'text-white hover:bg-white/15' : 'text-ink hover:bg-ink/[0.06]')}
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.span key={open ? 'x' : 'm'} initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.15 }}>

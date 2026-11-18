@@ -115,6 +115,7 @@ import จาก `@/components/Scheduler` · วิธีใช้ [components/s
 | อันดับ Top 5/10 (สินค้าขายดี) | `RankList` | อ่านง่ายกว่าแท่งนอนเมื่อชื่อยาว |
 | ความหนาแน่น วัน×ชั่วโมง | `Heatmap` | |
 | กิจกรรมรายวันทั้งปี (แบบ GitHub) | `CalendarHeatmap` + `calendarTable` | |
+| กิจกรรมรายวันทั้งปีแบบ 3 มิติ / สรุปปี / contribution skyline | `CalendarSkyline` + `calendarTable` | ข้อมูลเดียวกับ CalendarHeatmap · สลับแบน/3 มิติ |
 | เส้นแนวโน้มจิ๋วในการ์ด | `Sparkline` (หรือ `StatCard trend` / `KpiCard trend`) | |
 | ตัวกรองช่วงเวลาของแดชบอร์ด | `SegmentedControl` (7/30/90 วัน) หรือ `DateRangePicker` | วางใน `AdminPageHeader actions` |
 | ห้าม | กราฟสองแกน y · สีรุ้ง · เกิน 8 ซีรีส์ | ดู [components/charts.md](./components/charts.md) |
@@ -159,6 +160,7 @@ import ทั้งหมดจาก `@/components/blocks` · ลำดับ�
 | requirement | ใช้ | หมายเหตุ |
 |---|---|---|
 | ส่วนแรกของหน้า (หัวข้อใหญ่ ปุ่ม ภาพหลัก) | `Hero` | `title` เป็น **อาร์เรย์บรรทัด** · `layout="center"`/`"split"` · `visual` ใส่รูปจริงได้ |
+| hero เป็นวิดีโอที่เล่นตามการเลื่อน (scroll-scrub / scroll-locked video) | `ScrollVideoHero` + `SiteNav onDark` | ห้ามล็อก body ดัก wheel เอง · วิดีโอต้องเข้ารหัสทุกเฟรมเป็น keyframe ([วิธี](./components/blocks.md#scrollvideohero-วิดีโอเล่นตามการเลื่อน)) |
 | โลโก้ลูกค้า/พันธมิตร | `LogoCloud` | |
 | ตัวเลขผลงาน ("1,200+ ร้านค้า") | `StatsBand` | วิ่งขึ้นตอนเห็น |
 | จุดเด่น/ฟีเจอร์ | `FeatureBento` | `wide` · `visual` |

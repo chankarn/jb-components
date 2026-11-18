@@ -133,8 +133,8 @@
     "admin/ImagePicker",
     "admin/PasswordFields",
     "admin/RowMenu",
-    "charts (ChartCard, TrendChart, BarsChart, DonutChart, Heatmap, CalendarHeatmap, KpiCard, RankList, Sparkline)",
-    "blocks (Reveal, SiteNav, Hero, LogoCloud, FeatureBento, Steps, StatsBand, Testimonials, FaqSection, CtaBand, SiteFooter)"
+    "charts (ChartCard, TrendChart, BarsChart, DonutChart, Heatmap, CalendarHeatmap, CalendarSkyline, KpiCard, RankList, Sparkline)",
+    "blocks (Reveal, SiteNav, Hero, ScrollVideoHero, LogoCloud, FeatureBento, Steps, StatsBand, Testimonials, FaqSection, CtaBand, SiteFooter)"
   ],
   "rules": [
     "Use the kit component whenever one fits the requirement; do not write your own (AGENTS.md, docs/guide/03-requirement-map.md \"ห้ามทำเอง\").",

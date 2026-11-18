@@ -33,7 +33,7 @@ export const INK = {
  * สเกลสีแบบแยกระดับ 0–4 ของ calendar heatmap (0 = ไม่มีกิจกรรม) — เฉดเดียวจากสีหลัก อ่อน→เข้ม ตามสี CI/ธีม/ฝั่งเอง
  * ระดับ 1–4 = สัดส่วนของ brand-700 ผสมลงใน brand-100
  */
-const HEAT_MIX = [0, 22, 45, 72, 100];
+export const HEAT_MIX = [0, 22, 45, 72, 100];
 export const heatLevelColor = (level: number) =>
   level <= 0 ? 'rgb(var(--ink) / 0.07)' : `color-mix(in srgb, rgb(var(--brand-700)) ${HEAT_MIX[Math.min(4, level)]}%, rgb(var(--brand-100)))`;
 

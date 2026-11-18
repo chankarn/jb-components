@@ -22,6 +22,7 @@ import { DataTable, Toolbar, FilterSelect, Pagination, Dialog, Drawer, SectionCa
 import { RowMenu } from '@/components/admin/RowMenu';
 import { Pencil, Trash2 } from 'lucide-react';
 import { SchedulerApp } from './scheduler/SchedulerApp';
+import { CalendarSkyline } from '@/components/charts';
 import { BlobArt, LoginBackdrop, LoginPattern, AdminLoginBackdrop, HeroPattern } from '@/components/BlobArt';
 import { ImagePicker } from '@/components/admin/ImagePicker';
 import { OtpInput } from '@/components/OtpInput';
@@ -165,6 +166,16 @@ const fakeUpload: UploadFn = (file, { onProgress, signal }) =>
   });
 
 
+// ข้อมูลตัวอย่างของ CalendarSkyline: 1 ปี (วันที่ตายตัว กัน hydration mismatch) · วันธรรมดาคึกกว่าเสาร์-อาทิตย์ + ช่วงงานยุ่ง 2 ช่วง
+const SKY_DAYS = Array.from({ length: 365 }, (_, i) => {
+  const d = new Date(Date.UTC(2025, 10, 15 + i));
+  const weekend = d.getUTCDay() === 0 || d.getUTCDay() === 6;
+  const season = 1 + 1.6 * Math.exp(-(((i - 120) / 22) ** 2)) + 1.2 * Math.exp(-(((i - 290) / 30) ** 2));
+  const noise = ((i * 37) % 11) / 10;
+  const value = (i * 13) % 7 === 0 || (weekend && i % 3) ? 0 : Math.round((weekend ? 1 : 3) * season * (0.4 + noise));
+  return { date: d.toISOString().slice(0, 10), value };
+});
+
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="scroll-mt-4 rounded-card bg-surface p-5 shadow-card">
@@ -274,6 +285,7 @@ export function Gallery() {
           <Link href="/dashboard" className="rounded-pill bg-brand-100 px-3 py-1 text-xs font-bold text-brand-link transition hover:bg-brand-200">Dashboard →</Link>
           <Link href="/demo/login" className="rounded-pill bg-brand-600 px-3 py-1 text-xs font-bold text-white transition hover:bg-brand-700">ตัวอย่างแอป (login → หลังบ้าน) →</Link>
           <Link href="/landing" className="rounded-pill bg-ink px-3 py-1 text-xs font-bold text-paper transition hover:opacity-90">ตัวอย่างหน้าบ้าน (landing) →</Link>
+          <Link href="/landing-video" className="rounded-pill bg-ink/[0.07] px-3 py-1 text-xs font-bold text-ink transition hover:bg-ink/[0.12]">landing วิดีโอเลื่อนตาม →</Link>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-2 text-sm text-ink-soft">
@@ -1000,6 +1012,10 @@ export function Gallery() {
 
       <Section title="Scheduler: CalendarWeek · ResourceDay · ResourceTimeline">
         <SchedulerApp embedded />
+      </Section>
+
+      <Section title="CalendarSkyline (heatmap ทั้งปี · สลับแบน/3 มิติ)">
+        <CalendarSkyline days={SKY_DAYS} valueLabel="commit" label="commit รายวัน" onDayClick={(d) => toast.info(`${d.date}: ${d.value} commit`)} />
       </Section>
 
       <Section title="BlobArt: Backdrops / Patterns">

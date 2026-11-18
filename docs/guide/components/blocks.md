@@ -1,6 +1,6 @@
 # บล็อกหน้าบ้าน (landing · marketing · เว็บองค์กร)
 
-import ทั้งหมดจาก `@/components/blocks` · props ครบ: [docs/api/07-blocks.md](../../api/07-blocks.md) · หน้าเต็ม: [สูตร 9](../04-page-recipes.md#9-landing-page) · ของจริง `src/app/landing/LandingPage.tsx`
+import ทั้งหมดจาก `@/components/blocks` · props ครบ: [docs/api/07-blocks.md](../../api/07-blocks.md) · หน้าเต็ม: [สูตร 9](../04-page-recipes.md#9-landing-page) · ของจริง `src/app/landing/LandingPage.tsx` · hero วิดีโอ `src/app/landing-video/VideoLandingPage.tsx`
 
 บล็อกไม่ผูกกับธุรกิจใด — ต่างกันแค่ข้อมูล ลำดับ และสี CI · ทุกบล็อกตามโหมดมืดและลดการเคลื่อนไหวเอง
 
@@ -8,8 +8,9 @@ import ทั้งหมดจาก `@/components/blocks` · props ครบ: 
 
 | บล็อก | หน้าที่ | props สำคัญ | ข้อควรระวัง |
 |---|---|---|---|
-| `SiteNav` | เมนูบน | `brand`, `links: {href,label}[]`, `actions` | ลิงก์ `#id` เลื่อนนุ่ม + ไฮไลต์ตาม section (ต้องมี `id` ที่ section ปลายทาง) · `actions` จอแคบย้ายเข้าเมนู ☰ |
+| `SiteNav` | เมนูบน | `brand`, `links: {href,label}[]`, `actions`, `onDark` | ลิงก์ `#id` เลื่อนนุ่ม + ไฮไลต์ตาม section (ต้องมี `id` ที่ section ปลายทาง) · `actions` จอแคบย้ายเข้าเมนู ☰ · hero เป็นภาพ/วิดีโอสีเข้ม ใส่ `onDark` |
 | `Hero` | ส่วนแรก | `title: string[]`, `highlight`, `description`, `actions`, `badge`, `trust`, `chips` (≤4), `visual`, `layout` | **`title` เป็นอาร์เรย์บรรทัด** · `highlight` ต้องอยู่ใน title จริง · ไม่ใส่ `visual` = ภาพจำลองแดชบอร์ด |
+| `ScrollVideoHero` | ส่วนแรกแบบวิดีโอเล่นตามการเลื่อน | `src`, `title: string[]`, `highlight`, `description`, `actions`, `length`, `credit` | ใช้แทน `Hero` · ดู [หัวข้อด้านล่าง](#scrollvideohero-วิดีโอเล่นตามการเลื่อน) · คู่กับ `SiteNav onDark` |
 | `LogoCloud` | โลโก้ลูกค้า | `title`, `logos: {name, icon?}[]` | ใช้รูปโลโก้จริงใส่ใน `icon` (`<img className="h-6">`) |
 | `StatsBand` | ตัวเลขผลงาน | `stats: {value, label, prefix?, suffix?, decimals?}[]` | `value` เป็น number (วิ่งขึ้น) · หน่วยใส่ `suffix` |
 | `FeatureBento` | จุดเด่น/บริการ | `features: {icon, title, description, visual?, wide?}[]` + หัวข้อ | 4–6 ใบ · `wide` 1–2 ใบให้กริดสวย |
@@ -20,6 +21,31 @@ import ทั้งหมดจาก `@/components/blocks` · props ครบ: 
 | `SiteFooter` | ท้ายเว็บ | `brand`, `columns`, `onSubscribe`, `legal` | `onSubscribe(email)` คืน Promise (ตรวจอีเมลให้) · ไม่ใส่ = ไม่มีช่องสมัคร |
 
 หัวข้อของ section (`eyebrow` · `title` · `highlight` · `description` · `id`) มีรูปแบบเดียวกันทุกบล็อกที่เป็น section
+
+## ScrollVideoHero: วิดีโอเล่นตามการเลื่อน
+
+เลื่อนลงแล้ววิดีโอเดินหน้า เลื่อนขึ้นแล้วถอยหลัง หัวข้อจางออกตอนเริ่ม แล้ว `description` กับ `actions` โผล่ขึ้นมาตอนวิดีโอใกล้จบ จากนั้นเลื่อนต่อไปยัง section ถัดไปได้ตามปกติ เหมาะกับสินค้าหรือบริการที่ "เห็นการเปลี่ยนแปลง" เช่น ดอกไม้บาน รถ/อาคารหมุนรอบ ประกอบสินค้า หรือบินเข้าหาสถานที่
+
+```tsx-snippet
+<SiteNav onDark brand={…} links={…} />
+<ScrollVideoHero
+  src="/media/hero.mp4" poster="/media/hero.jpg"
+  title={['ทุกความรู้สึก', 'ผลิบานได้']} highlight="ผลิบาน"
+  description="ข้อความที่โผล่ตอนวิดีโอจบ" actions={<Link …>…</Link>}
+  length={3}   // ความยาวการเลื่อน (จำนวนจอ) · ยาวขึ้น = วิดีโอเดินช้าลง
+/>
+```
+
+- **ห้ามเขียนแบบล็อกหน้าจอเอง** (ตั้ง `body` เป็น `position: fixed` แล้วดัก wheel/touch มากรอวิดีโอ อย่างตัวอย่างที่เจอบนเว็บแจกคอมโพเนนต์) แบบนั้นทำให้คีย์บอร์ด scrollbar และลิงก์ `#anchor` ใช้ไม่ได้ ผู้ใช้ที่ตั้งลดการเคลื่อนไหวติดอยู่ในหน้า และถ้าลืมปลดล็อกจะเลื่อนไปเนื้อหาด้านล่างไม่ได้เลย บล็อกนี้ใช้การเลื่อนปกติ + `sticky`
+- **วิดีโอ:** วางไว้ใน `public/` ของโปรเจกต์ (ไม่ดึงจากเว็บคนอื่น) ยาว 4–10 วินาที ไม่มีเสียง กว้าง 1280–1920px · **ต้องเข้ารหัสให้ทุกเฟรมเป็น keyframe** ไม่งั้นกรอแล้วกระตุก (ไฟล์ใหญ่ขึ้นราว 2–4 เท่า จึงลดความละเอียด/ความยาวช่วย):
+
+  ```bash
+  ffmpeg -i input.mp4 -an -vf "scale=1600:-2,fps=30" -c:v libx264 -g 1 -crf 26 -preset slow -pix_fmt yuv420p -movflags +faststart public/media/hero.mp4
+  ffmpeg -i public/media/hero.mp4 -frames:v 1 -q:v 3 public/media/hero.jpg   # poster = เฟรมแรก
+  ```
+- แหล่งวิดีโอใช้ฟรี (ตรวจเงื่อนไขของแต่ละคลิปก่อนใช้): Pexels Videos, Pixabay Videos, Mixkit, Coverr · หรือถ่ายเอง/เรนเดอร์ 3D ของสินค้าจริงจะดีที่สุด
+- เลือกคลิปที่ "เฟรมท้าย" สวยที่สุด เพราะข้อความท้ายและผู้ใช้ที่ตั้งลดการเคลื่อนไหวจะเห็นเฟรมนั้น · บล็อกหรี่วิดีโอลงตอนข้อความท้ายโผล่ให้อ่านออกเอง
+- ต้องมีเนื้อหาต่อจาก hero เสมอ (StatsBand, FeatureBento …) ให้ผู้ใช้รู้ว่าเลื่อนต่อได้
 
 ## ปรับให้เข้ากับประเภทเว็บ
 

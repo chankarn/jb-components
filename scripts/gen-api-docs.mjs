@@ -18,8 +18,8 @@ const GROUPS = [
   ['การนำทางและโครงหน้า', ['AppShell.tsx', 'Tabs.tsx', 'Breadcrumb.tsx', 'Stepper.tsx', 'Accordion.tsx', 'PillSwitch.tsx', 'ThemeProvider.tsx', 'Kbd.tsx']],
   ['แสดงข้อมูลและหลังบ้าน', ['admin/kit.tsx', 'admin/RowMenu.tsx', 'Table.tsx', 'StatusBadge.tsx', 'Avatar.tsx', 'EmptyState.tsx', 'ProgressRing.tsx', 'AnimatedNumber.tsx', 'Loading.tsx', 'ExpandButton.tsx', 'ShareButtons.tsx', 'Scheduler.tsx']],
   ['สื่อและการเคลื่อนไหว', ['MediaLightbox.tsx', 'Carousel.tsx', 'Marquee.tsx', 'BlobArt.tsx']],
-  ['กราฟและแดชบอร์ด', ['charts/ChartCard.tsx', 'charts/TrendChart.tsx', 'charts/BarsChart.tsx', 'charts/DonutChart.tsx', 'charts/Heatmap.tsx', 'charts/CalendarHeatmap.tsx', 'charts/KpiCard.tsx', 'charts/Sparkline.tsx', 'charts/RankList.tsx', 'charts/theme.tsx']],
-  ['บล็อกหน้าบ้าน (landing/marketing)', ['blocks/Reveal.tsx', 'blocks/SiteNav.tsx', 'blocks/Hero.tsx', 'blocks/Sections.tsx', 'blocks/Closing.tsx']],
+  ['กราฟและแดชบอร์ด', ['charts/ChartCard.tsx', 'charts/TrendChart.tsx', 'charts/BarsChart.tsx', 'charts/DonutChart.tsx', 'charts/Heatmap.tsx', 'charts/CalendarHeatmap.tsx', 'charts/CalendarSkyline.tsx', 'charts/KpiCard.tsx', 'charts/Sparkline.tsx', 'charts/RankList.tsx', 'charts/theme.tsx']],
+  ['บล็อกหน้าบ้าน (landing/marketing)', ['blocks/Reveal.tsx', 'blocks/SiteNav.tsx', 'blocks/Hero.tsx', 'blocks/ScrollVideoHero.tsx', 'blocks/Sections.tsx', 'blocks/Closing.tsx']],
   ['ฟังก์ชันช่วย (lib)', ['../lib/utils.ts', '../lib/motion-fx.ts', '../lib/platform.ts', '../lib/toast-store.ts', '../lib/ci-theme.ts', '../lib/ci-css.ts', '../lib/ci-store.ts', '../lib/chart-palette.ts', '../lib/chart-math.ts', '../lib/calendar.ts', '../lib/schedule.ts', '../lib/media.ts', '../lib/tags.ts', '../lib/file-drop.ts', '../lib/placement.ts']],
 ];
 

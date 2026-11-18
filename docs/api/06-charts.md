@@ -194,6 +194,43 @@ calendarTable(days: DayValue[], opts: { lang: "th" | "en"; dateLabel: string; va
 ```
 
 
+## `@/components/charts/CalendarSkyline`
+
+```ts
+import { CalendarSkyline } from '@/components/charts/CalendarSkyline';
+```
+
+### `CalendarSkyline`
+
+CalendarSkyline: calendar heatmap ทั้งปีที่ "ยกขึ้น" เป็นเมืองตึก 3 มิติ และพับกลับเป็นแผ่นแบนได้
+- เป็นฉากเดียว กล้องตัวเดียวเหวี่ยงจากมองตรงลง (แบน) ไปมุมเฉียง ขณะที่แท่งแต่ละสัปดาห์ยกขึ้นเป็นคลื่นจากเก่าไปใหม่
+- ข้อมูลและระดับสีเหมือน `CalendarHeatmap` (`days: {date, value}[]` · สีเฉดเดียวจากสีหลัก ตาม CI/โหมดมืด)
+- ชี้/แตะดูค่ารายวัน · ลูกศรเดินทีละวัน/สัปดาห์ · ชี้สีในคำอธิบายเพื่อเน้นระดับนั้น · โหมด 3 มิติลากเพื่อหมุน ดับเบิลคลิกกลับมุมเดิม
+- เห็นครั้งแรกค่อยยกขึ้น (เลื่อนมาถึงก่อน) · ผู้ใช้ที่ตั้งลดการเคลื่อนไหวเปลี่ยนมุมมองทันทีไม่มีอนิเมชัน
+- วาดบน canvas (เร็วกับ 371 แท่ง) จึงควรมีตารางข้อมูลคู่กันผ่าน ChartCard + `calendarTable` เหมือน CalendarHeatmap
+
+
+| prop | ชนิด | ค่าตั้งต้น | คำอธิบาย |
+|---|---|---|---|
+| `days` **(จำเป็น)** | `DayValue[]` |  |  |
+| `from` | `string` |  |  |
+| `to` | `string` |  |  |
+| `weekStart` | `0 \| 1` | `0` | 0 = แถวบนสุดเป็นวันอาทิตย์ (แบบ GitHub) · 1 = วันจันทร์ |
+| `valueLabel` | `string` |  | ชื่อหน่วย เช่น "ครั้ง" "commit" |
+| `valueFormat` | `((n: number) => string)` | `formatFull` |  |
+| `view` | `"3d" \| "flat"` |  | ควบคุมมุมมองจากภายนอก |
+| `defaultView` | `"3d" \| "flat"` | `'3d'` |  |
+| `onViewChange` | `((v: View) => void)` |  |  |
+| `heightScale` | `number` | `1` | คูณความสูงแท่งในโหมด 3 มิติ |
+| `duration` | `number` | `1300` | ความยาวอนิเมชันเปลี่ยนมุมมอง (ms) |
+| `orbit` | `boolean` | `true` | ลากเพื่อหมุนในโหมด 3 มิติ |
+| `showStats` | `boolean` | `true` | แถวสถิติ: รวม · วันที่มากที่สุด · ต่อเนื่องยาวสุด · ต่อเนื่องตอนนี้ |
+| `showToggle` | `boolean` | `true` |  |
+| `onDayClick` | `((day: DayValue) => void)` |  |  |
+| `label` | `string` |  | ชื่อกราฟสำหรับ screen reader |
+| `className` | `string` |  |  |
+
+
 ## `@/components/charts/KpiCard`
 
 ```ts
@@ -269,7 +306,7 @@ import { RankList } from '@/components/charts/RankList';
 ## `@/components/charts/theme`
 
 ```ts
-import { useSeriesToggle, ChartLegend, TooltipCard, SeriesTooltip, seriesTable, formatCompact, formatFull, niceTicks, seriesColor, INK, heatLevelColor, Series, colorOf, useUid, ChartTable } from '@/components/charts/theme';
+import { useSeriesToggle, ChartLegend, TooltipCard, SeriesTooltip, seriesTable, formatCompact, formatFull, niceTicks, seriesColor, INK, HEAT_MIX, heatLevelColor, Series, colorOf, useUid, ChartTable } from '@/components/charts/theme';
 ```
 
 ### ฟังก์ชัน `useSeriesToggle`
@@ -362,6 +399,13 @@ seriesColor(slot: number) => string
 สีโครงกราฟ ล้วนมาจากโทเคนข้อความ/พื้นผิว จึงเปลี่ยนตามธีมสว่าง/มืดเอง
 
 ชนิด: `{ grid: string; axis: string; hover: string; muted: string; text: string; textSoft: string; textStrong: string; surface: string; }`
+
+### `HEAT_MIX`
+
+สเกลสีแบบแยกระดับ 0–4 ของ calendar heatmap (0 = ไม่มีกิจกรรม) — เฉดเดียวจากสีหลัก อ่อน→เข้ม ตามสี CI/ธีม/ฝั่งเอง
+ระดับ 1–4 = สัดส่วนของ brand-700 ผสมลงใน brand-100
+
+ชนิด: `number[]`
 
 ### ฟังก์ชัน `heatLevelColor`
 

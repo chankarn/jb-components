@@ -7,7 +7,7 @@ import { Button } from '@/components/ui';
 import { Tabs } from '@/components/Tabs';
 import { ThemeToggle } from '@/components/ThemeProvider';
 import {
-  BarsChart, CalendarHeatmap, calendarTable, ChartCard, ChartLegend, DonutChart, Heatmap, KpiCard, RankList, TrendChart, seriesTable, formatCompact, type Series,
+  BarsChart, CalendarHeatmap, CalendarSkyline, calendarTable, ChartCard, ChartLegend, DonutChart, Heatmap, KpiCard, RankList, TrendChart, seriesTable, formatCompact, type Series,
 } from '@/components/charts';
 import { CiPanel } from '../CiPanel';
 import { calendarStats, type DayValue } from '@/lib/calendar-heatmap';
@@ -184,6 +184,12 @@ export function DashboardDemo() {
           table={calendarTable(ACTIVITY, { lang, dateLabel: 'วันที่', valueLabel: 'ครั้ง' })}
         >
           <CalendarHeatmap days={ACTIVITY} valueLabel="ครั้ง" label="กิจกรรมการเรียนรายวัน" />
+        </ChartCard>
+        <ChartCard
+          title="ข้อมูลชุดเดียวกันแบบเมืองตึก (CalendarSkyline)" description="สลับแบน/3 มิติ · ลากเพื่อหมุน · ชี้สีในคำอธิบายเพื่อเน้นระดับ" loading={loading}
+          table={calendarTable(ACTIVITY, { lang, dateLabel: 'วันที่', valueLabel: 'ครั้ง' })}
+        >
+          <CalendarSkyline days={ACTIVITY} valueLabel="ครั้ง" label="กิจกรรมการเรียนรายวัน" />
         </ChartCard>
       </section>
 

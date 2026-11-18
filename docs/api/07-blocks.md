@@ -69,6 +69,7 @@ SiteNav: แถบเมนูบนของเว็บหน้าบ้า�
 - ด้านบนสุดโปร่งใส เลื่อนลงแล้วเป็นพื้นเบลอมีเงา (ลอยเป็นแคปซูลบนจอกว้าง)
 - ลิงก์แบบ `#id` เลื่อนนุ่มไป section นั้น และมีแคปซูลไฮไลต์เลื่อนตาม section ที่กำลังอ่าน (scrollspy)
 - จอแคบ: ปุ่ม ☰ เปิดเมนูลงมาพร้อมลิงก์ไล่โผล่ทีละอัน · เลือกลิงก์/Esc แล้วปิด
+- `onDark`: ตอนอยู่บนสุด (ยังโปร่งใส) วางทับภาพ/วิดีโอสีเข้ม → ตัวหนังสือขาว · เลื่อนลงแล้วกลับเป็นสีปกติ
 
 
 | prop | ชนิด | ค่าตั้งต้น | คำอธิบาย |
@@ -76,6 +77,7 @@ SiteNav: แถบเมนูบนของเว็บหน้าบ้า�
 | `brand` **(จำเป็น)** | `{ name: string; mark?: ReactNode; href?: string \| undefined; }` |  |  |
 | `links` **(จำเป็น)** | `SiteLink[]` |  |  |
 | `actions` | `ReactNode` |  | ปุ่มขวา เช่น เข้าสู่ระบบ / เริ่มใช้ฟรี (จอแคบย้ายไปอยู่ในเมนู) |
+| `onDark` | `boolean` | `false` | hero ด้านล่างเป็นภาพ/วิดีโอสีเข้ม (เช่น ScrollVideoHero) |
 | `className` | `string` |  |  |
 
 ### type `SiteLink`
@@ -126,6 +128,37 @@ Hero: ส่วนแรกของหน้า — พื้นหลังแ
 ```ts
 type HeroChip = { icon?: React.ReactNode; label: string; value?: string; className?: string };
 ```
+
+
+## `@/components/blocks/ScrollVideoHero`
+
+```ts
+import { ScrollVideoHero } from '@/components/blocks/ScrollVideoHero';
+```
+
+### `ScrollVideoHero`
+
+ScrollVideoHero: hero เต็มจอที่วิดีโอเล่นตามการเลื่อน (เลื่อนลง = เดินหน้า เลื่อนขึ้น = ถอยหลัง)
+- ใช้การเลื่อนปกติของเบราว์เซอร์: section สูง `length` เท่าของจอ วิดีโอตรึงด้วย sticky — ไม่ล็อก body ไม่ดัก wheel/touch
+  คีย์บอร์ด (Space/ลูกศร/Page Down) scrollbar และลิงก์ #anchor ใช้ได้ครบ เลื่อนสุดแล้วไหลต่อไปยัง section ถัดไปเอง
+- ช่วงแรก: หัวข้อจางและเบลอออก · ช่วงท้าย: `description` + `actions` ชัดขึ้นมาตอนวิดีโอใกล้จบ
+- ผู้ใช้ที่ตั้งลดการเคลื่อนไหว: สูงหนึ่งจอ แสดงเฟรมท้ายของวิดีโอนิ่งๆ พร้อมข้อความทั้งหมด
+- วิดีโอควรเข้ารหัสให้ทุกเฟรมเป็น keyframe ไม่งั้นกรอแล้วกระตุก (ดู docs/guide/components/blocks.md)
+
+
+| prop | ชนิด | ค่าตั้งต้น | คำอธิบาย |
+|---|---|---|---|
+| `src` **(จำเป็น)** | `string` |  | ไฟล์วิดีโอ (mp4/webm) — ควรวางใน public/ ของโปรเจกต์เอง |
+| `poster` | `string` |  | ภาพก่อนวิดีโอโหลดเสร็จ (เฟรมแรกของวิดีโอ) |
+| `eyebrow` | `string` |  |  |
+| `title` **(จำเป็น)** | `string[]` |  | อาร์เรย์บรรทัด (ภาษาไทยตัดบรรทัดเอง) |
+| `highlight` | `string` |  | ข้อความในบรรทัดที่เป็นสีเน้น (สีรองของ CI) |
+| `description` | `ReactNode` |  | ข้อความที่โผล่ตอนวิดีโอใกล้จบ |
+| `actions` | `ReactNode` |  | ปุ่มที่โผล่พร้อม description |
+| `scrollHint` | `string` | `'เลื่อนลง'` |  |
+| `credit` | `ReactNode` |  | เครดิตวิดีโอ มุมขวาล่าง |
+| `length` | `number` | `3` | ความยาวการเลื่อนทั้งหมด หน่วยเป็นจำนวนจอ (ค่าตั้งต้น 3 = เลื่อน 2 จอจึงจบวิดีโอ) |
+| `className` | `string` |  |  |
 
 
 ## `@/components/blocks/Sections`

@@ -8,6 +8,6 @@
 - [การนำทางและโครงหน้า](./03-navigation.md) — AppShell, Tabs, Breadcrumb, Stepper, Accordion, PillSwitch, ThemeProvider, Kbd
 - [แสดงข้อมูลและหลังบ้าน](./04-data.md) — kit, RowMenu, Table, StatusBadge, Avatar, EmptyState, ProgressRing, AnimatedNumber, Loading, ExpandButton, ShareButtons, Scheduler
 - [สื่อและการเคลื่อนไหว](./05-media.md) — MediaLightbox, Carousel, Marquee, BlobArt
-- [กราฟและแดชบอร์ด](./06-charts.md) — ChartCard, TrendChart, BarsChart, DonutChart, Heatmap, CalendarHeatmap, KpiCard, Sparkline, RankList, theme
-- [บล็อกหน้าบ้าน (landing/marketing)](./07-blocks.md) — Reveal, SiteNav, Hero, Sections, Closing
+- [กราฟและแดชบอร์ด](./06-charts.md) — ChartCard, TrendChart, BarsChart, DonutChart, Heatmap, CalendarHeatmap, CalendarSkyline, KpiCard, Sparkline, RankList, theme
+- [บล็อกหน้าบ้าน (landing/marketing)](./07-blocks.md) — Reveal, SiteNav, Hero, ScrollVideoHero, Sections, Closing
 - [ฟังก์ชันช่วย (lib)](./08-lib.md) — utils, motion-fx, platform, toast-store, ci-theme, ci-css, ci-store, chart-palette, chart-math, calendar, schedule, media, tags, file-drop, placement
