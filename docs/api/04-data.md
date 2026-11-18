@@ -536,7 +536,10 @@ CalendarWeek: ปฏิทินรายสัปดาห์ (7 วัน × �
 | `onCreate` | `((slot: EventChange) => void)` |  | มีค่า = กด/ลากบนช่องว่างเพื่อสร้าง (กดเฉยๆ ได้ช่วง 1 ชั่วโมง) |
 | `renderEvent` | `((ev: SchedEvent, info: { start: number; end: number; compact: boolean; }) => ReactNode)` |  | วาดเนื้อหาในกล่อง event เอง |
 | `blocked` | `Blocked[]` |  | ช่วงที่สร้างไม่ได้ (ห้องปิด วันหยุด ลา) — วาดเป็นพื้นลายทแยง (+ `label`) กดหรือลากทับแล้วไม่เรียก `onCreate` ระวัง: ยังย้าย/ปรับ event เข้าช่วงนี้ได้ ตรวจใน `onEventChange` เอง |
-| `blockPast` | `boolean` |  | true = ช่วงที่ผ่านไปแล้ว (ก่อน "ตอนนี้") เป็นช่วงปิดด้วย |
+| `blockPast` | `boolean \| "slot"` |  | ช่วงที่ผ่านไปแล้วเป็นช่วงปิด: true = ถึง "ตอนนี้" · 'slot' = ถึงต้นช่องปัจจุบัน (ช่องที่กำลังดำเนินอยู่ยังจองได้) |
+| `dimPast` | `boolean` |  | true = event ที่จบไปแล้วจางลง |
+| `nowColor` | `string` |  | สีของเส้น/ป้าย "ตอนนี้" (สี CSS ใดก็ได้) · ค่าตั้งต้นสี danger |
+| `resourceAvatars` | `boolean` |  | ResourceDay/ResourceTimeline: false = หัวคอลัมน์ไม่มี Avatar (ใช้แถบสีของทรัพยากรแทน) — เหมาะกับห้อง รถ เครื่องมือ |
 | `now` | `string` |  | เวลา "ตอนนี้" `YYYY-MM-DDTHH:mm` (เช่น เวลาจาก server / Asia/Bangkok) · ไม่ใส่ = นาฬิกาเครื่อง และเดินเองทุก 30 วินาที |
 | `createDuration` | `number` |  | ความยาว (นาที) ของช่วงที่สร้างเมื่อกดเฉยๆ หรือกด Enter บนช่อง (ค่าตั้งต้น 60) |
 | `freeLabels` | `boolean` |  | true = เขียน "ว่าง 11:00–14:00" ในช่วงว่างที่ยาวพอ (ไม่นับช่วงปิดและนอกเวลาทำการ) |
@@ -572,7 +575,10 @@ ResourceDay: วันเดียว คอลัมน์ละทรัพย
 | `onCreate` | `((slot: EventChange) => void)` |  | มีค่า = กด/ลากบนช่องว่างเพื่อสร้าง (กดเฉยๆ ได้ช่วง 1 ชั่วโมง) |
 | `renderEvent` | `((ev: SchedEvent, info: { start: number; end: number; compact: boolean; }) => ReactNode)` |  | วาดเนื้อหาในกล่อง event เอง |
 | `blocked` | `Blocked[]` |  | ช่วงที่สร้างไม่ได้ (ห้องปิด วันหยุด ลา) — วาดเป็นพื้นลายทแยง (+ `label`) กดหรือลากทับแล้วไม่เรียก `onCreate` ระวัง: ยังย้าย/ปรับ event เข้าช่วงนี้ได้ ตรวจใน `onEventChange` เอง |
-| `blockPast` | `boolean` |  | true = ช่วงที่ผ่านไปแล้ว (ก่อน "ตอนนี้") เป็นช่วงปิดด้วย |
+| `blockPast` | `boolean \| "slot"` |  | ช่วงที่ผ่านไปแล้วเป็นช่วงปิด: true = ถึง "ตอนนี้" · 'slot' = ถึงต้นช่องปัจจุบัน (ช่องที่กำลังดำเนินอยู่ยังจองได้) |
+| `dimPast` | `boolean` |  | true = event ที่จบไปแล้วจางลง |
+| `nowColor` | `string` |  | สีของเส้น/ป้าย "ตอนนี้" (สี CSS ใดก็ได้) · ค่าตั้งต้นสี danger |
+| `resourceAvatars` | `boolean` |  | ResourceDay/ResourceTimeline: false = หัวคอลัมน์ไม่มี Avatar (ใช้แถบสีของทรัพยากรแทน) — เหมาะกับห้อง รถ เครื่องมือ |
 | `now` | `string` |  | เวลา "ตอนนี้" `YYYY-MM-DDTHH:mm` (เช่น เวลาจาก server / Asia/Bangkok) · ไม่ใส่ = นาฬิกาเครื่อง และเดินเองทุก 30 วินาที |
 | `createDuration` | `number` |  | ความยาว (นาที) ของช่วงที่สร้างเมื่อกดเฉยๆ หรือกด Enter บนช่อง (ค่าตั้งต้น 60) |
 | `freeLabels` | `boolean` |  | true = เขียน "ว่าง 11:00–14:00" ในช่วงว่างที่ยาวพอ (ไม่นับช่วงปิดและนอกเวลาทำการ) |
@@ -607,7 +613,10 @@ ResourceTimeline: แถวละทรัพยากร เวลาไหล�
 | `onCreate` | `((slot: EventChange) => void)` |  | มีค่า = กด/ลากบนช่องว่างเพื่อสร้าง (กดเฉยๆ ได้ช่วง 1 ชั่วโมง) |
 | `renderEvent` | `((ev: SchedEvent, info: { start: number; end: number; compact: boolean; }) => ReactNode)` |  | วาดเนื้อหาในกล่อง event เอง |
 | `blocked` | `Blocked[]` |  | ช่วงที่สร้างไม่ได้ (ห้องปิด วันหยุด ลา) — วาดเป็นพื้นลายทแยง (+ `label`) กดหรือลากทับแล้วไม่เรียก `onCreate` ระวัง: ยังย้าย/ปรับ event เข้าช่วงนี้ได้ ตรวจใน `onEventChange` เอง |
-| `blockPast` | `boolean` |  | true = ช่วงที่ผ่านไปแล้ว (ก่อน "ตอนนี้") เป็นช่วงปิดด้วย |
+| `blockPast` | `boolean \| "slot"` |  | ช่วงที่ผ่านไปแล้วเป็นช่วงปิด: true = ถึง "ตอนนี้" · 'slot' = ถึงต้นช่องปัจจุบัน (ช่องที่กำลังดำเนินอยู่ยังจองได้) |
+| `dimPast` | `boolean` |  | true = event ที่จบไปแล้วจางลง |
+| `nowColor` | `string` |  | สีของเส้น/ป้าย "ตอนนี้" (สี CSS ใดก็ได้) · ค่าตั้งต้นสี danger |
+| `resourceAvatars` | `boolean` |  | ResourceDay/ResourceTimeline: false = หัวคอลัมน์ไม่มี Avatar (ใช้แถบสีของทรัพยากรแทน) — เหมาะกับห้อง รถ เครื่องมือ |
 | `now` | `string` |  | เวลา "ตอนนี้" `YYYY-MM-DDTHH:mm` (เช่น เวลาจาก server / Asia/Bangkok) · ไม่ใส่ = นาฬิกาเครื่อง และเดินเองทุก 30 วินาที |
 | `createDuration` | `number` |  | ความยาว (นาที) ของช่วงที่สร้างเมื่อกดเฉยๆ หรือกด Enter บนช่อง (ค่าตั้งต้น 60) |
 | `freeLabels` | `boolean` |  | true = เขียน "ว่าง 11:00–14:00" ในช่วงว่างที่ยาวพอ (ไม่นับช่วงปิดและนอกเวลาทำการ) |

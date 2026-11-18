@@ -41,8 +41,14 @@ type CommonProps = {
    * ระวัง: ยังย้าย/ปรับ event เข้าช่วงนี้ได้ ตรวจใน `onEventChange` เอง
    */
   blocked?: Blocked[];
-  /** true = ช่วงที่ผ่านไปแล้ว (ก่อน "ตอนนี้") เป็นช่วงปิดด้วย */
-  blockPast?: boolean;
+  /** ช่วงที่ผ่านไปแล้วเป็นช่วงปิด: true = ถึง "ตอนนี้" · 'slot' = ถึงต้นช่องปัจจุบัน (ช่องที่กำลังดำเนินอยู่ยังจองได้) */
+  blockPast?: boolean | 'slot';
+  /** true = event ที่จบไปแล้วจางลง */
+  dimPast?: boolean;
+  /** สีของเส้น/ป้าย "ตอนนี้" (สี CSS ใดก็ได้) · ค่าตั้งต้นสี danger */
+  nowColor?: string;
+  /** ResourceDay/ResourceTimeline: false = หัวคอลัมน์ไม่มี Avatar (ใช้แถบสีของทรัพยากรแทน) — เหมาะกับห้อง รถ เครื่องมือ */
+  resourceAvatars?: boolean;
   /** เวลา "ตอนนี้" `YYYY-MM-DDTHH:mm` (เช่น เวลาจาก server / Asia/Bangkok) · ไม่ใส่ = นาฬิกาเครื่อง และเดินเองทุก 30 วินาที */
   now?: string;
   /** ความยาว (นาที) ของช่วงที่สร้างเมื่อกดเฉยๆ หรือกด Enter บนช่อง (ค่าตั้งต้น 60) */
@@ -91,7 +97,7 @@ type Drag =
 
 function TimeGrid({
   axis, groups, events, startHour = 7, endHour = 21, step = 15, businessHours = [9, 18], onEventClick, onEventChange, onCreate, renderEvent,
-  blocked, blockPast, now: nowProp, createDuration = 60, freeLabels, freeMin = 60, renderFree,
+  blocked, blockPast, dimPast, nowColor = 'rgb(var(--danger-500))', now: nowProp, createDuration = 60, freeLabels, freeMin = 60, renderFree,
   height = 640, className, label, unit, groupMin, allowGroupMove, resourceTone, resourceColor, sideWidth,
 }: CommonProps & {
   axis: 'y' | 'x'; groups: Group[]; unit: number; groupMin: number; allowGroupMove: boolean; resourceTone?: (id?: string) => number | undefined;
@@ -156,8 +162,9 @@ function TimeGrid({
   }), [effective, groups, from, to, minDur]);
 
   const blockedBy = React.useMemo(
-    () => groups.map((g) => blockedRanges(blocked, g.ymd, g.resourceId, from, to, blockPast ? now : null)),
-    [blocked, blockPast, now, groups, from, to],
+    () => groups.map((g) => blockedRanges(blocked, g.ymd, g.resourceId, from, to,
+      blockPast && now ? (blockPast === 'slot' ? { ymd: now.ymd, min: snap(now.min, step, 'floor') } : now) : null)),
+    [blocked, blockPast, now, groups, from, to, step],
   );
   /** สีของ event: `color` > `tone` > สีของ resource > สีคำนวณจาก id */
   const colorOf = (ev: SchedEvent) => ev.color
@@ -507,6 +514,7 @@ function TimeGrid({
     // กล่องแคบ (< 96px): บรรทัดเดียวแสดงแค่ชื่อ (เวลาเต็มอยู่ใน aria-label และตอนกดดู)
     const narrow = axis === 'y' && colW > 0 && (colW * seg.span) / seg.lanes < 96;
     const timeTxt = timeRangeLabel(seg.start, seg.end);
+    const past = dimPast && now && (seg.ymd < now.ymd || (seg.ymd === now.ymd && seg.end <= now.min));
     return (
       <motion.div
         key={ev.id}
@@ -514,8 +522,9 @@ function TimeGrid({
         initial={reduce ? false : { opacity: 0, scale: 0.9, y: 6 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={reduce ? { duration: 0 } : { layout: { type: 'spring', stiffness: 520, damping: 38 }, default: { type: 'spring', stiffness: 380, damping: 28, delay: Math.min(i * 0.03, 0.3) } }}
-        className="absolute"
+        className={cn('absolute', past && 'opacity-55 saturate-[.6]')}
         style={pos}
+        data-past={past || undefined}
       >
         <button
           type="button" data-ev={ev.id}
@@ -584,9 +593,9 @@ function TimeGrid({
     const p = px(nowIn.min - from);
     return (
       <div aria-hidden className="pointer-events-none absolute z-20" style={axis === 'y' ? { left: 0, right: 0, top: p } : { top: 0, bottom: 0, left: p }}>
-        <div className={cn('absolute bg-danger-500 shadow-[0_0_10px_rgb(var(--danger-500)/.6)]', axis === 'y' ? 'inset-x-0 h-[2px] -translate-y-1/2' : 'inset-y-0 w-[2px] -translate-x-1/2')} />
-        <span className={cn('absolute size-3 rounded-full bg-danger-500 ring-[3px] ring-surface', axis === 'y' ? '-left-1.5 -translate-y-1/2' : '-top-1.5 -translate-x-1/2')}>
-          <span className="absolute inset-0 animate-ping rounded-full bg-danger-500/60 motion-reduce:hidden" />
+        <div className={cn('absolute', axis === 'y' ? 'inset-x-0 h-[2px] -translate-y-1/2' : 'inset-y-0 w-[2px] -translate-x-1/2')} style={{ background: nowColor, boxShadow: `0 0 10px color-mix(in srgb, ${nowColor} 60%, transparent)` }} />
+        <span className={cn('absolute size-3 rounded-full ring-[3px] ring-surface', axis === 'y' ? '-left-1.5 -translate-y-1/2' : '-top-1.5 -translate-x-1/2')} style={{ background: nowColor }}>
+          <span className="absolute inset-0 animate-ping rounded-full opacity-60 motion-reduce:hidden" style={{ background: nowColor }} />
         </span>
       </div>
     );
@@ -616,13 +625,17 @@ function TimeGrid({
               <div className="flex">
                 {/* เวลา */}
                 <div className="sticky left-0 z-20 w-16 shrink-0 bg-surface" style={{ height: px(span) }}>
-                  {hours.map((h) => (
-                    <span key={h} className="absolute right-2 -translate-y-1/2 text-[11px] tabular-nums text-ink-mute" style={{ top: px((h - startHour) * 60) }}>
-                      {h === startHour ? '' : `${String(h).padStart(2, '0')}:00`}
-                    </span>
-                  ))}
+                  {hours.map((h) => {
+                    // ป้ายชั่วโมงที่ถูกป้าย "ตอนนี้" ทับ (ห่างไม่ถึง 12 นาที) ซ่อนไว้ · ชั่วโมงแรกชิดบน ไม่โดนตัด
+                    const covered = nowIn && groups.some((g) => g.ymd === nowIn.ymd) && Math.abs(nowIn.min - h * 60) < 12;
+                    return (
+                      <span key={h} className={cn('absolute right-2 text-[11px] tabular-nums text-ink-mute', h === startHour ? 'translate-y-0.5' : '-translate-y-1/2', covered && 'invisible')} style={{ top: px((h - startHour) * 60) }}>
+                        {`${String(h).padStart(2, '0')}:00`}
+                      </span>
+                    );
+                  })}
                   {nowIn && groups.some((g) => g.ymd === nowIn.ymd) && (
-                    <span className="absolute right-1 z-10 -translate-y-1/2 rounded-pill bg-danger-500 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-white" style={{ top: px(nowIn.min - from) }}>
+                    <span className="absolute right-1 z-10 -translate-y-1/2 rounded-pill px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-white" style={{ top: px(nowIn.min - from), background: nowColor }}>
                       {timeRangeLabel(nowIn.min, nowIn.min).split('–')[0]}
                     </span>
                   )}
@@ -639,7 +652,7 @@ function TimeGrid({
                   ))}
                   {/* เส้น "ตอนนี้" จางๆ พาดทุกคอลัมน์ */}
                   {nowIn && groups.some((g) => g.ymd === nowIn.ymd) && groups.length > 1 && groups.every((g) => g.ymd !== nowIn.ymd || !g.resourceId) && (
-                    <div aria-hidden className="pointer-events-none absolute inset-x-0 z-[5] h-px bg-danger-500/30" style={{ top: px(nowIn.min - from) }} />
+                    <div aria-hidden className="pointer-events-none absolute inset-x-0 z-[5] h-px opacity-30" style={{ top: px(nowIn.min - from), background: nowColor }} />
                   )}
                 </div>
               </div>
@@ -656,7 +669,7 @@ function TimeGrid({
                     </span>
                   ))}
                   {nowIn && groups.some((g) => g.ymd === nowIn.ymd) && (
-                    <span className="absolute bottom-1.5 z-10 -translate-x-1/2 rounded-pill bg-danger-500 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-white" style={{ left: px(nowIn.min - from) }}>
+                    <span className="absolute bottom-1.5 z-10 -translate-x-1/2 rounded-pill px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-white" style={{ left: px(nowIn.min - from), background: nowColor }}>
                       {timeRangeLabel(nowIn.min, nowIn.min).split('–')[0]}
                     </span>
                   )}
@@ -687,7 +700,7 @@ function TimeGrid({
 
 /* ─────────────────────────── หัวคอลัมน์/แถว ─────────────────────────── */
 
-function DayHeader({ ymd, today, count, lang }: { ymd: string; today: boolean; count: number; lang: 'th' | 'en' }) {
+function DayHeader({ ymd, today, colors, lang }: { ymd: string; today: boolean; colors: string[]; lang: 'th' | 'en' }) {
   const v = ymdParts(ymd);
   return (
     <div className="flex flex-col items-center gap-1 px-1 py-2.5">
@@ -697,20 +710,20 @@ function DayHeader({ ymd, today, count, lang }: { ymd: string; today: boolean; c
         today ? 'bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-[0_8px_20px_-8px_rgb(var(--brand-600)/.8)]' : 'text-ink',
       )}>{v.d}</span>
       <span className="flex h-1.5 gap-0.5">
-        {Array.from({ length: Math.min(count, 4) }, (_, i) => <span key={i} className="size-1.5 rounded-full bg-brand-500/50" />)}
+        {colors.slice(0, 4).map((c, i) => <span key={i} className="size-1.5 rounded-full opacity-70" style={{ background: c }} />)}
       </span>
     </div>
   );
 }
 
-function ResourceHeader({ r, count, booked, layout, lang }: { r: Resource; count: number; booked: number; layout: 'column' | 'row'; lang: 'th' | 'en' }) {
+function ResourceHeader({ r, count, booked, layout, lang, avatar = true }: { r: Resource; count: number; booked: number; layout: 'column' | 'row'; lang: 'th' | 'en'; avatar?: boolean }) {
   const t = useT();
   const pct = Math.round(booked * 100);
   void lang;
   if (layout === 'column') {
     return (
       <div className="flex items-center gap-2.5 px-3 py-2.5">
-        <Avatar name={r.name} seed={r.seed ?? 1} size={34} />
+        {avatar ? <Avatar name={r.name} seed={r.seed ?? 1} size={34} /> : <span aria-hidden className="h-8 w-1.5 shrink-0 rounded-full" style={{ background: r.color ?? tone(r.tone) }} />}
         <div className="min-w-0">
           <p className="truncate text-[13px] font-semibold">{r.name}</p>
           <p className="truncate text-[11px] text-ink-mute">{r.subtitle ?? t('sched.events', { n: count })}</p>
@@ -720,7 +733,7 @@ function ResourceHeader({ r, count, booked, layout, lang }: { r: Resource; count
   }
   return (
     <div className="flex h-full items-center gap-3 px-3">
-      <Avatar name={r.name} seed={r.seed ?? 1} size={36} className="max-sm:hidden" />
+      {avatar ? <Avatar name={r.name} seed={r.seed ?? 1} size={36} className="max-sm:hidden" /> : <span aria-hidden className="h-9 w-1.5 shrink-0 rounded-full" style={{ background: r.color ?? tone(r.tone) }} />}
       <div className="min-w-0 flex-1">
         <p className="truncate text-[13px] font-semibold">{r.name}</p>
         {r.subtitle && <p className="truncate text-[11px] text-ink-mute">{r.subtitle}</p>}
@@ -760,11 +773,16 @@ export function CalendarWeek({ date, weekStartsOn = 1, hiddenWeekdays, hourHeigh
 }) {
   const { lang } = useLang();
   const [today, setToday] = React.useState<string | null>(null);
-  React.useEffect(() => setToday(toYmd(todayYmd())), []);
+  // "วันนี้" ตาม `now` ถ้าส่งมา (ให้ตรงกับเส้น "ตอนนี้") ไม่งั้นนาฬิกาเครื่อง · ตั้งหลัง mount กัน hydration ไม่ตรง
+  React.useEffect(() => setToday(rest.now ? parseDateTime(rest.now)?.ymd ?? null : toYmd(todayYmd())), [rest.now]);
+  const evColor = (e: SchedEvent) => {
+    const r = resources?.find((x) => x.id === e.resourceId);
+    return e.color ?? (e.tone != null ? tone(e.tone) : r?.color ?? tone(r?.tone ?? (e.resourceId ? hashTone(e.resourceId) : 0)));
+  };
   const groups: Group[] = weekDays(date, weekStartsOn).filter((ymd) => !hiddenWeekdays?.includes(weekdayOf(ymd))).map((ymd) => {
-    const count = daySegments(rest.events, ymd).length;
+    const colors = daySegments(rest.events, ymd).map((sg) => evColor(sg.event));
     const wd = weekdayOf(ymd);
-    const node = <DayHeader ymd={ymd} today={ymd === today} count={count} lang={lang} />;
+    const node = <DayHeader ymd={ymd} today={ymd === today} colors={colors} lang={lang} />;
     return { key: ymd, name: dayTitle(ymd, lang), ymd, today: ymd === today, weekend: wd === 0 || wd === 6, header: rest.renderHeader ? rest.renderHeader({ ymd, node }) : node };
   });
   const toneOf = (id?: string) => resources?.find((r) => r.id === id)?.tone;
@@ -791,7 +809,7 @@ export function ResourceDay({ date, resources, hourHeight = 56, minColumnWidth =
   const groups: Group[] = resources.map((r) => {
     const segs = daySegments(rest.events.filter((e) => e.resourceId === r.id), date, from, to);
     // วันเดียวทั้งตาราง → ไม่ทาพื้น "วันนี้" (ทาทุกคอลัมน์ไม่ช่วยอะไร) · เส้น "ตอนนี้" ยังแสดง
-    const node = <ResourceHeader r={r} count={segs.length} booked={bookedMinutes(segs) / (to - from)} layout="column" lang={lang} />;
+    const node = <ResourceHeader r={r} count={segs.length} booked={bookedMinutes(segs) / (to - from)} layout="column" lang={lang} avatar={rest.resourceAvatars !== false} />;
     return { key: r.id, name: r.name, ymd: date, resourceId: r.id, tone: r.tone, header: rest.renderHeader ? rest.renderHeader({ resourceId: r.id, ymd: date, node }) : node };
   });
   const toneOf = (id?: string) => resources.find((r) => r.id === id)?.tone;
@@ -820,7 +838,7 @@ export function ResourceTimeline({ date, resources, hourWidth = 132, resourceWid
   const to = (rest.endHour ?? 21) * 60;
   const groups: Group[] = resources.map((r) => {
     const segs = daySegments(rest.events.filter((e) => e.resourceId === r.id), date, from, to);
-    const node = <ResourceHeader r={r} count={segs.length} booked={bookedMinutes(segs) / (to - from)} layout="row" lang={lang} />;
+    const node = <ResourceHeader r={r} count={segs.length} booked={bookedMinutes(segs) / (to - from)} layout="row" lang={lang} avatar={rest.resourceAvatars !== false} />;
     return { key: r.id, name: r.name, ymd: date, resourceId: r.id, today: false, tone: r.tone, header: rest.renderHeader ? rest.renderHeader({ resourceId: r.id, ymd: date, node }) : node };
   });
   void today;

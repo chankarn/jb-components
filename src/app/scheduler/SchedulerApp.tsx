@@ -79,7 +79,7 @@ export function SchedulerApp({ embedded = false }: { embedded?: boolean }) {
   const meeting = preset.key === 'meeting';
   const closedRoom = preset.resources[preset.resources.length - 1];
   const meetingProps = meeting ? {
-    blockPast: true, freeLabels: true, createDuration: 60,
+    blockPast: 'slot' as const, dimPast: true, resourceAvatars: false, nowColor: 'rgb(var(--warn-500))', freeLabels: true, createDuration: 60,
     blocked: [{ resourceId: closedRoom.id, start: `${addDaysYmd(today, 1)}T00:00`, end: `${addDaysYmd(today, 2)}T00:00`, label: 'ปิดซ่อมบำรุง' }],
   } : {};
   const props = { ...meetingProps, events: shown, onEventChange: change, onCreate: create, onEventClick: setDetail, startHour: preset.startHour, endHour: preset.endHour, businessHours: preset.businessHours, step: preset.step, height: '100%', className: 'h-full' };
