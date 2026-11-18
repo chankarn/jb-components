@@ -5,7 +5,7 @@ import { buildCalendar, type CalCell, type DayValue } from '@/lib/calendar-heatm
 import { MONTHS_SHORT, WEEKDAYS, formatYmd, parseYmd } from '@/lib/calendar';
 import { useLang, useT } from '@/lib/i18n/client';
 import { cn } from '@/lib/utils';
-import { TooltipCard, formatFull, heatLevelColor, type ChartTable } from './theme';
+import { TooltipCard, categoryIndex, categorySlot, formatFull, heatLevelColor, seriesColor, type CalendarCategory, type ChartTable } from './theme';
 
 const GAP = 3;
 const LABEL_DOWS = [1, 3, 5]; // แสดงป้ายวันเฉพาะ จ./พ./ศ. (แบบ GitHub) ไม่ให้แน่น
@@ -16,10 +16,11 @@ const LABEL_DOWS = [1, 3, 5]; // แสดงป้ายวันเฉพา�
  * - ช่องก่อนวันแรก/หลังวันสุดท้ายที่ไม่เต็มสัปดาห์เป็น "ช่องว่าง" (ต่างจากวันที่มีแต่ไม่มีกิจกรรม = สีเทาจาง)
  * - ป้ายเดือนตรงสัปดาห์ที่มีวันที่ 1 · วันที่แสดงปี พ.ศ. ในภาษาไทย (lib/calendar)
  * - ชี้/โฟกัสช่องเพื่อดูวันที่และค่า · คีย์บอร์ด: ลูกศรเลื่อนทีละวัน/สัปดาห์ Home/End ไปวันแรก/วันสุดท้าย (โฟกัสได้ทีละช่อง ไม่ใช่ 365 จุด)
+ * - `categories`: ระบายสีตามหมวด (`days[].category` เช่น ประเภทการลา) ด้วยสีพาเลตกราฟแทนความเข้ม · คำอธิบายสีเป็นชื่อหมวด
  * - จอแคบเลื่อนแนวนอนได้ (ช่องไม่เล็กกว่า `cellMin` px) และเริ่มที่ช่วงล่าสุด · ควรมีตารางข้อมูลแทนคู่กันเสมอ (ดู `calendarTable` กับ ChartCard)
  */
 export function CalendarHeatmap({
-  days, from, to, weekStart = 0, valueLabel, valueFormat = formatFull, cellMin = 13, label, className,
+  days, from, to, weekStart = 0, valueLabel, valueFormat = formatFull, cellMin = 13, categories, label, className,
 }: {
   days: DayValue[];
   from?: string;
@@ -31,6 +32,8 @@ export function CalendarHeatmap({
   valueFormat?: (n: number) => string;
   /** ความกว้างช่องขั้นต่ำ (px) — ต่ำกว่านี้จะเลื่อนแนวนอนแทนการบีบช่อง */
   cellMin?: number;
+  /** ระบายสีตามหมวดของวัน (`days[].category`) แทนความเข้ม · วันที่ไม่มีค่าเป็นสีเทาเหมือนเดิม */
+  categories?: CalendarCategory[];
   /** ชื่อกราฟสำหรับ screen reader */
   label?: string;
   className?: string;
@@ -55,6 +58,15 @@ export function CalendarHeatmap({
   const [tip, setTip] = useState<{ w: number; d: number; x: number; y: number } | null>(null);
 
   const cellAt = (w: number, d: number): CalCell => grid.weeks[w]?.[d] ?? null;
+  // สีของช่อง: ตามหมวดเมื่อมี `categories` (หมวดที่ไม่รู้จักใช้สีความเข้มเดิม) ไม่งั้นตามระดับ
+  const cellColor = (c: NonNullable<CalCell>) => {
+    const i = c.value > 0 ? categoryIndex(categories, c.category) : -1;
+    return i >= 0 ? seriesColor(categorySlot(categories!, i)) : heatLevelColor(c.level);
+  };
+  const cellCategory = (c: NonNullable<CalCell>) => {
+    const i = c.value > 0 ? categoryIndex(categories, c.category) : -1;
+    return i >= 0 ? categories![i].label : undefined;
+  };
   const focusCell = (w: number, d: number) => { setCursor({ w, d }); refs.current.get(`${w}-${d}`)?.focus(); };
 
   function onKey(e: React.KeyboardEvent, w: number, d: number) {
@@ -114,11 +126,11 @@ export function CalendarHeatmap({
                 <button
                   key={c.date} type="button" ref={(el) => { if (el) refs.current.set(`${w}-${d}`, el); else refs.current.delete(`${w}-${d}`); }}
                   tabIndex={cur.w === w && cur.d === d ? 0 : -1}
-                  aria-label={`${formatYmd(parseYmd(c.date)!, lang)}: ${valueFormat(c.value)}${valueLabel ? ` ${valueLabel}` : ''}`}
+                  aria-label={`${formatYmd(parseYmd(c.date)!, lang)}: ${cellCategory(c) ? `${cellCategory(c)} ` : ''}${valueFormat(c.value)}${valueLabel ? ` ${valueLabel}` : ''}`}
                   onMouseEnter={(e) => show(e.currentTarget, w, d)} onFocus={(e) => { setCursor({ w, d }); show(e.currentTarget, w, d); }} onBlur={() => setTip(null)}
                   onKeyDown={(e) => onKey(e, w, d)}
                   className="aspect-square w-full rounded-[3px] outline-none transition-shadow hover:ring-2 hover:ring-ink/30 focus-visible:ring-2 focus-visible:ring-ink/60"
-                  style={{ gridColumn: w + 2, gridRow: d + 2, background: heatLevelColor(c.level) }}
+                  style={{ gridColumn: w + 2, gridRow: d + 2, background: cellColor(c) }}
                 />
               ) : null,
             ),
@@ -126,17 +138,28 @@ export function CalendarHeatmap({
         </div>
       </div>
 
-      <div className="mt-3 flex items-center justify-end gap-1.5 text-[11px] text-ink-mute" aria-hidden>
-        <span>{t('chart.less')}</span>
-        {[0, 1, 2, 3, 4].map((l) => <span key={l} className="size-3 rounded-[3px]" style={{ background: heatLevelColor(l) }} />)}
-        <span>{t('chart.more')}</span>
-      </div>
+      {categories?.length ? (
+        <ul className="mt-3 flex flex-wrap items-center justify-end gap-x-3 gap-y-1 text-[11px] text-ink-mute">
+          {categories.map((c, i) => (
+            <li key={c.key} className="flex items-center gap-1.5">
+              <span aria-hidden className="size-3 rounded-[3px]" style={{ background: seriesColor(categorySlot(categories, i)) }} />
+              {c.label}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="mt-3 flex items-center justify-end gap-1.5 text-[11px] text-ink-mute" aria-hidden>
+          <span>{t('chart.less')}</span>
+          {[0, 1, 2, 3, 4].map((l) => <span key={l} className="size-3 rounded-[3px]" style={{ background: heatLevelColor(l) }} />)}
+          <span>{t('chart.more')}</span>
+        </div>
+      )}
 
       {tip && tipCell && (
         <div className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full pb-2" style={{ left: tip.x, top: tip.y }}>
           <TooltipCard
             title={formatYmd(parseYmd(tipCell.date)!, lang)}
-            rows={[{ key: 'v', label: valueLabel ?? '', value: valueFormat(tipCell.value), color: heatLevelColor(tipCell.level) }]}
+            rows={[{ key: 'v', label: cellCategory(tipCell) ?? valueLabel ?? '', value: valueFormat(tipCell.value), color: cellColor(tipCell) }]}
             className="min-w-[7rem]"
           />
         </div>

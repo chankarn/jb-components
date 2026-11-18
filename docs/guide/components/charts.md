@@ -192,6 +192,10 @@ export function YearInReview() {
 | หน้าโปรไฟล์ สรุปปี (year in review) หน้าแรกของแดชบอร์ดที่อยากให้ดูมีชีวิต | หน้าทำงานที่ต้องอ่านค่าเร็วๆ ทีละหลายวัน → `CalendarHeatmap` อ่านง่ายกว่า |
 | ข้อมูลประมาณ 1 ปีหรือน้อยกว่า | ข้อมูลหลายปี → แยกทีละปี หรือ `TrendChart` รายสัปดาห์ |
 
+- **ระบายสีตามหมวด** (เช่น ประเภทการลา ประเภทงาน): ใส่ `category` ในแต่ละวัน + `categories={[{ key, label, slot? }]}` — สีมาจากพาเลตกราฟ (`--chart-1..8` ตาม CI) แทนความเข้ม · วันที่มีหลายหมวดใช้หมวดที่ค่ารวมมากสุด · คำอธิบายสีเป็นชื่อหมวด (ชี้เพื่อเน้นหมวดนั้น) · ใช้ได้ทั้ง `CalendarSkyline` และ `CalendarHeatmap`
+  ```tsx
+  <CalendarSkyline days={[{ date: '2026-03-09', value: 1, category: 'sick' }]} categories={[{ key: 'sick', label: 'ลาป่วย', slot: 3 }, { key: 'vacation', label: 'ลาพักร้อน', slot: 1 }]} />
+  ```
 - ควบคุมมุมมองได้: `view` + `onViewChange` (หรือ `defaultView="flat"` ให้เริ่มแบบแบน) · `showToggle={false}` ซ่อนปุ่มสลับ · `showStats={false}` เมื่อหน้ามี `KpiCard` สรุปอยู่แล้ว
 - 3 มิติ: ลากเพื่อหมุน (นิ้วลากแนวนอนหมุน ลากแนวตั้งยังเลื่อนหน้าได้) · ดับเบิลคลิกกลับมุมเดิม · `orbit={false}` ปิด · `heightScale` ปรับความสูง
 - วาดบน canvas: screen reader อ่านสรุปรวม + ปุ่มลูกศรอ่านรายวัน (ประกาศผ่าน aria-live) — **ใส่ใน `ChartCard` พร้อม `table={calendarTable(...)}` เสมอ** ให้มีตารางข้อมูลแทน

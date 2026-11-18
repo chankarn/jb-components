@@ -170,6 +170,7 @@ Calendar heatmap ทั้งปี (แบบ GitHub): คอลัมน์ = 
 - ช่องก่อนวันแรก/หลังวันสุดท้ายที่ไม่เต็มสัปดาห์เป็น "ช่องว่าง" (ต่างจากวันที่มีแต่ไม่มีกิจกรรม = สีเทาจาง)
 - ป้ายเดือนตรงสัปดาห์ที่มีวันที่ 1 · วันที่แสดงปี พ.ศ. ในภาษาไทย (lib/calendar)
 - ชี้/โฟกัสช่องเพื่อดูวันที่และค่า · คีย์บอร์ด: ลูกศรเลื่อนทีละวัน/สัปดาห์ Home/End ไปวันแรก/วันสุดท้าย (โฟกัสได้ทีละช่อง ไม่ใช่ 365 จุด)
+- `categories`: ระบายสีตามหมวด (`days[].category` เช่น ประเภทการลา) ด้วยสีพาเลตกราฟแทนความเข้ม · คำอธิบายสีเป็นชื่อหมวด
 - จอแคบเลื่อนแนวนอนได้ (ช่องไม่เล็กกว่า `cellMin` px) และเริ่มที่ช่วงล่าสุด · ควรมีตารางข้อมูลแทนคู่กันเสมอ (ดู `calendarTable` กับ ChartCard)
 
 
@@ -182,6 +183,7 @@ Calendar heatmap ทั้งปี (แบบ GitHub): คอลัมน์ = 
 | `valueLabel` | `string` |  | ชื่อหน่วยใน tooltip เช่น "บทเรียน" |
 | `valueFormat` | `((n: number) => string)` | `formatFull` |  |
 | `cellMin` | `number` | `13` | ความกว้างช่องขั้นต่ำ (px) — ต่ำกว่านี้จะเลื่อนแนวนอนแทนการบีบช่อง |
+| `categories` | `CalendarCategory[]` |  | ระบายสีตามหมวดของวัน (`days[].category`) แทนความเข้ม · วันที่ไม่มีค่าเป็นสีเทาเหมือนเดิม |
 | `label` | `string` |  | ชื่อกราฟสำหรับ screen reader |
 | `className` | `string` |  |  |
 
@@ -204,6 +206,7 @@ import { CalendarSkyline } from '@/components/charts/CalendarSkyline';
 
 CalendarSkyline: calendar heatmap ทั้งปีที่ "ยกขึ้น" เป็นเมืองตึก 3 มิติ และพับกลับเป็นแผ่นแบนได้
 - เป็นฉากเดียว กล้องตัวเดียวเหวี่ยงจากมองตรงลง (แบน) ไปมุมเฉียง ขณะที่แท่งแต่ละสัปดาห์ยกขึ้นเป็นคลื่นจากเก่าไปใหม่
+- `categories`: ระบายสีตามหมวด (`days[].category`) ด้วยสีพาเลตกราฟแทนความเข้ม · ชี้หมวดในคำอธิบายเพื่อเน้นหมวดนั้น
 - ข้อมูลและระดับสีเหมือน `CalendarHeatmap` (`days: {date, value}[]` · สีเฉดเดียวจากสีหลัก ตาม CI/โหมดมืด)
 - ชี้/แตะดูค่ารายวัน · ลูกศรเดินทีละวัน/สัปดาห์ · ชี้สีในคำอธิบายเพื่อเน้นระดับนั้น · โหมด 3 มิติลากเพื่อหมุน ดับเบิลคลิกกลับมุมเดิม
 - เห็นครั้งแรกค่อยยกขึ้น (เลื่อนมาถึงก่อน) · ผู้ใช้ที่ตั้งลดการเคลื่อนไหวเปลี่ยนมุมมองทันทีไม่มีอนิเมชัน
@@ -226,6 +229,7 @@ CalendarSkyline: calendar heatmap ทั้งปีที่ "ยกขึ้�
 | `orbit` | `boolean` | `true` | ลากเพื่อหมุนในโหมด 3 มิติ |
 | `showStats` | `boolean` | `true` | แถวสถิติ: รวม · วันที่มากที่สุด · ต่อเนื่องยาวสุด · ต่อเนื่องตอนนี้ |
 | `showToggle` | `boolean` | `true` |  |
+| `categories` | `CalendarCategory[]` |  | ระบายสีตามหมวดของวัน (`days[].category`) แทนความเข้ม · วันที่ไม่มีค่าเป็นสีเทาเหมือนเดิม |
 | `onDayClick` | `((day: DayValue) => void)` |  |  |
 | `label` | `string` |  | ชื่อกราฟสำหรับ screen reader |
 | `className` | `string` |  |  |
@@ -306,7 +310,7 @@ import { RankList } from '@/components/charts/RankList';
 ## `@/components/charts/theme`
 
 ```ts
-import { useSeriesToggle, ChartLegend, TooltipCard, SeriesTooltip, seriesTable, formatCompact, formatFull, niceTicks, seriesColor, INK, HEAT_MIX, heatLevelColor, Series, colorOf, useUid, ChartTable } from '@/components/charts/theme';
+import { useSeriesToggle, ChartLegend, TooltipCard, SeriesTooltip, seriesTable, formatCompact, formatFull, niceTicks, seriesColor, INK, HEAT_MIX, CalendarCategory, categoryIndex, categorySlot, heatLevelColor, Series, colorOf, useUid, ChartTable } from '@/components/charts/theme';
 ```
 
 ### ฟังก์ชัน `useSeriesToggle`
@@ -406,6 +410,28 @@ seriesColor(slot: number) => string
 ระดับ 1–4 = สัดส่วนของ brand-700 ผสมลงใน brand-100
 
 ชนิด: `number[]`
+
+### type `CalendarCategory`
+
+หมวดของ calendar heatmap/skyline ที่ระบายสีตามหมวด (เช่น ประเภทการลา) · `slot` 0–7 = ช่องสีพาเลตกราฟ (ไม่ใส่ = ตามลำดับ)
+
+```ts
+type CalendarCategory = { key: string; label: string; slot?: number };
+```
+
+### ฟังก์ชัน `categoryIndex`
+
+ลำดับช่องสีของหมวด (−1 = ไม่อยู่ในรายการ)
+
+```ts
+categoryIndex(cats: CalendarCategory[] | undefined, key: string | undefined) => number
+```
+
+### ฟังก์ชัน `categorySlot`
+
+```ts
+categorySlot(cats: CalendarCategory[], i: number) => number
+```
 
 ### ฟังก์ชัน `heatLevelColor`
 

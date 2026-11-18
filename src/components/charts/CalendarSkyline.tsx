@@ -11,10 +11,12 @@ import {
 } from '@/lib/skyline';
 import { cn } from '@/lib/utils';
 import { SegmentedControl } from '@/components/SegmentedControl';
-import { HEAT_MIX, TooltipCard, formatFull, heatLevelColor } from './theme';
+import { HEAT_MIX, TooltipCard, categoryIndex, categorySlot, formatFull, heatLevelColor, seriesColor, type CalendarCategory } from './theme';
 
 type View = 'flat' | '3d';
-type Cell = { date: string; value: number; level: number; week: number; day: number };
+/** `tone` = ช่องในตารางสีของ canvas: 0–4 = ระดับความเข้ม · 5–12 = สีพาเลตกราฟ 1–8 (เมื่อระบายตามหมวด) */
+type Cell = { date: string; value: number; level: number; tone: number; category?: string; week: number; day: number };
+const TONES = 13;
 
 const LABEL_DOWS = [1, 3, 5];
 const fmtDate = (s: string | null | undefined, lang: 'th' | 'en') => (s ? formatYmd(parseYmd(s)!, lang) : '—');
@@ -24,6 +26,7 @@ const rgba = (c: RGB, a: number) => `rgba(${Math.round(c[0])},${Math.round(c[1])
 /**
  * CalendarSkyline: calendar heatmap ทั้งปีที่ "ยกขึ้น" เป็นเมืองตึก 3 มิติ และพับกลับเป็นแผ่นแบนได้
  * - เป็นฉากเดียว กล้องตัวเดียวเหวี่ยงจากมองตรงลง (แบน) ไปมุมเฉียง ขณะที่แท่งแต่ละสัปดาห์ยกขึ้นเป็นคลื่นจากเก่าไปใหม่
+ * - `categories`: ระบายสีตามหมวด (`days[].category`) ด้วยสีพาเลตกราฟแทนความเข้ม · ชี้หมวดในคำอธิบายเพื่อเน้นหมวดนั้น
  * - ข้อมูลและระดับสีเหมือน `CalendarHeatmap` (`days: {date, value}[]` · สีเฉดเดียวจากสีหลัก ตาม CI/โหมดมืด)
  * - ชี้/แตะดูค่ารายวัน · ลูกศรเดินทีละวัน/สัปดาห์ · ชี้สีในคำอธิบายเพื่อเน้นระดับนั้น · โหมด 3 มิติลากเพื่อหมุน ดับเบิลคลิกกลับมุมเดิม
  * - เห็นครั้งแรกค่อยยกขึ้น (เลื่อนมาถึงก่อน) · ผู้ใช้ที่ตั้งลดการเคลื่อนไหวเปลี่ยนมุมมองทันทีไม่มีอนิเมชัน
@@ -31,7 +34,7 @@ const rgba = (c: RGB, a: number) => `rgba(${Math.round(c[0])},${Math.round(c[1])
  */
 export function CalendarSkyline({
   days, from, to, weekStart = 0, valueLabel, valueFormat = formatFull, view: viewProp, defaultView = '3d', onViewChange,
-  heightScale = 1, duration = 1300, orbit = true, showStats = true, showToggle = true, onDayClick, label, className,
+  heightScale = 1, duration = 1300, orbit = true, showStats = true, showToggle = true, categories, onDayClick, label, className,
 }: {
   days: DayValue[];
   from?: string;
@@ -54,6 +57,8 @@ export function CalendarSkyline({
   /** แถวสถิติ: รวม · วันที่มากที่สุด · ต่อเนื่องยาวสุด · ต่อเนื่องตอนนี้ */
   showStats?: boolean;
   showToggle?: boolean;
+  /** ระบายสีตามหมวดของวัน (`days[].category`) แทนความเข้ม · วันที่ไม่มีค่าเป็นสีเทาเหมือนเดิม */
+  categories?: CalendarCategory[];
   onDayClick?: (day: DayValue) => void;
   /** ชื่อกราฟสำหรับ screen reader */
   label?: string;
@@ -66,9 +71,13 @@ export function CalendarSkyline({
   const model = React.useMemo(() => {
     const grid = buildCalendar(days, { from, to, weekStart });
     const cells: Cell[] = [];
-    grid.weeks.forEach((wk, w) => wk.forEach((c, d) => { if (c) cells.push({ date: c.date, value: c.value, level: c.level, week: w, day: d }); }));
+    grid.weeks.forEach((wk, w) => wk.forEach((c, d) => {
+      if (!c) return;
+      const ci = c.value > 0 ? categoryIndex(categories, c.category) : -1;
+      cells.push({ date: c.date, value: c.value, level: c.level, tone: ci >= 0 ? 5 + categorySlot(categories!, ci) : c.level, category: ci >= 0 ? categories![ci].label : undefined, week: w, day: d });
+    }));
     return { cells, weeks: grid.weeks.length, max: grid.max, months: grid.months, from: grid.from, to: grid.to, stats: calendarStats(days, { from, to }) };
-  }, [days, from, to, weekStart]);
+  }, [days, from, to, weekStart, categories]);
 
   const [inner, setInner] = React.useState<View>(defaultView);
   const view = viewProp ?? inner;
@@ -84,7 +93,7 @@ export function CalendarSkyline({
 
   const describe = (i: number) => {
     const c = model.cells[i];
-    return c ? `${fmtDate(c.date, lang)}: ${valueFormat(c.value)}${unit}` : '';
+    return c ? `${fmtDate(c.date, lang)}: ${c.category ? `${c.category} ` : ''}${valueFormat(c.value)}${unit}` : '';
   };
   // ทุกอย่างที่ลูปวาดอ่าน — อัปเดตทุกเรนเดอร์ ลูปจึงไม่จับค่า props เก่า
   const cfg = React.useRef({ model, duration, heightScale, orbit, legend, onDayClick, target: view === '3d' ? 1 : 0, lang, setActive, setAnnounce, describe });
@@ -106,9 +115,9 @@ export function CalendarSkyline({
     let yaw = 0, elev = 0, yawGoal = 0, elevGoal = 0;
     let W = 0, H2 = 0, H3 = 0, Hmax = 0, lastH = -1, dpr = 1, gutter = 28, labelW = 28;
     let font = '11px sans-serif';
-    // สี [ว่าง, ระดับ1..4] × rgb ค่อยๆ เปลี่ยนเข้าหาเป้า (เปลี่ยนธีม/CI แล้วสีไหลไม่กระพริบ)
-    const col = new Float32Array(15);
-    const colGoal = new Float32Array(15);
+    // สี [ว่าง, ระดับ1..4, พาเลตกราฟ1..8] × rgb ค่อยๆ เปลี่ยนเข้าหาเป้า (เปลี่ยนธีม/CI แล้วสีไหลไม่กระพริบ)
+    const col = new Float32Array(TONES * 3);
+    const colGoal = new Float32Array(TONES * 3);
     let colReady = false;
     let fg: RGB = [20, 20, 30];
     let muted: RGB = [120, 120, 130];
@@ -131,7 +140,7 @@ export function CalendarSkyline({
       }
       for (let i = 0; i < n; i++) {
         const c = m.cells[i];
-        wk[i] = c.week; dy[i] = c.day; lv[i] = c.level; hgt[i] = barHeight(c.value, m.max, cfg.current.heightScale);
+        wk[i] = c.week; dy[i] = c.day; lv[i] = c.tone; hgt[i] = barHeight(c.value, m.max, cfg.current.heightScale);
       }
       const L = cfg.current.lang;
       months = m.months.map((mm) => ({ week: mm.week, label: MONTHS_SHORT[L][mm.month - 1] }));
@@ -151,8 +160,12 @@ export function CalendarSkyline({
       fg = ink;
       muted = v('--ink-mute', mixRGB(surface, ink, 0.55));
       font = `400 11px ${cs.fontFamily || 'sans-serif'}`;
-      const all: RGB[] = [mixRGB(surface, ink, 0.07), ...[1, 2, 3, 4].map((l) => mixRGB(lo, hi, HEAT_MIX[l] / 100))];
-      for (let k = 0; k < 5; k++) for (let ch = 0; ch < 3; ch++) colGoal[k * 3 + ch] = all[k][ch];
+      const all: RGB[] = [
+        mixRGB(surface, ink, 0.07),
+        ...[1, 2, 3, 4].map((l) => mixRGB(lo, hi, HEAT_MIX[l] / 100)),
+        ...[1, 2, 3, 4, 5, 6, 7, 8].map((k) => v(`--chart-${k}`, hi)),
+      ];
+      for (let k = 0; k < TONES; k++) for (let ch = 0; ch < 3; ch++) colGoal[k * 3 + ch] = all[k][ch];
       if (!colReady || reduced) { col.set(colGoal); colReady = true; }
       ctx.font = font;
       const lw = Math.ceil(Math.max(16, ...dowRows.map((r) => ctx.measureText(r.label).width))) + 8;
@@ -343,7 +356,7 @@ export function CalendarSkyline({
       if (Math.abs(yawGoal - yaw) > 1e-4 || Math.abs(elevGoal - elev) > 1e-4) moving = true;
       else { yaw = yawGoal; elev = elevGoal; }
       const kc = reduced ? 1 : 1 - Math.exp(-dt * 7);
-      for (let k = 0; k < 15; k++) {
+      for (let k = 0; k < TONES * 3; k++) {
         const d = colGoal[k] - col[k];
         if (Math.abs(d) > 0.4) { col[k] += d * kc; moving = true; } else col[k] = colGoal[k];
       }
@@ -567,7 +580,7 @@ export function CalendarSkyline({
           {tipCell && (
             <TooltipCard
               title={fmtDate(tipCell.date, lang)} className="min-w-[7rem] whitespace-nowrap"
-              rows={[{ key: 'v', label: valueLabel ?? '', value: valueFormat(tipCell.value), color: heatLevelColor(tipCell.level) }]}
+              rows={[{ key: 'v', label: tipCell.category ?? valueLabel ?? '', value: valueFormat(tipCell.value), color: tipCell.tone >= 5 ? seriesColor(tipCell.tone - 5) : heatLevelColor(tipCell.level) }]}
             />
           )}
         </div>
@@ -575,6 +588,23 @@ export function CalendarSkyline({
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[11px] text-ink-mute">
         <span>{is3d && orbit ? t('chart.sky_hint_3d') : t('chart.sky_hint')}</span>
+        {categories?.length ? (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1" onMouseLeave={() => setLegend(-1)}>
+            {categories.map((c, i) => {
+              const tone = 5 + categorySlot(categories, i);
+              return (
+                <button
+                  key={c.key} type="button" aria-pressed={legend === tone}
+                  onMouseEnter={() => setLegend(tone)} onFocus={() => setLegend(tone)} onBlur={() => setLegend(-1)} onClick={() => setLegend((x) => (x === tone ? -1 : tone))}
+                  className="group flex items-center gap-1.5 rounded outline-none focus-visible:ring-2 focus-visible:ring-ink/60"
+                >
+                  <span aria-hidden className="size-3 rounded-[3px] transition-transform group-hover:scale-125 motion-reduce:transition-none" style={{ background: seriesColor(tone - 5) }} />
+                  {c.label}
+                </button>
+              );
+            })}
+          </div>
+        ) : (
         <div className="flex items-center gap-1.5" onMouseLeave={() => setLegend(-1)}>
           <span>{t('chart.less')}</span>
           {[0, 1, 2, 3, 4].map((l) => (
@@ -587,6 +617,7 @@ export function CalendarSkyline({
           ))}
           <span>{t('chart.more')}</span>
         </div>
+        )}
       </div>
 
       {showStats && (

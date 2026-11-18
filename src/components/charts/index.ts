@@ -10,5 +10,5 @@ export { RankList } from './RankList';
 export { Sparkline } from './Sparkline';
 export {
   ChartLegend, TooltipCard, SeriesTooltip, seriesColor, colorOf, seriesTable, formatCompact, formatFull, niceTicks, heatLevelColor, INK,
-  type Series, type ChartTable,
+  type Series, type ChartTable, type CalendarCategory,
 } from './theme';

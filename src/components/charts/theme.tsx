@@ -34,6 +34,12 @@ export const INK = {
  * ระดับ 1–4 = สัดส่วนของ brand-700 ผสมลงใน brand-100
  */
 export const HEAT_MIX = [0, 22, 45, 72, 100];
+
+/** หมวดของ calendar heatmap/skyline ที่ระบายสีตามหมวด (เช่น ประเภทการลา) · `slot` 0–7 = ช่องสีพาเลตกราฟ (ไม่ใส่ = ตามลำดับ) */
+export type CalendarCategory = { key: string; label: string; slot?: number };
+/** ลำดับช่องสีของหมวด (−1 = ไม่อยู่ในรายการ) */
+export const categoryIndex = (cats: CalendarCategory[] | undefined, key: string | undefined) => (cats && key !== undefined ? cats.findIndex((c) => c.key === key) : -1);
+export const categorySlot = (cats: CalendarCategory[], i: number) => (cats[i].slot ?? i) % 8;
 export const heatLevelColor = (level: number) =>
   level <= 0 ? 'rgb(var(--ink) / 0.07)' : `color-mix(in srgb, rgb(var(--brand-700)) ${HEAT_MIX[Math.min(4, level)]}%, rgb(var(--brand-100)))`;
 

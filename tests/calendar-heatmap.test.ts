@@ -141,3 +141,21 @@ describe('calendar-heatmap: calendarStats', () => {
     expect(s.longest.end).toBe('2024-04-07');
   });
 });
+
+describe('buildCalendar: categories', () => {
+  const cell = (days: DayValue[], date: string) => buildCalendar(days, { from: '2026-01-05', to: '2026-01-11' }).weeks.flat().find((c) => c?.date === date);
+  it('a day takes the category with the largest total, values still add up', () => {
+    const c = cell([
+      { date: '2026-01-06', value: 0.5, category: 'sick' },
+      { date: '2026-01-06', value: 1, category: 'vacation' },
+      { date: '2026-01-06', value: 0.25, category: 'sick' },
+    ], '2026-01-06');
+    expect(c).toMatchObject({ value: 1.75, category: 'vacation' });
+  });
+  it('a tie keeps the category seen first; days without a category have none', () => {
+    const days: DayValue[] = [{ date: '2026-01-07', value: 1, category: 'a' }, { date: '2026-01-07', value: 1, category: 'b' }, { date: '2026-01-08', value: 2 }];
+    expect(cell(days, '2026-01-07')?.category).toBe('a');
+    expect(cell(days, '2026-01-08')).not.toHaveProperty('category');
+    expect(cell(days, '2026-01-09')).toEqual({ date: '2026-01-09', value: 0, level: 0 });
+  });
+});
