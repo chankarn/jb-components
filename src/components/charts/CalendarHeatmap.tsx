@@ -129,7 +129,7 @@ export function CalendarHeatmap({
                   aria-label={`${formatYmd(parseYmd(c.date)!, lang)}: ${cellCategory(c) ? `${cellCategory(c)} ` : ''}${valueFormat(c.value)}${valueLabel ? ` ${valueLabel}` : ''}`}
                   onMouseEnter={(e) => show(e.currentTarget, w, d)} onFocus={(e) => { setCursor({ w, d }); show(e.currentTarget, w, d); }} onBlur={() => setTip(null)}
                   onKeyDown={(e) => onKey(e, w, d)}
-                  className="aspect-square w-full rounded-[3px] outline-none transition-shadow hover:ring-2 hover:ring-ink/30 focus-visible:ring-2 focus-visible:ring-ink/60"
+                  className="aspect-square w-full rounded-[3px] outline-hidden transition-shadow hover:ring-2 hover:ring-ink/30 focus-visible:ring-2 focus-visible:ring-ink/60"
                   style={{ gridColumn: w + 2, gridRow: d + 2, background: cellColor(c) }}
                 />
               ) : null,
@@ -160,7 +160,7 @@ export function CalendarHeatmap({
           <TooltipCard
             title={formatYmd(parseYmd(tipCell.date)!, lang)}
             rows={[{ key: 'v', label: cellCategory(tipCell) ?? valueLabel ?? '', value: valueFormat(tipCell.value), color: cellColor(tipCell) }]}
-            className="min-w-[7rem]"
+            className="min-w-28"
           />
         </div>
       )}

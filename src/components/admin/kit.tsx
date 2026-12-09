@@ -138,7 +138,7 @@ export function Toolbar({
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder={placeholder ?? t('admin.table.search')}
-          className="h-10 w-full rounded-pill border border-ink/15 bg-surface pl-9 pr-3 text-sm outline-none transition focus:border-brand-500 focus:shadow-glow"
+          className="h-10 w-full rounded-pill border border-ink/15 bg-surface pl-9 pr-3 text-sm outline-hidden transition focus:border-brand-500 focus:shadow-glow"
         />
       </div>
       {children}
@@ -156,7 +156,7 @@ export function FilterSelect({
   options: { value: string; label: string }[];
 }) {
   return (
-    <Select variant="pill" value={value} onChange={(e) => onChange(e.target.value)} className="w-auto min-w-[8rem]">
+    <Select variant="pill" value={value} onChange={(e) => onChange(e.target.value)} className="w-auto min-w-32">
       {options.map((o) => (
         <option key={o.value} value={o.value}>
           {o.label}
@@ -215,7 +215,7 @@ export function Pagination({
       {perPage && onPerPageChange && (
         <span className="flex items-center gap-2 text-ink-mute">
           {t('admin.table.per_page')}
-          <Select variant="compact" value={perPage} onChange={(e) => onPerPageChange(Number(e.target.value))} aria-label={t('admin.table.per_page')} className="w-[4.5rem]">
+          <Select variant="compact" value={perPage} onChange={(e) => onPerPageChange(Number(e.target.value))} aria-label={t('admin.table.per_page')} className="w-18">
             {pageSizes.map((n) => (
               <option key={n} value={n}>
                 {n}
@@ -298,7 +298,7 @@ export function SectionCard({ title, hint, help, icon, actions, collapsible, def
       {icon ? (
         <span aria-hidden className="auto-tile grid size-10 shrink-0 place-items-center rounded-xl bg-brand-100 text-brand-link" style={autoPalette(title)}>{icon}</span>
       ) : (
-        <span aria-hidden className="brand-mark mt-1 h-5 w-1 shrink-0 rounded-full bg-gradient-to-b from-brand-500 to-brand-700" />
+        <span aria-hidden className="brand-mark mt-1 h-5 w-1 shrink-0 rounded-full bg-linear-to-b from-brand-500 to-brand-700" />
       )}
       <span className="min-w-0">
         <span className="flex items-center gap-1.5 text-base font-semibold leading-snug text-ink">{title}{help && <HelpTip text={help} />}</span>
@@ -308,11 +308,11 @@ export function SectionCard({ title, hint, help, icon, actions, collapsible, def
   );
   return (
     <section className={cn('overflow-hidden rounded-card bg-surface shadow-[0_1px_2px_rgb(0_0_0/0.04),0_0_0_1px_rgb(var(--ink)/0.06)]', className)}>
-      <header className={cn('flex items-center gap-3 px-6 py-4', (!collapsible || open) && 'border-b border-ink/[0.06]')}>
+      <header className={cn('flex items-center gap-3 px-6 py-4', (!collapsible || open) && 'border-b border-ink/6')}>
         {collapsible ? (
           <button
             type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls={bodyId}
-            className="flex min-w-0 flex-1 items-center justify-between gap-3 rounded-lg text-left outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50"
+            className="flex min-w-0 flex-1 items-center justify-between gap-3 rounded-lg text-left outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/50"
           >
             {heading}
             <ChevronDown aria-hidden size={18} className={cn('shrink-0 text-ink-mute transition-transform duration-300', open && 'rotate-180')} />
@@ -380,9 +380,9 @@ export function StatCard({
     <Tag
       {...(onClick ? { type: 'button' as const, onClick } : {})}
       className={cn(
-        'stat-card group relative flex h-full min-h-[8.5rem] flex-col overflow-hidden rounded-card bg-surface p-4 text-left',
+        'stat-card group relative flex h-full min-h-34 flex-col overflow-hidden rounded-card bg-surface p-4 text-left',
         'shadow-[0_1px_2px_rgb(0_0_0/0.04),0_0_0_1px_rgb(var(--ink)/0.06)] transition-[transform,box-shadow] duration-300',
-        onClick && 'cursor-pointer hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50',
+        onClick && 'cursor-pointer hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/50',
       )}
       style={{ ['--stat' as string]: TONE_RGB[tone] }}
     >
@@ -403,7 +403,7 @@ export function StatCard({
       {trend && trend.length > 1 && <div className="relative -mx-1 mt-1"><MiniTrend values={trend} tone={tone} /></div>}
       <div className="relative mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-2">
         {delta != null && (
-          <span className={cn('inline-flex items-center gap-0.5 rounded-pill px-1.5 py-0.5 text-[11px] font-bold tabular-nums', flat ? 'bg-ink/[0.06] text-ink-mute' : good ? 'bg-ok-50 text-ok-700' : 'bg-danger-50 text-danger-700')}>
+          <span className={cn('inline-flex items-center gap-0.5 rounded-pill px-1.5 py-0.5 text-[11px] font-bold tabular-nums', flat ? 'bg-ink/6 text-ink-mute' : good ? 'bg-ok-50 text-ok-700' : 'bg-danger-50 text-danger-700')}>
             {flat ? <Minus size={11} strokeWidth={3} /> : delta > 0 ? <ArrowUpRight size={12} strokeWidth={3} /> : <ArrowDownRight size={12} strokeWidth={3} />}
             {Math.abs(delta).toLocaleString()}%
           </span>
@@ -454,8 +454,8 @@ export function AdminPageHeader({ title, stats, actions, description, breadcrumb
 
 const NOTE_TONE = {
   // info เป็นสีกลาง (ไม่ใช้สีแบรนด์ — แบรนด์สีแดงจะทำให้หมายเหตุธรรมดาดูเป็นข้อผิดพลาด)
-  info: { box: 'bg-ink/[0.04] text-ink-soft', bar: 'bg-ink/25', icon: Info, iconC: 'text-ink-mute' },
-  tip: { box: 'bg-accent-2/[0.08] text-ink-soft', bar: 'bg-accent-2', icon: Lightbulb, iconC: 'text-ok-700' },
+  info: { box: 'bg-ink/4 text-ink-soft', bar: 'bg-ink/25', icon: Info, iconC: 'text-ink-mute' },
+  tip: { box: 'bg-accent-2/8 text-ink-soft', bar: 'bg-accent-2', icon: Lightbulb, iconC: 'text-ok-700' },
   success: { box: 'bg-ok-50 text-ink-soft', bar: 'bg-ok-500', icon: CheckCircle2, iconC: 'text-ok-700' },
   warn: { box: 'bg-warn-50 text-ink-soft', bar: 'bg-warn-500', icon: AlertTriangle, iconC: 'text-warn-700' },
   danger: { box: 'bg-danger-50 text-ink-soft', bar: 'bg-danger-500', icon: AlertOctagon, iconC: 'text-danger-700' },

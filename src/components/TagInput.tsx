@@ -160,7 +160,7 @@ export function TagInput({
         className={cn(
           'flex min-h-12 w-full cursor-text flex-wrap items-center gap-1.5 rounded-2xl border bg-surface px-2.5 py-2 text-sm transition-[border-color,box-shadow]',
           'focus-within:border-brand-500 focus-within:shadow-glow',
-          error ? 'border-danger-500 focus-within:!shadow-glow-danger' : 'border-ink/15',
+          error ? 'border-danger-500 focus-within:shadow-glow-danger!' : 'border-ink/15',
           disabled && 'pointer-events-none opacity-50',
         )}
       >
@@ -180,7 +180,7 @@ export function TagInput({
                     else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); setEditing(null); requestAnimationFrame(() => chips.current.get(tag)?.focus()); }
                   }}
                   onBlur={(e) => { if (editing === tag) finishEdit(tag, e.currentTarget.value, false); }}
-                  className="h-7 min-w-0 rounded-lg border border-brand-500 bg-surface px-2 text-sm outline-none ring-4 ring-brand-500/15"
+                  className="h-7 min-w-0 rounded-lg border border-brand-500 bg-surface px-2 text-sm outline-hidden ring-4 ring-brand-500/15"
                 />
               );
             }
@@ -198,10 +198,10 @@ export function TagInput({
                 onDoubleClick={() => { if (!disabled) setEditing(tag); }}
                 style={colorful ? { ['--tag-bg' as string]: `var(--pal-${n}-bg)`, ['--tag-fg' as string]: `var(--pal-${n}-fg)`, ['--tag' as string]: `var(--pal-${n}-solid)` } : autoPalette(tagKey(tag))}
                 className={cn(
-                  'tag-chip group relative inline-flex h-7 max-w-full select-none items-center gap-1.5 rounded-lg pl-2.5 pr-1 font-medium outline-none transition-[background-color,box-shadow,color]',
+                  'tag-chip group relative inline-flex h-7 max-w-full select-none items-center gap-1.5 rounded-lg pl-2.5 pr-1 font-medium outline-hidden transition-[background-color,box-shadow,color]',
                   colorful ? 'bg-[rgb(var(--tag-bg))] text-[rgb(var(--tag-fg))]' : cn('bg-brand-100 text-brand-link', !isArmed && 'auto-tile'),
                   'focus-visible:ring-2 focus-visible:ring-brand-500/60',
-                  isArmed && '!border-transparent !bg-danger-600 !text-white shadow-[0_0_0_4px_rgb(var(--danger-500)/0.2)]',
+                  isArmed && 'border-transparent! bg-danger-600! text-white! shadow-[0_0_0_4px_rgb(var(--danger-500)/0.2)]',
                 )}
               >
                 {fresh.has(tag) && !reduce && <span aria-hidden className="tag-ripple pointer-events-none absolute inset-0 rounded-[inherit]" />}
@@ -239,7 +239,7 @@ export function TagInput({
           }}
           onKeyDown={onInputKey}
           onBlur={() => { setArmed(false); if (text.trim()) { commit(splitTags(text)); setText(''); } }}
-          className="h-7 min-w-[6rem] flex-1 border-0 bg-transparent px-1 outline-none placeholder:text-ink-mute/60 read-only:cursor-default"
+          className="h-7 min-w-24 flex-1 border-0 bg-transparent px-1 outline-hidden placeholder:text-ink-mute/60 read-only:cursor-default"
         />
         {max != null && (
           <span aria-hidden className={cn('ml-auto shrink-0 pr-1 text-[11px] font-semibold tabular-nums transition-colors', full ? 'text-warn-700' : 'text-ink-mute')}>

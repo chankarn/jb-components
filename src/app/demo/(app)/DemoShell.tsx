@@ -101,7 +101,7 @@ export function DemoShell({ children }: { children: React.ReactNode }) {
   if (!session) {
     return (
       <div className="flex min-h-dvh bg-paper">
-        <div className="hidden w-64 border-r border-ink/[0.06] bg-surface p-4 lg:block"><Skeleton className="mb-6 h-9 w-36" />{Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="mb-2 h-9 w-full" />)}</div>
+        <div className="hidden w-64 border-r border-ink/6 bg-surface p-4 lg:block"><Skeleton className="mb-6 h-9 w-36" />{Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="mb-2 h-9 w-full" />)}</div>
         <div className="flex-1 p-8"><Skeleton className="mb-6 h-8 w-56" /><div className="grid gap-3 sm:grid-cols-4">{Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-32" />)}</div></div>
       </div>
     );
@@ -130,7 +130,7 @@ export function DemoShell({ children }: { children: React.ReactNode }) {
             { label: 'ลูกค้าใหม่ 3 ราย', description: 'วันนี้', icon: <Users size={15} /> },
           ]}
           trigger={
-            <button type="button" aria-label="การแจ้งเตือน (มี 3 รายการใหม่)" className="relative grid size-10 place-items-center rounded-full text-ink-soft transition hover:bg-ink/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50">
+            <button type="button" aria-label="การแจ้งเตือน (มี 3 รายการใหม่)" className="relative grid size-10 place-items-center rounded-full text-ink-soft transition hover:bg-ink/6 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/50">
               <Bell size={19} />
               <span aria-hidden className="absolute right-2 top-2 size-2 rounded-full bg-danger-500 ring-2 ring-paper" />
             </button>

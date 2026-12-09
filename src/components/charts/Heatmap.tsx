@@ -54,7 +54,7 @@ export function Heatmap({
                   key={`${r}-${c}`} role="gridcell" tabIndex={0}
                   aria-label={`${rowLabels[r]} ${colLabels[c]}: ${valueFormat(v)}${valueLabel ? ` ${valueLabel}` : ''}`}
                   onMouseEnter={(e) => show(e.currentTarget, r, c)} onFocus={(e) => show(e.currentTarget, r, c)} onBlur={() => setTip(null)}
-                  className="h-7 rounded-[5px] outline-none transition-transform duration-150 hover:scale-110 focus-visible:scale-110 focus-visible:ring-2 focus-visible:ring-ink/50"
+                  className="h-7 rounded-[5px] outline-hidden transition-transform duration-150 hover:scale-110 focus-visible:scale-110 focus-visible:ring-2 focus-visible:ring-ink/50"
                   style={{ background: bg(v) }}
                 />
               )),
@@ -77,7 +77,7 @@ export function Heatmap({
           <TooltipCard
             title={`${rowLabels[tip.r]} · ${colLabels[tip.c]}`}
             rows={[{ key: 'v', label: valueLabel ?? '', value: valueFormat(data[tip.r][tip.c]), color: bg(data[tip.r][tip.c]) }]}
-            className="min-w-[7rem]"
+            className="min-w-28"
           />
         </div>
       )}

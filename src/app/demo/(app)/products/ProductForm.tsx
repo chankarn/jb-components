@@ -251,7 +251,7 @@ export function ProductForm({ id }: { id?: number }) {
                 <dt className="text-ink-mute">รหัสภายใน</dt><dd className="font-mono">#{original.id}</dd>
                 <dt className="text-ink-mute">แก้ไขล่าสุด</dt><dd>{new Date(original.updatedAt).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' })}</dd>
               </dl>
-              <div className="flex flex-wrap gap-2 border-t border-ink/[0.06] pt-4">
+              <div className="flex flex-wrap gap-2 border-t border-ink/6 pt-4">
                 {original.status !== 'archived' && (
                   <Button type="button" size="sm" variant="ghost" onClick={() => patch('status', 'archived')}><Archive size={14} /> เก็บถาวร</Button>
                 )}
@@ -263,9 +263,9 @@ export function ProductForm({ id }: { id?: number }) {
       </div>
 
       {/* แถบบันทึกติดล่างจอ */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-20 lg:pl-[var(--shell-w,0px)]">
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-20 lg:pl-(--shell-w,0px)">
         <div className="pointer-events-auto mx-auto mb-3 flex max-w-6xl items-center gap-3 px-4 sm:px-6 lg:px-8">
-          <div className="flex w-full items-center gap-3 rounded-2xl bg-surface/90 px-4 py-3 shadow-[0_16px_40px_-16px_rgb(0_0_0/0.35),0_0_0_1px_rgb(var(--ink)/0.07)] backdrop-blur">
+          <div className="flex w-full items-center gap-3 rounded-2xl bg-surface/90 px-4 py-3 shadow-[0_16px_40px_-16px_rgb(0_0_0/0.35),0_0_0_1px_rgb(var(--ink)/0.07)] backdrop-blur-sm">
             <span className="flex min-w-0 flex-1 items-center gap-2 text-sm">
               <span aria-hidden className={`size-2 shrink-0 rounded-full transition-colors ${dirty ? 'bg-warn-500' : 'bg-ok-500'}`} />
               <span className="truncate text-ink-soft">{dirty ? 'มีการแก้ไขที่ยังไม่บันทึก' : editing ? 'บันทึกแล้วทั้งหมด' : 'ยังไม่ได้กรอกข้อมูล'}</span>

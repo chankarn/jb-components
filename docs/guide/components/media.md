@@ -83,7 +83,7 @@ export function HomeBanners() {
         {BANNERS.map((b) => (
           <div key={b.src} className="relative h-full">
             <img src={b.src} alt="" className="kenburns size-full object-cover" draggable={false} />
-            <div data-caption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 p-6 text-white">
+            <div data-caption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/60 p-6 text-white">
               <p className="text-2xl font-bold">{b.title}</p>
               <p className="text-sm opacity-90">{b.sub}</p>
             </div>

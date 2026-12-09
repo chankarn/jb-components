@@ -127,7 +127,7 @@ export function DropdownMenu({
         ref={mergeRefs(setFloating, menu)} open={open} pos={pos} duration={0.14}
         id={id} role="menu" aria-label={label} aria-labelledby={label ? undefined : ((tp.id as string) ?? `${id}-trigger`)}
         onKeyDown={onMenuKey} tabIndex={-1}
-        className={cn('min-w-[12rem] max-w-[calc(100vw-16px)] rounded-xl border border-ink/10 bg-surface p-1 shadow-lift outline-none', className)}
+        className={cn('min-w-48 max-w-[calc(100vw-16px)] rounded-xl border border-ink/10 bg-surface p-1 shadow-lift outline-hidden', className)}
       >
         {items.map((item, n) => {
           if (item.type === 'separator') return <div key={`s${n}`} role="separator" className="-mx-1 my-1 h-px bg-ink/10" />;
@@ -136,9 +136,9 @@ export function DropdownMenu({
           const isActive = active === i;
           const danger = item.type !== 'checkbox' && item.danger;
           const cls = cn(
-            'flex w-full cursor-pointer select-none items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm outline-none transition-colors',
+            'flex w-full cursor-pointer select-none items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm outline-hidden transition-colors',
             item.disabled ? 'cursor-not-allowed opacity-40' : danger ? 'text-danger-700' : 'text-ink',
-            isActive && !item.disabled && (danger ? 'bg-danger-50' : 'bg-ink/[0.06]'),
+            isActive && !item.disabled && (danger ? 'bg-danger-50' : 'bg-ink/6'),
           );
           const common = {
             ref: (el: HTMLElement | null) => { refs.current[i] = el; },

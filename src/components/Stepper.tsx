@@ -87,7 +87,7 @@ export function Stepper({
               <Tag
                 {...(Tag === 'button' ? { type: 'button' as const, onClick: () => onStepClick?.(i) } : {})}
                 className={cn(
-                  'group/step relative flex shrink-0 outline-none',
+                  'group/step relative flex shrink-0 outline-hidden',
                   vertical ? 'items-start gap-3.5 text-left' : 'flex-col items-center',
                   Tag === 'button' && 'cursor-pointer rounded-xl focus-visible:ring-2 focus-visible:ring-brand-500/50',
                 )}
@@ -95,7 +95,7 @@ export function Stepper({
                 <span
                   data-state={st}
                   className={cn(
-                    'step-dot relative z-[1] grid size-8 shrink-0 place-items-center rounded-full text-xs font-bold tabular-nums transition-[background-color,border-color,color,box-shadow] duration-300',
+                    'step-dot relative z-1 grid size-8 shrink-0 place-items-center rounded-full text-xs font-bold tabular-nums transition-[background-color,border-color,color,box-shadow] duration-300',
                     st === 'done' && 'bg-ctl-sel text-ctl-sel-on',
                     st === 'current' && 'border-2 border-ctl-sel-edge bg-surface text-brand-link',
                     st === 'upcoming' && 'border-2 border-ink/15 bg-surface text-ink-mute',

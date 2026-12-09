@@ -61,9 +61,9 @@ export function Hero({
       {badge && (
         <motion.a
           href={badge.href ?? '#'} {...fade(0)}
-          className="group inline-flex items-center gap-2 rounded-pill bg-surface/80 py-1 pl-1 pr-3 text-xs font-medium text-ink-soft shadow-[0_0_0_1px_rgb(var(--ink)/0.08)] backdrop-blur transition hover:shadow-[0_0_0_1px_rgb(var(--brand-500)/0.4)]"
+          className="group inline-flex items-center gap-2 rounded-pill bg-surface/80 py-1 pl-1 pr-3 text-xs font-medium text-ink-soft shadow-[0_0_0_1px_rgb(var(--ink)/0.08)] backdrop-blur-sm transition hover:shadow-[0_0_0_1px_rgb(var(--brand-500)/0.4)]"
         >
-          {badge.tag && <span className="brand-mark rounded-pill bg-gradient-to-r from-brand-500 to-brand-700 px-2 py-0.5 text-[11px] font-bold text-brand-on">{badge.tag}</span>}
+          {badge.tag && <span className="brand-mark rounded-pill bg-linear-to-r from-brand-500 to-brand-700 px-2 py-0.5 text-[11px] font-bold text-brand-on">{badge.tag}</span>}
           {badge.label}
           <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
         </motion.a>
@@ -113,7 +113,7 @@ export function Hero({
           initial={reduce ? undefined : { opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.9 + i * 0.15, type: 'spring', stiffness: 200, damping: 16 }}
           className={cn('absolute z-20 hidden sm:block', CHIP_POS[i], c.className)}
         >
-          <div className="float-y flex items-center gap-2.5 rounded-2xl bg-surface/90 px-3.5 py-2.5 shadow-[0_18px_40px_-16px_rgb(0_0_0/0.35),0_0_0_1px_rgb(var(--ink)/0.07)] backdrop-blur" style={{ animationDelay: `${i * -1.5}s` }}>
+          <div className="float-y flex items-center gap-2.5 rounded-2xl bg-surface/90 px-3.5 py-2.5 shadow-[0_18px_40px_-16px_rgb(0_0_0/0.35),0_0_0_1px_rgb(var(--ink)/0.07)] backdrop-blur-sm" style={{ animationDelay: `${i * -1.5}s` }}>
             {c.icon && <span className="grid size-8 place-items-center rounded-xl bg-brand-100 text-brand-link">{c.icon}</span>}
             <span className="leading-tight">
               <span className="block text-[11px] text-ink-mute">{c.label}</span>
@@ -131,7 +131,7 @@ export function Hero({
       <div aria-hidden className="aurora"><span /><span /><span /></div>
       <div aria-hidden className="grid-fade" />
       {/* จางลงที่ขอบล่าง ให้ต่อกับ section ถัดไปเนียนๆ ไม่เห็นรอยตัด */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-paper" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-paper" />
       <div className="relative mx-auto max-w-6xl px-5 sm:px-6">
         {center ? (
           <>
@@ -170,12 +170,12 @@ export function ProductMock({ className }: { className?: string }) {
     <div className={cn('overflow-hidden rounded-[22px] bg-surface p-2 shadow-[0_40px_100px_-30px_rgb(0_0_0/0.45),0_0_0_1px_rgb(var(--ink)/0.08)] sm:rounded-[28px] sm:p-3', className)}>
       <div className="flex items-center gap-1.5 px-2 pb-2 sm:pb-3">
         <span className="size-2.5 rounded-full bg-danger-500/70" /><span className="size-2.5 rounded-full bg-warn-500/70" /><span className="size-2.5 rounded-full bg-ok-500/70" />
-        <span className="mx-auto h-5 w-40 rounded-md bg-ink/[0.05] sm:w-64" />
+        <span className="mx-auto h-5 w-40 rounded-md bg-ink/5 sm:w-64" />
       </div>
       <div className="flex gap-3 rounded-2xl bg-paper p-3 sm:p-4">
         <div className="hidden w-36 shrink-0 space-y-2 sm:block">
-          <div className="mb-4 flex items-center gap-2"><span className="size-6 rounded-lg bg-gradient-to-br from-brand-500 to-brand-700" /><span className="h-2.5 w-16 rounded bg-ink/15" /></div>
-          {[1, 0, 0, 0, 0].map((on, i) => <div key={i} className={cn('h-7 rounded-lg', on ? 'bg-brand-100' : 'bg-ink/[0.04]')} />)}
+          <div className="mb-4 flex items-center gap-2"><span className="size-6 rounded-lg bg-linear-to-br from-brand-500 to-brand-700" /><span className="h-2.5 w-16 rounded-sm bg-ink/15" /></div>
+          {[1, 0, 0, 0, 0].map((on, i) => <div key={i} className={cn('h-7 rounded-lg', on ? 'bg-brand-100' : 'bg-ink/4')} />)}
         </div>
         <div className="min-w-0 flex-1 space-y-3">
           <div className="grid grid-cols-3 gap-2 sm:gap-3">

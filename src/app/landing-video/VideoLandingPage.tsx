@@ -6,7 +6,7 @@ import { ArrowRight, CalendarHeart, Clock3, Flower2, Gift, HeartHandshake, Leaf,
 import { CtaBand, FeatureBento, ScrollVideoHero, SiteFooter, SiteNav, StatsBand, Steps, Testimonials } from '@/components/blocks';
 
 // ปุ่มแบบลิงก์ (ห้ามซ้อน <button> ใน <a>)
-const BTN = 'inline-flex h-12 items-center justify-center gap-2 rounded-pill px-6 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70';
+const BTN = 'inline-flex h-12 items-center justify-center gap-2 rounded-pill px-6 text-sm font-semibold transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white/70';
 
 // คลิป CC0 จาก MDN (ดอกไม้บาน 5 วินาที) — โปรเจกต์จริงให้ใช้วิดีโอของตัวเองใน public/ (ดู docs/guide/components/blocks.md)
 const VIDEO = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
@@ -39,7 +39,7 @@ export function VideoLandingPage() {
           title={['ทุกความรู้สึก', 'ผลิบานได้']}
           highlight="ผลิบาน"
           description="ช่อดอกไม้สดจัดวันต่อวัน ส่งถึงมือคนสำคัญภายใน 3 ชั่วโมงทั่วกรุงเทพฯ"
-          actions={<>{order}<Link href="#how" className={`${BTN} bg-white/10 text-white ring-1 ring-white/40 backdrop-blur hover:bg-white/20`}>สั่งยังไง</Link></>}
+          actions={<>{order}<Link href="#how" className={`${BTN} bg-white/10 text-white ring-1 ring-white/40 backdrop-blur-sm hover:bg-white/20`}>สั่งยังไง</Link></>}
           scrollHint="เลื่อนเพื่อให้ดอกไม้บาน"
           credit="วิดีโอ: CC0 · MDN Web Docs"
         />

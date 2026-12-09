@@ -37,7 +37,7 @@ export function PillSwitch({
       onClick={() => onChange(index === 0 ? 1 : 0)}
       className={cn(
         'relative flex h-8 w-16 shrink-0 items-center rounded-full border border-ink/15 bg-surface p-1 text-[10px] font-bold text-ink-mute',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50',
+        'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/50',
         className,
       )}
     >
@@ -47,7 +47,7 @@ export function PillSwitch({
       </span>
       <span
         className={cn(
-          'relative flex size-6 items-center justify-center rounded-full bg-ctl-sel text-ctl-sel-on shadow-sm',
+          'relative flex size-6 items-center justify-center rounded-full bg-ctl-sel text-ctl-sel-on shadow-xs',
           animate && 'transition-transform duration-300',
           index === 1 ? 'translate-x-8' : 'translate-x-0',
         )}

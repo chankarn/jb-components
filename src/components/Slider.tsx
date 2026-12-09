@@ -155,7 +155,7 @@ export function Slider(props: SliderProps) {
                 onKeyDown={(e) => onKeyDown(e, i)}
                 data-tip={tooltip}
                 className={cn(
-                  'slider-thumb slider-anim group absolute top-1/2 grid size-5 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full outline-none',
+                  'slider-thumb slider-anim group absolute top-1/2 grid size-5 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full outline-hidden',
                   last === i ? 'z-20' : 'z-10',
                 )}
                 style={{ left: `${pct[i]}%` }}

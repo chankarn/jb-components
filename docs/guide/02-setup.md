@@ -30,8 +30,8 @@ npm i recharts react-is
 |---|---|---|
 | `src/components/**` | `src/components/` | ทั้งโฟลเดอร์ (รวม `admin/`, `charts/`, `blocks/`) |
 | `src/lib/**` | `src/lib/` | รวม `i18n/` (ข้อความของคอมโพเนนต์อยู่ใน `dict.th.ts` / `dict.en.ts`) |
-| `src/app/globals.css` | `src/app/globals.css` | **จำเป็น** — ตัวแปรสี (token) + ฟอนต์ + CSS ของอนิเมชันทุกตัว |
-| `tailwind.config.ts` | รวมเข้ากับของเดิม | ต้องมี `theme.extend` ทั้งหมด (สี, `shadow-glow`, `opacity-8`, ฟอนต์, `rounded-card`) และ `content` ครอบ `src/**/*.{ts,tsx}` |
+| `src/app/globals.css` | `src/app/globals.css` | **จำเป็น** — ธีมของ Tailwind v4 (`@theme inline`: สี ฟอนต์ `rounded-card` `shadow-glow`) + ตัวแปรสี (token) + ฟอนต์ + CSS ของอนิเมชันทุกตัว · **ต้องเป็น `@theme inline`** ไม่งั้นสี CI/โหมดมืดไม่เปลี่ยน |
+| `postcss.config.mjs` | `postcss.config.mjs` | `{ plugins: { '@tailwindcss/postcss': {} } }` (Tailwind v4 — ไม่มี `tailwind.config.ts` แล้ว · `create-next-app` ตั้งให้แบบนี้อยู่แล้ว) |
 | `public/fonts/**` | `public/fonts/` | Anuphan (ตัวหนังสือ) + Kanit (หัวข้อ) + ไฟล์สัญญาอนุญาต OFL |
 
 ตั้ง alias ใน `tsconfig.json`: `"paths": { "@/*": ["./src/*"] }` (คอมโพเนนต์ import กันเองด้วย `@/`)
@@ -182,4 +182,4 @@ export function SetupCheck() {
 }
 ```
 
-ถ้าปุ่มไม่มีสี/ไม่มีมุมมน → ยังไม่ได้รวม `tailwind.config.ts` หรือ `content` ไม่ครอบ `src/components` · ถ้าไม่มี toast → ลืม `<FeedbackHost />` · ถ้าฟอนต์ไม่ใช่ Anuphan → ลืมก๊อป `public/fonts`
+ถ้าปุ่มไม่มีสี/ไม่มีมุมมน → ยังไม่ได้ก๊อป `globals.css` ของคลัง (บล็อก `@theme inline`) · ถ้าสี CI ไม่เปลี่ยนแต่ปุ่มมีสี → `@theme` ไม่ได้เป็น `@theme inline` · ถ้าไม่มี toast → ลืม `<FeedbackHost />` · ถ้าฟอนต์ไม่ใช่ Anuphan → ลืมก๊อป `public/fonts`

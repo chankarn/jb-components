@@ -44,13 +44,13 @@ export function ChartCard({
         <div className="flex items-center gap-2">
           {actions}
           {table && !empty && (
-            <div role="group" aria-label={t('chart.view_table')} className="flex rounded-pill bg-ink/[.06] p-0.5">
+            <div role="group" aria-label={t('chart.view_table')} className="flex rounded-pill bg-ink/6 p-0.5">
               {([['chart', BarChart3, t('chart.view_chart')], ['table', Table2, t('chart.view_table')]] as const).map(([k, Icon, label]) => (
                 <button
                   key={k} type="button" aria-pressed={view === k} aria-label={label} title={label} onClick={() => setView(k)}
                   className={cn(
-                    'flex size-7 items-center justify-center rounded-pill text-ink-mute outline-none transition',
-                    'focus-visible:ring-2 focus-visible:ring-brand-500/40', view === k ? 'bg-surface text-ink shadow-sm' : 'hover:text-ink',
+                    'flex size-7 items-center justify-center rounded-pill text-ink-mute outline-hidden transition',
+                    'focus-visible:ring-2 focus-visible:ring-brand-500/40', view === k ? 'bg-surface text-ink shadow-xs' : 'hover:text-ink',
                   )}
                 >
                   <Icon size={14} />

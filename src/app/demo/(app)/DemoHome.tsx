@@ -88,11 +88,11 @@ export function DemoHome() {
             </div>
             <Link href="/demo/products" className="inline-flex items-center gap-1 rounded-lg text-xs font-semibold text-brand-link hover:underline">ดูทั้งหมด <ArrowRight size={13} /></Link>
           </header>
-          <ul className="divide-y divide-ink/[0.06] px-2 pb-2">
+          <ul className="divide-y divide-ink/6 px-2 pb-2">
             {!recent && Array.from({ length: 5 }, (_, i) => <li key={i} className="flex items-center gap-3 px-3 py-3"><Skeleton className="size-9 rounded-xl" /><Skeleton className="h-4 flex-1" /><Skeleton className="h-4 w-16" /></li>)}
             {recent?.map((p) => (
               <li key={p.id}>
-                <Link href={`/demo/products/${p.id}`} className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition hover:bg-ink/[0.03]">
+                <Link href={`/demo/products/${p.id}`} className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition hover:bg-ink/3">
                   <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-100 text-brand-link"><Package size={16} /></span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-medium">{p.name}</span>

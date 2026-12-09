@@ -286,7 +286,7 @@ export function Gallery() {
           <Link href="/dashboard" className="rounded-pill bg-brand-100 px-3 py-1 text-xs font-bold text-brand-link transition hover:bg-brand-200">Dashboard →</Link>
           <Link href="/demo/login" className="rounded-pill bg-brand-600 px-3 py-1 text-xs font-bold text-brand-on transition hover:bg-brand-700">ตัวอย่างแอป (login → หลังบ้าน) →</Link>
           <Link href="/landing" className="rounded-pill bg-ink px-3 py-1 text-xs font-bold text-paper transition hover:opacity-90">ตัวอย่างหน้าบ้าน (landing) →</Link>
-          <Link href="/landing-video" className="rounded-pill bg-ink/[0.07] px-3 py-1 text-xs font-bold text-ink transition hover:bg-ink/[0.12]">landing วิดีโอเลื่อนตาม →</Link>
+          <Link href="/landing-video" className="rounded-pill bg-ink/[0.07] px-3 py-1 text-xs font-bold text-ink transition hover:bg-ink/12">landing วิดีโอเลื่อนตาม →</Link>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-2 text-sm text-ink-soft">
@@ -337,7 +337,7 @@ export function Gallery() {
             </div>
           ))}
         </div>
-        <ul className="divide-y divide-ink/[0.06] rounded-card border border-ink/10 bg-surface px-4">
+        <ul className="divide-y divide-ink/6 rounded-card border border-ink/10 bg-surface px-4">
           {[['2026-05-01', 'วันหยุดยาวเดือนพฤษภาคม'], ['2026-04-15', 'ปรับปรุงหน้าเว็บไซต์ใหม่'], ['2026-03-01', 'นิทรรศการ "กลม สามเหลี่ยม สี่เหลี่ยม"']].map(([d, t], i) => (
             <li key={d} className="flex items-center gap-3 py-3 text-sm">
               <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: palette(i + 2).solid }} />
@@ -634,7 +634,7 @@ export function Gallery() {
                 <Tooltip key={k} content={<span className="flex items-center gap-2">{name}<Kbd keys={key} variant="text" className="opacity-60" /></span>}>
                   <button
                     type="button" aria-label={name} aria-pressed={fmt[k]} onClick={() => setFmt((f) => ({ ...f, [k]: !f[k] }))}
-                    className={`grid size-8 place-items-center rounded-lg transition ${fmt[k] ? 'bg-brand-100 text-brand-link' : 'text-ink-mute hover:bg-ink/[0.06] hover:text-ink'}`}
+                    className={`grid size-8 place-items-center rounded-lg transition ${fmt[k] ? 'bg-brand-100 text-brand-link' : 'text-ink-mute hover:bg-ink/6 hover:text-ink'}`}
                   ><Icon size={16} /></button>
                 </Tooltip>
               ))}
@@ -666,7 +666,7 @@ export function Gallery() {
             </Popover>
             <Popover
               side="top" label="โปรไฟล์"
-              trigger={<button type="button" aria-label="ดูโปรไฟล์ สมชาย ใจดี" className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50"><Avatar name="สมชาย ใจดี" seed={3} size={32} /></button>}
+              trigger={<button type="button" aria-label="ดูโปรไฟล์ สมชาย ใจดี" className="rounded-full focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/50"><Avatar name="สมชาย ใจดี" seed={3} size={32} /></button>}
             >
               <div className="flex w-56 items-center gap-3">
                 <Avatar name="สมชาย ใจดี" seed={3} size={44} />
@@ -700,7 +700,7 @@ export function Gallery() {
             />
             <DropdownMenu
               align="end"
-              trigger={<button type="button" aria-label="บัญชีของฉัน" className="flex items-center gap-1.5 rounded-pill py-1 pl-1 pr-2 transition hover:bg-ink/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50"><Avatar name="Somchai" seed={3} size={28} /><ChevronDown size={14} className="text-ink-mute" /></button>}
+              trigger={<button type="button" aria-label="บัญชีของฉัน" className="flex items-center gap-1.5 rounded-pill py-1 pl-1 pr-2 transition hover:bg-ink/6 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/50"><Avatar name="Somchai" seed={3} size={28} /><ChevronDown size={14} className="text-ink-mute" /></button>}
               items={[
                 { type: 'label', label: 'somchai@example.com' },
                 { label: 'โปรไฟล์', icon: <User size={15} />, href: '/' },
@@ -855,11 +855,11 @@ export function Gallery() {
       <Section title="Carousel (ลาก/ปัดได้ · เลื่อนเอง · ซูมช้าๆ)">
         <Carousel autoplay={5000} label="ภาพเด่น" className="overflow-hidden" slideClassName="rounded-card">
           {HERO.map((h) => (
-            <div key={h.id} className="relative aspect-[16/9] bg-ink/10 sm:aspect-[16/7]">
+            <div key={h.id} className="relative aspect-video bg-ink/10 sm:aspect-16/7">
               <img src={pic(h.id, 1600, 900)} alt={h.title} loading="lazy" decoding="async" draggable={false} className="kenburns absolute inset-0 h-full w-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/15 to-transparent" />
               <div data-caption className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-8">
-                <span className="rounded-pill bg-white/20 px-2.5 py-1 text-[11px] font-semibold backdrop-blur">{h.tag}</span>
+                <span className="rounded-pill bg-white/20 px-2.5 py-1 text-[11px] font-semibold backdrop-blur-sm">{h.tag}</span>
                 <h3 className="mt-2 text-2xl font-semibold sm:text-3xl">{h.title}</h3>
                 <p className="mt-1 text-xs text-white/75">ภาพ: {h.author} · Unsplash</p>
               </div>
@@ -871,7 +871,7 @@ export function Gallery() {
         <Carousel perView={{ 0: 1, 520: 2, 860: 3 }} gap={16} loop={false} label="การ์ดแนะนำ">
           {CARDS.map((c) => (
             <article key={c.id} className="group overflow-hidden rounded-card border border-ink/10 bg-surface">
-              <div className="aspect-[4/3] overflow-hidden bg-ink/10">
+              <div className="aspect-4/3 overflow-hidden bg-ink/10">
                 <img src={pic(c.id, 800, 600)} alt={c.title} loading="lazy" decoding="async" draggable={false} className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
               </div>
               <div className="space-y-1 p-4">
@@ -895,7 +895,7 @@ export function Gallery() {
           </Marquee>
           <Marquee speed={28} direction="right" label="พันธมิตร (สวนทาง)">
             {[...LOGOS].reverse().map(([name, Icon]) => (
-              <span key={name} className="flex items-center gap-2 rounded-pill bg-ink/[.05] px-4 py-2 text-sm font-semibold text-ink-mute">
+              <span key={name} className="flex items-center gap-2 rounded-pill bg-ink/5 px-4 py-2 text-sm font-semibold text-ink-mute">
                 <Icon size={16} /> {name}
               </span>
             ))}
@@ -994,7 +994,7 @@ export function Gallery() {
             <div className="min-w-0 flex-1"><p className="font-semibold">นภา ศรีสุข</p><p className="truncate text-xs text-ink-mute">napa@example.com · 081-234-5678</p></div>
             <StatusBadge status="passed" />
           </div>
-          <div className="divide-y divide-ink/[0.06] rounded-2xl border border-ink/10">
+          <div className="divide-y divide-ink/6 rounded-2xl border border-ink/10">
             {[['นมเปรี้ยวรสสตรอว์เบอร์รี × 6', '฿150'], ['โยเกิร์ตกรีก × 2', '฿118'], ['ค่าจัดส่ง', '฿40']].map(([k, v]) => (
               <div key={k} className="flex justify-between px-4 py-3 text-sm"><span className="text-ink-soft">{k}</span><span className="font-medium tabular-nums">{v}</span></div>
             ))}
@@ -1061,12 +1061,12 @@ export function Gallery() {
         </div>
         <div className="grid gap-4 lg:grid-cols-3">
           {[['LoginBackdrop', <LoginBackdrop key={`a${artVariant}`} variant={artVariant} />], ['LoginPattern (ลายเส้นอย่างเดียว)', <LoginPattern key="b" />], ['AdminLoginBackdrop', <AdminLoginBackdrop key={`c${artVariant}`} variant={artVariant} />]].map(([n, el]) => (
-            <div key={n as string} className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-card border border-ink/10 bg-surface">
+            <div key={n as string} className="relative grid aspect-4/3 place-items-center overflow-hidden rounded-card border border-ink/10 bg-surface">
               {el}
-              <div className="relative w-[46%] space-y-2 rounded-2xl bg-surface/90 p-4 shadow-lift backdrop-blur">
-                <div className="mx-auto mb-3 size-7 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700" />
+              <div className="relative w-[46%] space-y-2 rounded-2xl bg-surface/90 p-4 shadow-lift backdrop-blur-sm">
+                <div className="mx-auto mb-3 size-7 rounded-xl bg-linear-to-br from-brand-500 to-brand-700" />
                 <div className="h-2 rounded-pill bg-ink/10" /><div className="h-2 w-2/3 rounded-pill bg-ink/10" />
-                <div className="!mt-3 h-5 rounded-lg bg-brand-600" />
+                <div className="mt-3! h-5 rounded-lg bg-brand-600" />
               </div>
               <span className="absolute left-3 top-3 rounded-pill bg-surface/90 px-2 py-0.5 text-[11px] font-semibold">{n as string}</span>
             </div>
@@ -1175,7 +1175,7 @@ export function Gallery() {
 
           <div className="rounded-2xl border border-dashed border-ink/15 p-4">
             <div className="flex flex-wrap items-center gap-3">
-              <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-pill bg-brand-600 px-4 text-xs font-semibold text-brand-on transition hover:bg-brand-700 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500/50">
+              <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-pill bg-brand-600 px-4 text-xs font-semibold text-brand-on transition hover:bg-brand-700 has-focus-visible:ring-2 has-focus-visible:ring-brand-500/50">
                 <Plus size={14} /> ลองไฟล์จากเครื่อง (รูป/คลิป)
                 <input
                   type="file" accept="image/*,video/*" multiple className="sr-only"
@@ -1196,7 +1196,7 @@ export function Gallery() {
 
           <div>
             <p className="mb-2 text-xs font-semibold text-ink-soft">ZoomImage (รูปเดี่ยว · ใช้ใน ImagePicker)</p>
-            <ZoomImage src={pic(1044, 1600, 1067)} alt="แม่น้ำในสายหมอก" className="w-64 max-w-full" imgClassName="aspect-[3/2] w-full rounded-card object-cover" />
+            <ZoomImage src={pic(1044, 1600, 1067)} alt="แม่น้ำในสายหมอก" className="w-64 max-w-full" imgClassName="aspect-3/2 w-full rounded-card object-cover" />
           </div>
         </div>
       </Section>

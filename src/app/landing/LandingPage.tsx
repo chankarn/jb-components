@@ -13,9 +13,9 @@ import { Kbd } from '@/components/Kbd';
 import { toast } from '@/components/feedback';
 
 // ปุ่มแบบลิงก์ (ห้ามซ้อน <button> ใน <a>)
-const BTN = 'inline-flex h-12 items-center justify-center gap-2 rounded-pill px-6 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60';
+const BTN = 'inline-flex h-12 items-center justify-center gap-2 rounded-pill px-6 text-sm font-semibold transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/60';
 const primary = `${BTN} bg-brand-600 text-brand-on shadow-[0_10px_30px_-10px_rgb(var(--brand-600)/0.8)] hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-[0_16px_36px_-12px_rgb(var(--brand-600)/0.9)]`;
-const secondary = `${BTN} bg-surface/80 text-ink shadow-[0_0_0_1px_rgb(var(--ink)/0.12)] backdrop-blur hover:bg-surface hover:shadow-[0_0_0_1px_rgb(var(--ink)/0.25)]`;
+const secondary = `${BTN} bg-surface/80 text-ink shadow-[0_0_0_1px_rgb(var(--ink)/0.12)] backdrop-blur-sm hover:bg-surface hover:shadow-[0_0_0_1px_rgb(var(--ink)/0.25)]`;
 
 /* ── ภาพประกอบเล็กในการ์ดจุดเด่น (UI จำลอง — สีตาม CI) ── */
 function StockVisual() {
@@ -50,7 +50,7 @@ function ReportVisual() {
   return (
     <div className="flex h-32 items-end gap-2 rounded-2xl bg-paper p-3">
       {bars.map((b, i) => (
-        <span key={i} className="flex-1 origin-bottom rounded-t-lg bg-gradient-to-t from-brand-600 to-brand-400 transition-transform duration-500 group-hover:scale-y-110" style={{ height: `${b}%`, opacity: i === 5 ? 1 : 0.45, transitionDelay: `${i * 40}ms` }} />
+        <span key={i} className="flex-1 origin-bottom rounded-t-lg bg-linear-to-t from-brand-600 to-brand-400 transition-transform duration-500 group-hover:scale-y-110" style={{ height: `${b}%`, opacity: i === 5 ? 1 : 0.45, transitionDelay: `${i * 40}ms` }} />
       ))}
     </div>
   );
@@ -61,7 +61,7 @@ function TeamVisual() {
       <span className="flex -space-x-2">{['สมชาย', 'นภา', 'Kim', 'Bo'].map((n, i) => <Avatar key={n} name={n} seed={i + 2} size={34} className="ring-2 ring-paper transition duration-300 group-hover:translate-x-1" />)}</span>
       <span className="flex gap-1.5 text-[11px] font-semibold">
         <span className="rounded-pill bg-brand-100 px-2 py-0.5 text-brand-link">ผู้ดูแล</span>
-        <span className="rounded-pill bg-ink/[0.06] px-2 py-0.5 text-ink-soft">พนักงาน</span>
+        <span className="rounded-pill bg-ink/6 px-2 py-0.5 text-ink-soft">พนักงาน</span>
       </span>
     </div>
   );
@@ -85,8 +85,8 @@ function SearchVisual() {
 function DeviceVisual() {
   return (
     <div className="flex items-end justify-center gap-3 rounded-2xl bg-paper p-3 pt-5">
-      <div className="h-24 w-36 rounded-lg bg-surface p-1.5 shadow-[0_0_0_1px_rgb(var(--ink)/0.08)]"><div className="h-full rounded bg-gradient-to-br from-brand-100 to-paper" /></div>
-      <div className="h-28 w-14 rounded-[14px] bg-surface p-1 shadow-[0_0_0_1px_rgb(var(--ink)/0.08)] transition duration-500 group-hover:-translate-y-2"><div className="h-full rounded-[10px] bg-gradient-to-b from-brand-100 to-paper" /></div>
+      <div className="h-24 w-36 rounded-lg bg-surface p-1.5 shadow-[0_0_0_1px_rgb(var(--ink)/0.08)]"><div className="h-full rounded-sm bg-linear-to-br from-brand-100 to-paper" /></div>
+      <div className="h-28 w-14 rounded-[14px] bg-surface p-1 shadow-[0_0_0_1px_rgb(var(--ink)/0.08)] transition duration-500 group-hover:-translate-y-2"><div className="h-full rounded-[10px] bg-linear-to-b from-brand-100 to-paper" /></div>
     </div>
   );
 }
@@ -122,7 +122,7 @@ export function LandingPage() {
         links={[{ href: '#features', label: 'จุดเด่น' }, { href: '#how', label: 'วิธีใช้งาน' }, { href: '#reviews', label: 'รีวิว' }, { href: '#faq', label: 'คำถาม' }]}
         actions={
           <>
-            <Link href="/demo/login" className="inline-flex h-10 items-center justify-center rounded-pill px-4 text-sm font-semibold text-ink-soft transition hover:bg-ink/[0.05] hover:text-ink">เข้าสู่ระบบ</Link>
+            <Link href="/demo/login" className="inline-flex h-10 items-center justify-center rounded-pill px-4 text-sm font-semibold text-ink-soft transition hover:bg-ink/5 hover:text-ink">เข้าสู่ระบบ</Link>
             <Link href="/demo/login" className="inline-flex h-10 items-center justify-center gap-1.5 rounded-pill bg-ink px-4 text-sm font-semibold text-paper transition hover:-translate-y-0.5">เริ่มใช้ฟรี <ArrowRight size={14} /></Link>
           </>
         }
@@ -203,7 +203,7 @@ export function LandingPage() {
           actions={
             <>
               <Link href="/demo/login" className={`${BTN} bg-white text-brand-700 shadow-[0_10px_30px_-10px_rgb(0_0_0/0.5)] hover:-translate-y-0.5`}>เริ่มทดลองใช้ฟรี <ArrowRight size={16} /></Link>
-              <button type="button" onClick={() => setVideo(true)} className={`${BTN} bg-white/10 text-white ring-1 ring-white/30 backdrop-blur hover:bg-white/20`}><PlayCircle size={18} /> ดูวิดีโอ</button>
+              <button type="button" onClick={() => setVideo(true)} className={`${BTN} bg-white/10 text-white ring-1 ring-white/30 backdrop-blur-sm hover:bg-white/20`}><PlayCircle size={18} /> ดูวิดีโอ</button>
             </>
           }
           points={['ไม่ต้องผูกบัตรเครดิต', 'ยกเลิกได้ทุกเมื่อ', 'ทีมงานช่วยตั้งค่าฟรี']}

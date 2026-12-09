@@ -221,7 +221,7 @@ export function Combobox(props: ComboboxProps) {
               animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.3, filter: 'blur(3px)', transition: { duration: 0.16 } }}
               transition={{ type: 'spring', stiffness: 520, damping: 26, mass: 0.7 }}
-              className={cn('tag-chip relative inline-flex max-w-[12rem] items-center gap-0.5 rounded-lg bg-brand-50 py-0.5 pl-2 pr-0.5 text-xs font-semibold text-brand-link', compact && 'py-0')}
+              className={cn('tag-chip relative inline-flex max-w-48 items-center gap-0.5 rounded-lg bg-brand-50 py-0.5 pl-2 pr-0.5 text-xs font-semibold text-brand-link', compact && 'py-0')}
             >
               {fresh === v && !reduce && <span aria-hidden className="tag-ripple pointer-events-none absolute inset-0 rounded-[inherit]" />}
               <span className="truncate">{labelOf(v)}</span>
@@ -234,7 +234,7 @@ export function Combobox(props: ComboboxProps) {
             </motion.span>
           ))}
           </AnimatePresence>
-          {collapsed && <span className="inline-flex items-center rounded-lg bg-ink/[.06] px-2 py-0.5 text-xs font-semibold text-ink-soft">+{selected.length - maxVisibleChips}</span>}
+          {collapsed && <span className="inline-flex items-center rounded-lg bg-ink/6 px-2 py-0.5 text-xs font-semibold text-ink-soft">+{selected.length - maxVisibleChips}</span>}
           <input
             ref={input} id={id} type="text" disabled={disabled} autoComplete="off" spellCheck={false}
             role="combobox" aria-expanded={open} aria-controls={open ? `${uid}-list` : undefined} aria-autocomplete="list" aria-haspopup="listbox"
@@ -243,7 +243,7 @@ export function Combobox(props: ComboboxProps) {
             placeholder={multi ? (hasValue ? '' : (placeholder ?? t('combobox.placeholder'))) : (current ? '' : (placeholder ?? t('combobox.placeholder')))}
             onChange={(e) => { setQuery(e.target.value); if (!open) show(); }}
             onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} onKeyDown={onKey}
-            className={cn('min-w-[5rem] flex-1 bg-transparent py-1 outline-none placeholder:text-ink-mute/70 disabled:cursor-not-allowed', !multi && !open && current && 'truncate')}
+            className={cn('min-w-20 flex-1 bg-transparent py-1 outline-hidden placeholder:text-ink-mute/70 disabled:cursor-not-allowed', !multi && !open && current && 'truncate')}
           />
         </div>
         {clearable && hasValue && !disabled && (
@@ -264,7 +264,7 @@ export function Combobox(props: ComboboxProps) {
                 ref={mergeRefs(panel, setFloating)}
                 initial={reduce ? false : { opacity: 0, y: pos?.side === 'top' ? 6 : -6, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.12 } }} transition={{ duration: 0.16, ease: 'easeOut' }}
                 style={{ position: 'fixed', left: pos?.left ?? 0, top: pos?.top ?? 0, width: Math.max(anchorWidth, 220), maxHeight: Math.min(340, pos?.available ?? 340), visibility: pos ? undefined : 'hidden' }}
-                className="z-[300] flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-surface shadow-lift"
+                className="z-300 flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-surface shadow-lift"
               >
                 <ul ref={list} id={`${uid}-list`} role="listbox" aria-multiselectable={multi || undefined} className="min-h-0 flex-1 overflow-auto p-1.5">
                   {rows.map((row, i) => {

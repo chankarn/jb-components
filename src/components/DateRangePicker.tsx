@@ -202,7 +202,7 @@ export function DateRangePicker({
               type="button" disabled={!p.ok} aria-pressed={active}
               onClick={() => { if (p.range) { onChange(p.range); close(); } }}
               className={cn(
-                'flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm outline-none transition',
+                'flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm outline-hidden transition',
                 'hover:bg-ink/5 focus-visible:ring-2 focus-visible:ring-brand-500/50 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent',
                 active ? 'font-semibold text-ink' : 'text-ink-soft',
               )}
@@ -226,7 +226,7 @@ export function DateRangePicker({
           // กันพลาด: โฟกัสยังอยู่ที่ปุ่มตอนปฏิทินเปิด → Esc ปิดแค่ปฏิทิน ไม่ลามไปปิด dialog/drawer ที่ครอบ
           onKeyDown={(e) => { if (open && e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); } }}
           className={cn(
-            'flex w-full min-w-0 items-center justify-between gap-2 border border-ink/15 bg-surface text-left outline-none transition',
+            'flex w-full min-w-0 items-center justify-between gap-2 border border-ink/15 bg-surface text-left outline-hidden transition',
             'hover:border-ink/30 focus-visible:border-brand-500 focus-visible:shadow-glow',
             open && 'border-brand-500 shadow-glow',
             'disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-ink/15',
@@ -251,14 +251,14 @@ export function DateRangePicker({
                 ref={mergeRefs(panel, setFloating)} id={uid} role="dialog" aria-label={t('cal.pick_range')} onKeyDown={onPanelKey}
                 initial={reduce ? false : { opacity: 0, y: pos?.side === 'top' ? 6 : -6, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.12 } }} transition={{ duration: 0.16, ease: 'easeOut' }}
                 style={{ position: 'fixed', left: pos?.left ?? 0, top: pos?.top ?? 0, maxWidth: 'calc(100vw - 16px)', visibility: pos ? undefined : 'hidden' }}
-                className="z-[300] overflow-hidden rounded-3xl border border-ink/10 bg-surface p-4 text-ink shadow-lift"
+                className="z-300 overflow-hidden rounded-3xl border border-ink/10 bg-surface p-4 text-ink shadow-lift"
               >
                 <div className="flex gap-4">
                   {hasPresets && months === 2 && <div className="w-[148px] shrink-0 border-r border-ink/8 pr-3">{presetsList}</div>}
 
                   <div className="min-w-0">
                     {hasPresets && months === 1 && (
-                      <div className="mb-3 flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]" role="group" aria-label={t('cal.range_presets')}>
+                      <div className="mb-3 flex gap-1.5 overflow-x-auto pb-1 scrollbar-none" role="group" aria-label={t('cal.range_presets')}>
                         {presetList.map((p) => {
                           const active = !!committed && !anchor && isSameRange(value, p.range);
                           return (
@@ -266,7 +266,7 @@ export function DateRangePicker({
                               key={p.key} type="button" disabled={!p.ok} aria-pressed={active}
                               onClick={() => { if (p.range) { onChange(p.range); close(); } }}
                               className={cn(
-                                'flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-pill border px-3 text-xs font-semibold outline-none transition',
+                                'flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-pill border px-3 text-xs font-semibold outline-hidden transition',
                                 'focus-visible:ring-2 focus-visible:ring-brand-500/50 disabled:cursor-not-allowed disabled:opacity-35',
                                 active ? 'border-brand-500 bg-brand-50 text-brand-link' : 'border-ink/15 text-ink-soft hover:bg-ink/5',
                               )}
@@ -281,9 +281,9 @@ export function DateRangePicker({
 
                     {/* สรุปช่วงที่เลือก/กำลังเลือก */}
                     <div className="mb-3 flex items-center gap-2 text-xs" aria-live="polite">
-                      <span className="rounded-lg bg-ink/[.05] px-2.5 py-1.5 font-semibold tabular-nums">{shown ? formatYmd(shown.from, lang) : t('cal.range_start')}</span>
+                      <span className="rounded-lg bg-ink/5 px-2.5 py-1.5 font-semibold tabular-nums">{shown ? formatYmd(shown.from, lang) : t('cal.range_start')}</span>
                       <span aria-hidden className="text-ink-mute">→</span>
-                      <span className={cn('rounded-lg px-2.5 py-1.5 font-semibold tabular-nums', anchor && !hover ? 'border border-dashed border-brand-500/60 text-brand-link' : 'bg-ink/[.05]')}>
+                      <span className={cn('rounded-lg px-2.5 py-1.5 font-semibold tabular-nums', anchor && !hover ? 'border border-dashed border-brand-500/60 text-brand-link' : 'bg-ink/5')}>
                         {anchor && !hover ? t('cal.range_pick_end') : shown ? formatYmd(shown.to, lang) : t('cal.range_end')}
                       </span>
                       {shown && <span className="ml-auto text-ink-mute">{t('cal.range_days', { n: rangeLength({ from: toYmd(shown.from), to: toYmd(shown.to) }) })}</span>}
@@ -337,8 +337,8 @@ export function DateRangePicker({
                                       aria-label={`${c.d} ${monthNames[c.m - 1]} ${displayYear(c.y, lang)}`}
                                       onClick={() => pick(c)} onMouseEnter={() => anchor && setHover(c)}
                                       className={cn(
-                                        'flex h-9 w-9 items-center justify-center rounded-full text-sm tabular-nums outline-none transition',
-                                        edge ? 'bg-ctl-sel font-bold text-ctl-sel-on shadow-sm' : inBand ? 'text-ink' : selectable && 'hover:bg-brand-50 hover:text-brand-link',
+                                        'flex h-9 w-9 items-center justify-center rounded-full text-sm tabular-nums outline-hidden transition',
+                                        edge ? 'bg-ctl-sel font-bold text-ctl-sel-on shadow-xs' : inBand ? 'text-ink' : selectable && 'hover:bg-brand-50 hover:text-brand-link',
                                         isToday && !edge && 'font-extrabold text-brand-link ring-1 ring-brand-500/50',
                                         !selectable && 'cursor-not-allowed text-ink-mute/30',
                                         'focus-visible:ring-2 focus-visible:ring-brand-500/60',

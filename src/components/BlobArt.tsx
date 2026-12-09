@@ -107,7 +107,7 @@ function Root({ children, interactive, className, bg = true, variant = '3d' }: {
   useParallax(ref, interactive && animate);
   return (
     <MotionCtx.Provider value={animate}>
-      <div ref={ref} aria-hidden data-art={variant} className={cn('pointer-events-none absolute inset-0 overflow-hidden [container-type:size]', className)} style={bg ? { background: 'rgb(var(--login-bg))' } : undefined}>
+      <div ref={ref} aria-hidden data-art={variant} className={cn('pointer-events-none absolute inset-0 overflow-hidden @container-size', className)} style={bg ? { background: 'rgb(var(--login-bg))' } : undefined}>
         {children}
       </div>
     </MotionCtx.Provider>
@@ -396,10 +396,10 @@ export function LoginBackdrop({ variant = '3d', interactive = true }: { variant?
       <Root interactive={interactive} variant="2d">
         <Dots fade="none" alpha={0.07} />
         <LoginPatternSvg />
-        <Corner className="-right-[20cqmin] -top-[22cqmin] w-[66cqmin]" depth={-14}>
+        <Corner className="right-[-20cqmin] top-[-22cqmin] w-[66cqmin]" depth={-14}>
           <g transform="rotate(-10) scale(1.5)"><FlatGroup color={BLOB_PALETTE.red} front="a" back="b" /></g>
         </Corner>
-        <Corner className="-bottom-[24cqmin] -left-[18cqmin] w-[58cqmin]" depth={-10}>
+        <Corner className="bottom-[-24cqmin] left-[-18cqmin] w-[58cqmin]" depth={-10}>
           <g transform="rotate(160) scale(1.5)"><FlatGroup color={BLOB_PALETTE.red} front="b" back="c" delay={4} /></g>
         </Corner>
         <Corner className="left-[6%] top-[11%] w-[17cqmin]" depth={18}>
@@ -430,13 +430,13 @@ export function LoginBackdrop({ variant = '3d', interactive = true }: { variant?
         <Sparkle x={600} y={120} s={7} delay={3.1} color="rgb(var(--brand-400))" />
       </Field>
       {/* มุมขวาบน */}
-      <Corner className="-right-[18cqmin] -top-[18cqmin] w-[62cqmin]" depth={-16}>
+      <Corner className="right-[-18cqmin] top-[-18cqmin] w-[62cqmin]" depth={-16}>
         <Mat3D id={`${id}a`} />
         <Torus id={`${id}a`} tone="accent2" x={-120} y={110} r={44} w={13} float={{ delay: 2 }} />
         <Blob3D id={`${id}a`} tone="brand" shape="a" x={10} y={-10} s={1.5} r={-14} />
       </Corner>
       {/* มุมซ้ายล่าง */}
-      <Corner className="-bottom-[20cqmin] -left-[18cqmin] w-[58cqmin]" depth={-12}>
+      <Corner className="bottom-[-20cqmin] left-[-18cqmin] w-[58cqmin]" depth={-12}>
         <Mat3D id={`${id}b`} />
         <Blob3D id={`${id}b`} tone="brand" shape="c" x={-10} y={10} s={1.45} r={150} float={{ delay: 4, dur: 10 }} shadow={false} />
         <Sphere id={`${id}b`} tone="accent2" x={130} y={30} r={34} float={{ delay: 1 }} shadow={false} />

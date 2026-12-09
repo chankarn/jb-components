@@ -86,21 +86,21 @@ export function AppShell({
   return (
     // --shell-w = ความกว้าง sidebar ตอนนี้ (ให้แถบที่ fixed อยู่ในหน้า เช่น แถบบันทึก จัดตำแหน่งตามได้: lg:pl-[var(--shell-w)])
     <div className="min-h-dvh bg-paper" style={{ ['--shell-w' as string]: collapsed ? '76px' : '256px' }}>
-      <a href="#main" className="sr-only z-[100] rounded-lg bg-surface px-4 py-2 text-sm font-semibold shadow-lift focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
+      <a href="#main" className="sr-only z-100 rounded-lg bg-surface px-4 py-2 text-sm font-semibold shadow-lift focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
         ข้ามไปเนื้อหา
       </a>
 
       {/* sidebar จอกว้าง */}
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-ink/[0.06] bg-surface transition-[width] duration-300 ease-out lg:flex',
+          'fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-ink/6 bg-surface transition-[width] duration-300 ease-out lg:flex',
           collapsed ? 'w-[76px]' : 'w-64',
         )}
       >
         <SidebarBody brand={brand} nav={nav} path={path} collapsed={collapsed} user={user} />
         <button
           type="button" onClick={toggleCollapsed} aria-label={collapsed ? 'ขยายแถบเมนู' : 'ย่อแถบเมนู'} aria-expanded={!collapsed}
-          className="absolute -right-3 top-[4.5rem] grid size-6 place-items-center rounded-full border border-ink/10 bg-surface text-ink-mute shadow-card transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50"
+          className="absolute -right-3 top-18 grid size-6 place-items-center rounded-full border border-ink/10 bg-surface text-ink-mute shadow-card transition hover:text-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/50"
         >
           <ChevronsLeft size={14} className={cn('transition-transform duration-300', collapsed && 'rotate-180')} />
         </button>
@@ -120,7 +120,7 @@ export function AppShell({
         >
           <button
             type="button" onClick={() => setMobileOpen(true)} aria-label="เปิดเมนู"
-            className="grid size-10 place-items-center rounded-xl text-ink-soft transition hover:bg-ink/[0.06] lg:hidden"
+            className="grid size-10 place-items-center rounded-xl text-ink-soft transition hover:bg-ink/6 lg:hidden"
           >
             <Menu size={20} />
           </button>
@@ -128,7 +128,7 @@ export function AppShell({
             <>
               <button
                 type="button" onClick={onCommand} aria-label={`${commandLabel} (${cmdKeys})`} aria-keyshortcuts={cmdAria}
-                className="group hidden h-9 w-64 items-center gap-2.5 rounded-pill border border-ink/10 bg-surface/70 pl-3 pr-1.5 text-sm text-ink-mute transition hover:border-ink/20 hover:text-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 sm:flex"
+                className="group hidden h-9 w-64 items-center gap-2.5 rounded-pill border border-ink/10 bg-surface/70 pl-3 pr-1.5 text-sm text-ink-mute transition hover:border-ink/20 hover:text-ink-soft focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/50 sm:flex"
               >
                 <Search aria-hidden size={15} className="shrink-0" />
                 <span className="flex-1 truncate text-left">{commandLabel}</span>
@@ -136,7 +136,7 @@ export function AppShell({
               </button>
               <button
                 type="button" onClick={onCommand} aria-label={commandLabel}
-                className="grid size-10 place-items-center rounded-full text-ink-soft transition hover:bg-ink/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 sm:hidden"
+                className="grid size-10 place-items-center rounded-full text-ink-soft transition hover:bg-ink/6 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/50 sm:hidden"
               >
                 <Search size={19} />
               </button>
@@ -148,11 +148,11 @@ export function AppShell({
             <DropdownMenu
               align="end" label="เมนูผู้ใช้" items={menuEntries}
               trigger={
-                <button type="button" aria-label="เมนูผู้ใช้" className="flex items-center gap-2 rounded-pill p-1 transition hover:bg-ink/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 sm:pr-3">
+                <button type="button" aria-label="เมนูผู้ใช้" className="flex items-center gap-2 rounded-pill p-1 transition hover:bg-ink/6 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/50 sm:pr-3">
                   <Avatar name={user.name} seed={user.seed ?? 3} size={32} />
                   <span className="hidden text-left leading-tight sm:block">
-                    <span className="block max-w-[10rem] truncate text-sm font-semibold text-ink">{user.name}</span>
-                    {user.role && <span className="block max-w-[10rem] truncate text-[11px] text-ink-mute">{user.role}</span>}
+                    <span className="block max-w-40 truncate text-sm font-semibold text-ink">{user.name}</span>
+                    {user.role && <span className="block max-w-40 truncate text-[11px] text-ink-mute">{user.role}</span>}
                   </span>
                 </button>
               }
@@ -160,7 +160,7 @@ export function AppShell({
           </div>
         </header>
 
-        <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-16 pt-6 outline-none sm:px-6 lg:px-8">
+        <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-16 pt-6 outline-hidden sm:px-6 lg:px-8">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={path}
@@ -181,8 +181,8 @@ export function AppShell({
 function SidebarBody({ brand, nav, path, collapsed, user }: { brand: { name: string; mark?: React.ReactNode; href?: string }; nav: NavGroup[]; path: string; collapsed: boolean; user: ShellUser }) {
   return (
     <>
-      <Link href={brand.href ?? '/'} className={cn('flex h-16 shrink-0 items-center gap-3 px-5 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500/50', collapsed && 'justify-center px-0')}>
-        <span className="brand-mark grid size-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-sm font-black text-brand-on shadow-[0_6px_16px_-6px_rgb(var(--brand-600)/0.6)]">
+      <Link href={brand.href ?? '/'} className={cn('flex h-16 shrink-0 items-center gap-3 px-5 outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500/50', collapsed && 'justify-center px-0')}>
+        <span className="brand-mark grid size-9 shrink-0 place-items-center rounded-xl bg-linear-to-br from-brand-500 to-brand-700 text-sm font-black text-brand-on shadow-[0_6px_16px_-6px_rgb(var(--brand-600)/0.6)]">
           {brand.mark ?? brand.name.slice(0, 1)}
         </span>
         {!collapsed && <span className="truncate text-[15px] font-bold tracking-tight text-ink">{brand.name}</span>}
@@ -190,7 +190,7 @@ function SidebarBody({ brand, nav, path, collapsed, user }: { brand: { name: str
       <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-3 py-2">
         <SidebarNav nav={nav} path={path} collapsed={collapsed} idPrefix="d" />
       </div>
-      <div className={cn('flex shrink-0 items-center gap-3 border-t border-ink/[0.06] p-4', collapsed && 'justify-center px-0')}>
+      <div className={cn('flex shrink-0 items-center gap-3 border-t border-ink/6 p-4', collapsed && 'justify-center px-0')}>
         <Avatar name={user.name} seed={user.seed ?? 3} size={36} />
         {!collapsed && (
           <span className="min-w-0 leading-tight">
@@ -222,9 +222,9 @@ function SidebarNav({ nav, path, collapsed, idPrefix }: { nav: NavGroup[]; path:
                   <Link
                     href={item.href} aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'relative flex h-10 items-center gap-3 rounded-xl px-3 text-sm font-medium outline-none transition-colors',
+                      'relative flex h-10 items-center gap-3 rounded-xl px-3 text-sm font-medium outline-hidden transition-colors',
                       'focus-visible:ring-2 focus-visible:ring-brand-500/50',
-                      active ? 'text-brand-link' : 'text-ink-soft hover:bg-ink/[0.04] hover:text-ink',
+                      active ? 'text-brand-link' : 'text-ink-soft hover:bg-ink/4 hover:text-ink',
                       collapsed && 'justify-center px-0',
                     )}
                   >

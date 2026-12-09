@@ -159,7 +159,7 @@ export function DatePicker({ value, onChange, min, max, withTime, clearable, dis
           // กันพลาด: โฟกัสยังอยู่ที่ปุ่มตอนปฏิทินเปิด → Esc ปิดแค่ปฏิทิน ไม่ลามไปปิด dialog/drawer ที่ครอบ
           onKeyDown={(e) => { if (open && e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); } }}
           className={cn(
-            'flex w-full min-w-0 items-center justify-between gap-2 border border-ink/15 bg-surface text-left outline-none transition',
+            'flex w-full min-w-0 items-center justify-between gap-2 border border-ink/15 bg-surface text-left outline-hidden transition',
             'hover:border-ink/30 focus-visible:border-brand-500 focus-visible:shadow-glow',
             open && 'border-brand-500 shadow-glow',
             'disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-ink/15',
@@ -184,7 +184,7 @@ export function DatePicker({ value, onChange, min, max, withTime, clearable, dis
                 ref={mergeRefs(panel, setFloating)} id={uid} role="dialog" aria-label={t('cal.pick_date')} onKeyDown={onPanelKey}
                 initial={reduce ? false : { opacity: 0, y: pos?.side === 'top' ? 6 : -6, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.12 } }} transition={{ duration: 0.16, ease: 'easeOut' }}
                 style={{ position: 'fixed', left: pos?.left ?? 0, top: pos?.top ?? 0, visibility: pos ? undefined : 'hidden' }}
-                className="z-[300] w-[312px] overflow-hidden rounded-3xl border border-ink/10 bg-surface p-4 text-ink shadow-lift"
+                className="z-300 w-[312px] overflow-hidden rounded-3xl border border-ink/10 bg-surface p-4 text-ink shadow-lift"
               >
                 <div className="mb-3 flex items-center gap-1">
                   <button type="button" onClick={() => nav(-1)} aria-label={prevLabel} className="flex h-9 w-9 items-center justify-center rounded-full text-ink-soft transition hover:bg-brand-50 hover:text-brand-link"><ChevronLeft size={18} /></button>
@@ -220,11 +220,11 @@ export function DatePicker({ value, onChange, min, max, withTime, clearable, dis
                             aria-label={`${c.d} ${monthNames[c.m - 1]} ${displayYear(c.y, lang)}`}
                             onClick={() => { setCursor(c); pick(c); }}
                             className={cn(
-                              'mx-auto flex h-10 w-10 items-center justify-center rounded-full text-sm tabular-nums outline-none transition',
+                              'mx-auto flex h-10 w-10 items-center justify-center rounded-full text-sm tabular-nums outline-hidden transition',
                               !c.inMonth && 'text-ink-mute/45',
                               !isSel && !off && 'hover:bg-brand-50 hover:text-brand-link',
                               isToday && !isSel && 'font-extrabold text-brand-link ring-1 ring-brand-500/50',
-                              isSel && 'bg-ctl-sel font-bold text-ctl-sel-on shadow-sm',
+                              isSel && 'bg-ctl-sel font-bold text-ctl-sel-on shadow-xs',
                               off && 'cursor-not-allowed text-ink-mute/30 line-through decoration-ink/20',
                               'focus-visible:ring-2 focus-visible:ring-brand-500/60',
                             )}
@@ -274,12 +274,12 @@ export function DatePicker({ value, onChange, min, max, withTime, clearable, dis
                     <Clock size={15} className="text-ink-mute" />
                     <span className="mr-auto text-xs font-semibold text-ink-soft">{t('cal.time')}</span>
                     <select aria-label={t('cal.hour')} disabled={!selected} value={time[0]} onChange={(e) => selected && onChange(`${toYmd(selected)}T${pad2(Number(e.target.value))}:${pad2(time[1])}`)}
-                      className="h-9 rounded-lg border border-ink/15 bg-surface px-2 text-sm tabular-nums outline-none focus:border-brand-500 disabled:opacity-40">
+                      className="h-9 rounded-lg border border-ink/15 bg-surface px-2 text-sm tabular-nums outline-hidden focus:border-brand-500 disabled:opacity-40">
                       {Array.from({ length: 24 }, (_, h) => <option key={h} value={h}>{pad2(h)}</option>)}
                     </select>
                     <span className="font-bold">:</span>
                     <select aria-label={t('cal.minute')} disabled={!selected} value={time[1]} onChange={(e) => selected && onChange(`${toYmd(selected)}T${pad2(time[0])}:${pad2(Number(e.target.value))}`)}
-                      className="h-9 rounded-lg border border-ink/15 bg-surface px-2 text-sm tabular-nums outline-none focus:border-brand-500 disabled:opacity-40">
+                      className="h-9 rounded-lg border border-ink/15 bg-surface px-2 text-sm tabular-nums outline-hidden focus:border-brand-500 disabled:opacity-40">
                       {[...new Set([0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, time[1]])].sort((a, b) => a - b).map((m) => <option key={m} value={m}>{pad2(m)}</option>)}
                     </select>
                   </div>

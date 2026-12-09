@@ -144,7 +144,7 @@ export function Select({ value, onChange, disabled, children, className, variant
         onClick={() => (open ? setOpen(false) : show())}
         onKeyDown={onKey}
         className={cn(
-          'group flex w-full min-w-0 items-center justify-between gap-2 border border-ink/15 bg-surface text-left outline-none transition',
+          'group flex w-full min-w-0 items-center justify-between gap-2 border border-ink/15 bg-surface text-left outline-hidden transition',
           'hover:border-ink/30 focus-visible:border-brand-500 focus-visible:shadow-glow',
           open && 'border-brand-500 shadow-glow',
           'disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-ink/15',
@@ -169,7 +169,7 @@ export function Select({ value, onChange, disabled, children, className, variant
                 exit={{ opacity: 0, transition: { duration: 0.12 } }}
                 transition={{ duration: 0.16, ease: 'easeOut' }}
                 style={{ position: 'fixed', left: pos?.left ?? 0, top: pos?.top ?? 0, width: Math.max(anchorWidth, 160), maxHeight: Math.min(288, pos?.available ?? 288), visibility: pos ? undefined : 'hidden' }}
-                className="z-[300] overflow-auto rounded-2xl border border-ink/10 bg-surface p-1.5 shadow-lift"
+                className="z-300 overflow-auto rounded-2xl border border-ink/10 bg-surface p-1.5 shadow-lift"
               >
                 {options.map((o, i) => {
                   const selected = o.value === String(value ?? '');

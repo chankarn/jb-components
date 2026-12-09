@@ -88,8 +88,8 @@ export function LoadingButton({ status = 'idle', loadingText, successText, error
       className={cn(
         'lb relative overflow-hidden transition-[background-color,transform,box-shadow] duration-300',
         busy && 'cursor-progress',
-        status === 'success' && '!bg-ok-600 !text-white',
-        status === 'error' && '!bg-danger-600 !text-white',
+        status === 'success' && 'bg-ok-600! text-white!',
+        status === 'error' && 'bg-danger-600! text-white!',
         className,
       )}
       {...rest}
@@ -142,7 +142,7 @@ export function TopProgress({ active, className }: { active: boolean; className?
   }, [active]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div
-      aria-hidden className={cn('top-progress pointer-events-none fixed inset-x-0 top-0 z-[90] h-[3px] transition-opacity duration-300', shown ? 'opacity-100' : 'opacity-0', className)}
+      aria-hidden className={cn('top-progress pointer-events-none fixed inset-x-0 top-0 z-90 h-[3px] transition-opacity duration-300', shown ? 'opacity-100' : 'opacity-0', className)}
     >
       <div className="top-progress-bar h-full origin-left" style={{ transform: `scaleX(${p})` }} />
       {p > 0 && <div className="top-progress-tip" style={{ left: `${p * 100}%` }} />}

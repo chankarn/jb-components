@@ -36,7 +36,7 @@ export function PasswordRules({ next, again }: { next: string; again: string }) 
   const t = useT();
   const checks = passwordChecks(next, again, t);
   return (
-    <ul className="grid gap-2.5 rounded-2xl bg-ink/[.04] p-4 text-sm">
+    <ul className="grid gap-2.5 rounded-2xl bg-ink/4 p-4 text-sm">
       {checks.map((c) => (
         <li key={c.label} className={cn('flex items-center gap-2 transition', c.ok ? 'font-semibold text-ok-700' : 'text-ink-mute')}>
           <span className={cn('flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition', c.ok ? 'bg-ok-500 text-white' : 'bg-ink/10')}>

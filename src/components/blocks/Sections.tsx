@@ -48,7 +48,7 @@ export function FeatureBento({ id, eyebrow, title, highlight, description, featu
                 onPointerMove={spot}
                 className="spotlight group flex h-full flex-col overflow-hidden rounded-3xl bg-surface p-6 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_0_0_1px_rgb(var(--ink)/0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgb(0_0_0/0.3),0_0_0_1px_rgb(var(--ink)/0.07)] sm:p-7"
               >
-                <span className="grid size-11 place-items-center rounded-2xl bg-gradient-to-br from-brand-100 to-brand-50 text-brand-link ring-1 ring-brand-500/15 transition duration-300 group-hover:scale-110 group-hover:rotate-[-6deg]">{f.icon}</span>
+                <span className="grid size-11 place-items-center rounded-2xl bg-linear-to-br from-brand-100 to-brand-50 text-brand-link ring-1 ring-brand-500/15 transition duration-300 group-hover:scale-110 group-hover:-rotate-6">{f.icon}</span>
                 <h3 className="mt-5 font-display text-lg font-semibold text-ink">{f.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-mute">{f.description}</p>
                 {f.visual && <div className="mt-6 flex-1">{f.visual}</div>}
@@ -81,12 +81,12 @@ export function Steps({ id, eyebrow, title, highlight, description, steps, class
         <div ref={ref} className={cn('relative mt-16 grid gap-10 md:gap-6', cols)}>
           {/* ราง + เส้นที่วาด (แนวนอนบนจอกว้าง · แนวตั้งบนจอแคบ) */}
           <span aria-hidden className="absolute bottom-6 left-7 top-7 w-0.5 rounded-full bg-ink/10 md:bottom-auto md:left-[12%] md:right-[12%] md:top-7 md:h-0.5 md:w-auto" />
-          <span ref={line} aria-hidden className="steps-line absolute bottom-6 left-7 top-7 w-0.5 rounded-full bg-gradient-to-b from-brand-500 to-brand-700 md:bottom-auto md:left-[12%] md:right-[12%] md:top-7 md:h-0.5 md:w-auto md:bg-gradient-to-r" />
+          <span ref={line} aria-hidden className="steps-line absolute bottom-6 left-7 top-7 w-0.5 rounded-full bg-linear-to-b from-brand-500 to-brand-700 md:bottom-auto md:left-[12%] md:right-[12%] md:top-7 md:h-0.5 md:w-auto md:bg-linear-to-r" />
           {steps.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.12} className="relative flex gap-5 md:flex-col md:items-center md:text-center">
               <span className="relative z-10 grid size-14 shrink-0 place-items-center rounded-2xl bg-surface text-brand-link shadow-[0_10px_30px_-12px_rgb(var(--brand-600)/0.5),0_0_0_1px_rgb(var(--ink)/0.07)]">
                 {s.icon}
-                <span className="brand-mark absolute -right-2 -top-2 grid size-6 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-[11px] font-bold text-brand-on">{i + 1}</span>
+                <span className="brand-mark absolute -right-2 -top-2 grid size-6 place-items-center rounded-full bg-linear-to-br from-brand-500 to-brand-700 text-[11px] font-bold text-brand-on">{i + 1}</span>
               </span>
               <div className="pt-1 md:pt-0">
                 <h3 className="font-display text-lg font-semibold text-ink">{s.title}</h3>
@@ -109,7 +109,7 @@ export function StatsBand({ stats, className }: { stats: Stat[]; className?: str
     <section className={cn('py-10 sm:py-14', className)}>
       <Reveal stagger={0.1} className="mx-auto grid max-w-6xl grid-cols-2 gap-y-10 px-5 sm:px-6 lg:grid-cols-4">
         {stats.map((s, i) => (
-          <RevealItem key={s.label} className={cn('px-4 text-center', i > 0 && 'lg:border-l lg:border-ink/[0.08]', i % 2 === 1 && 'border-l border-ink/[0.08] lg:border-l')}>
+          <RevealItem key={s.label} className={cn('px-4 text-center', i > 0 && 'lg:border-l lg:border-ink/8', i % 2 === 1 && 'border-l border-ink/8 lg:border-l')}>
             <p className="font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
               <AnimatedNumber
                 value={s.value} duration={1600}

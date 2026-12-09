@@ -159,7 +159,7 @@ export function Carousel({
       }}
       onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocusWithin(true)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setFocusWithin(false); }}
-      className={cn('group/carousel relative rounded-card outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper', className)}
+      className={cn('group/carousel relative rounded-card outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-paper', className)}
     >
       <div ref={viewport} className="overflow-hidden rounded-[inherit]">
         <motion.div
@@ -200,13 +200,13 @@ export function Carousel({
         <>
           <button
             type="button" onClick={prev} disabled={!canPrev} aria-label={t('carousel.prev')}
-            className="absolute left-3 top-1/2 hidden size-10 sm:flex -translate-y-1/2 items-center justify-center rounded-full bg-surface/90 text-ink shadow-lift backdrop-blur transition hover:scale-105 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60 disabled:pointer-events-none disabled:opacity-0 sm:opacity-0 sm:group-hover/carousel:opacity-100 sm:group-focus-within/carousel:opacity-100"
+            className="absolute left-3 top-1/2 hidden size-10 sm:flex -translate-y-1/2 items-center justify-center rounded-full bg-surface/90 text-ink shadow-lift backdrop-blur-sm transition hover:scale-105 hover:bg-surface focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/60 disabled:pointer-events-none disabled:opacity-0 sm:opacity-0 sm:group-hover/carousel:opacity-100 sm:group-focus-within/carousel:opacity-100"
           >
             <ChevronLeft size={20} />
           </button>
           <button
             type="button" onClick={next} disabled={!canNext} aria-label={t('carousel.next')}
-            className="absolute right-3 top-1/2 hidden size-10 sm:flex -translate-y-1/2 items-center justify-center rounded-full bg-surface/90 text-ink shadow-lift backdrop-blur transition hover:scale-105 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60 disabled:pointer-events-none disabled:opacity-0 sm:opacity-0 sm:group-hover/carousel:opacity-100 sm:group-focus-within/carousel:opacity-100"
+            className="absolute right-3 top-1/2 hidden size-10 sm:flex -translate-y-1/2 items-center justify-center rounded-full bg-surface/90 text-ink shadow-lift backdrop-blur-sm transition hover:scale-105 hover:bg-surface focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/60 disabled:pointer-events-none disabled:opacity-0 sm:opacity-0 sm:group-hover/carousel:opacity-100 sm:group-focus-within/carousel:opacity-100"
           >
             <ChevronRight size={20} />
           </button>
@@ -221,7 +221,7 @@ export function Carousel({
                 <button
                   key={i} type="button" onClick={() => goTo(i)} aria-label={t('carousel.goto', { n: i + 1 })} aria-current={i === index || undefined}
                   className={cn(
-                    'relative h-2 overflow-hidden rounded-pill transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60',
+                    'relative h-2 overflow-hidden rounded-pill transition-all duration-300 ease-out focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/60',
                     i === index ? 'w-7 bg-ink/15' : 'w-2 bg-ink/20 hover:bg-ink/35',
                   )}
                 >

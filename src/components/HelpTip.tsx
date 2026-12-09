@@ -39,7 +39,7 @@ export function HelpTip({ text, className }: { text: string; className?: string 
         ref={btn} role="button" tabIndex={0} aria-label={t('common.help')} aria-expanded={open} aria-controls={open ? id : undefined}
         onClick={(e) => { e.preventDefault(); e.stopPropagation(); setOpen((v) => !v); }}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); setOpen((v) => !v); } }}
-        className={cn('inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink-mute outline-none transition hover:bg-ink/8 hover:text-brand-link focus-visible:text-brand-link focus-visible:ring-2 focus-visible:ring-brand-500/50', open && 'bg-brand-100 text-brand-link', className)}
+        className={cn('inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink-mute outline-hidden transition hover:bg-ink/8 hover:text-brand-link focus-visible:text-brand-link focus-visible:ring-2 focus-visible:ring-brand-500/50', open && 'bg-brand-100 text-brand-link', className)}
       >
         <HelpCircle size={16} />
       </span>

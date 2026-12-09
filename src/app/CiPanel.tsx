@@ -160,7 +160,7 @@ function PaletteEditor() {
 
       {validCount < MIN_PALETTE && <p role="alert" className="text-xs font-semibold text-danger-700">ต้องมีสีที่ถูกต้องอย่างน้อย {MIN_PALETTE} สี (ตอนนี้ {validCount}) — ระบบคงสีล่าสุดไว้จนกว่าจะครบ</p>}
       {full && (
-        <div className="space-y-3 rounded-2xl bg-ink/[.04] p-4">
+        <div className="space-y-3 rounded-2xl bg-ink/4 p-4">
           <p className="text-xs font-semibold text-ink-soft">ตัวอย่างที่ระบบสร้าง</p>
           <div className="flex flex-wrap items-center gap-2">
             <span className="h-9 rounded-pill px-4 text-xs font-semibold leading-9" style={{ background: btn.bg, color: btn.on }}>ปุ่มหลัก</span>
@@ -265,7 +265,7 @@ function BrandEditor() {
               <label className="relative h-12 w-12 shrink-0 cursor-pointer overflow-hidden rounded-2xl border border-ink/15 shadow-card" style={{ background: ok ? norm(c) : 'transparent' }} title="เลือกสี">
                 <input type="color" aria-label={`เลือก${role?.name ?? `สีที่ ${i + 1}`}`} value={ok ? norm(c).toLowerCase() : '#000000'} onChange={(e) => setAt(i, e.target.value.toUpperCase())} className="absolute inset-0 cursor-pointer opacity-0" />
               </label>
-              <div className="min-w-[9rem] flex-1">
+              <div className="min-w-36 flex-1">
                 <Field label="รหัสสี" error={ok ? undefined : 'รหัสสีไม่ถูกต้อง เช่น #D60000'} hint={role?.where}>
                   <Input value={c} onChange={(e) => setAt(i, e.target.value)} spellCheck={false} className="font-mono uppercase" />
                 </Field>
@@ -289,7 +289,7 @@ function BrandEditor() {
       </div>
 
       {theme && (
-        <div className="space-y-3 rounded-2xl bg-ink/[.04] p-4">
+        <div className="space-y-3 rounded-2xl bg-ink/4 p-4">
           <p className="text-xs font-semibold text-ink-soft">ผลลัพธ์ที่ระบบสร้างให้</p>
           <div className="flex flex-wrap items-end gap-1.5">
             {['50', '100', '200', '300', '400', '500', '600', '700'].map((k) => (

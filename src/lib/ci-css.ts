@@ -66,7 +66,7 @@ export type CardRadius = 'default' | 'soft' | 'round';
 export const CARD_RADIUS: Record<CardRadius, { px: number; name: string }> = {
   default: { px: 18, name: 'ปกติ' }, soft: { px: 24, name: 'มน' }, round: { px: 32, name: 'มนมาก' },
 };
-const radiusCss = (r?: CardRadius) => (r && r !== 'default' ? `\nbody { --radius-card: ${CARD_RADIUS[r].px}px !important; }` : '');
+const radiusCss = (r?: CardRadius) => (r && r !== 'default' ? `\nbody { --card-radius: ${CARD_RADIUS[r].px}px !important; }` : '');
 
 /** โหมดพาเลตต้องมีอย่างน้อยกี่สี (น้อยกว่านี้ไม่หลากพอ) และมากสุดกี่สี (= จำนวนช่องพาเลต) */
 export const MIN_PALETTE = 3;

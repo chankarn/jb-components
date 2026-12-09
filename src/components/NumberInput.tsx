@@ -118,7 +118,7 @@ export function NumberInput({
   }
 
   const btn = cn(
-    'flex shrink-0 items-center justify-center self-stretch text-ink-mute outline-none transition',
+    'flex shrink-0 items-center justify-center self-stretch text-ink-mute outline-hidden transition',
     'hover:bg-brand-50 hover:text-brand-link active:scale-90 disabled:pointer-events-none disabled:opacity-30',
     'focus-visible:bg-brand-50 focus-visible:text-brand-link', v.btn,
   );
@@ -155,7 +155,7 @@ export function NumberInput({
           }}
           onBlur={(e) => commit(e.target.value)}
           onKeyDown={onKeyDown}
-          className={cn('h-full min-w-0 flex-1 border-0 bg-transparent tabular-nums outline-none placeholder:text-ink-mute/60', hideButtons ? 'text-left' : 'text-center')}
+          className={cn('h-full min-w-0 flex-1 border-0 bg-transparent tabular-nums outline-hidden placeholder:text-ink-mute/60', hideButtons ? 'text-left' : 'text-center')}
         />
         {suffix != null && <span className="shrink-0 text-ink-mute">{suffix}</span>}
       </div>

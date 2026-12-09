@@ -569,18 +569,18 @@ export function CalendarSkyline({
       )}
 
       <div className="relative">
-        <div ref={stageRef} className="relative w-full overflow-hidden rounded-lg has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500/50" style={{ height: 150 }}>
+        <div ref={stageRef} className="relative w-full overflow-hidden rounded-lg has-focus-visible:ring-2 has-focus-visible:ring-brand-500/50" style={{ height: 150 }}>
           <canvas
             ref={canvasRef} tabIndex={0} role="img"
             aria-label={t('chart.sky_summary', { label: label ?? '', total: `${valueFormat(stats.total)}${unit}`, from: fmtDate(model.from, lang), to: fmtDate(model.to, lang) })}
-            className="absolute left-0 top-0 block outline-none"
+            className="absolute left-0 top-0 block outline-hidden"
             style={{ touchAction: is3d && orbit ? 'pan-y' : 'auto' }}
           />
         </div>
         <div ref={tipRef} aria-hidden className={cn('pointer-events-none absolute left-0 top-0 z-10 transition-opacity duration-150 motion-reduce:transition-none', tipCell ? 'opacity-100' : 'opacity-0')}>
           {tipCell && (
             <TooltipCard
-              title={fmtDate(tipCell.date, lang)} className="min-w-[7rem] whitespace-nowrap"
+              title={fmtDate(tipCell.date, lang)} className="min-w-28 whitespace-nowrap"
               rows={[{ key: 'v', label: tipCell.category ?? valueLabel ?? '', value: valueFormat(tipCell.value), color: tipCell.tone >= 5 ? seriesColor(tipCell.tone - 5) : heatLevelColor(tipCell.level) }]}
             />
           )}
@@ -597,7 +597,7 @@ export function CalendarSkyline({
                 <button
                   key={c.key} type="button" aria-pressed={legend === tone}
                   onMouseEnter={() => setLegend(tone)} onFocus={() => setLegend(tone)} onBlur={() => setLegend(-1)} onClick={() => setLegend((x) => (x === tone ? -1 : tone))}
-                  className="group flex items-center gap-1.5 rounded outline-none focus-visible:ring-2 focus-visible:ring-ink/60"
+                  className="group flex items-center gap-1.5 rounded-sm outline-hidden focus-visible:ring-2 focus-visible:ring-ink/60"
                 >
                   <span aria-hidden className="size-3 rounded-[3px] transition-transform group-hover:scale-125 motion-reduce:transition-none" style={{ background: seriesColor(tone - 5) }} />
                   {c.label}
@@ -612,7 +612,7 @@ export function CalendarSkyline({
             <button
               key={l} type="button" aria-label={t('chart.sky_level', { n: l })} aria-pressed={legend === l}
               onMouseEnter={() => setLegend(l)} onFocus={() => setLegend(l)} onBlur={() => setLegend(-1)} onClick={() => setLegend((x) => (x === l ? -1 : l))}
-              className="size-3 rounded-[3px] outline-none transition-transform hover:scale-125 focus-visible:ring-2 focus-visible:ring-ink/60 motion-reduce:transition-none"
+              className="size-3 rounded-[3px] outline-hidden transition-transform hover:scale-125 focus-visible:ring-2 focus-visible:ring-ink/60 motion-reduce:transition-none"
               style={{ background: heatLevelColor(l) }}
             />
           ))}

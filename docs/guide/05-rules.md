@@ -51,13 +51,19 @@
 
 ## Tailwind opacity
 
-สเกล opacity ของ Tailwind มีแค่ `0 5 10 15 20 25 30 … 95 100` (+ `8` ที่คลังเพิ่มไว้) — **`/12`, `/7`, `/3`, `/6` ไม่มี** คลาสจะไม่ถูกสร้างและ **ไม่มี error** (สีหายเงียบๆ)
+Tailwind v4 รับ opacity เป็นเปอร์เซ็นต์ใดก็ได้ (`bg-ink/12`, `/7`, `/3` ใช้ได้หมด) — โค้ดเก่าที่เขียน `bg-ink/[0.06]` ยังใช้ได้ · **ชื่อคลาสที่ v4 เปลี่ยน** (โค้ดจากที่อื่นหรือจาก AI ที่จำ v3 มักใช้ชื่อเก่า — ไม่มี error แต่หน้าตาเปลี่ยน):
 
-```tsx-snippet
-<div className="bg-ink/12" />      // ✗ ไม่มีคลาสนี้ — ไม่มีพื้นเลย
-<div className="bg-ink/10" />      // ✓
-<div className="bg-ink/[0.06]" />  // ✓ ค่าอื่นใช้ arbitrary value
-```
+| v3 (เก่า) | v4 (ใช้ในคลัง) |
+|---|---|
+| `outline-none` | `outline-hidden` |
+| `shadow-sm` / `shadow` | `shadow-xs` / `shadow-sm` |
+| `rounded-sm` / `rounded` | `rounded-xs` / `rounded-sm` |
+| `blur` / `backdrop-blur` | `blur-sm` / `backdrop-blur-sm` |
+| `ring` (3px) | `ring-3` (`ring` เฉยๆ = 1px) |
+| `bg-gradient-to-r` | `bg-linear-to-r` |
+| `!font-bold` | `font-bold!` |
+
+- ห้ามใช้ `tailwind.config` — ธีมอยู่ใน `@theme inline` ของ `globals.css` (สีใหม่เพิ่มที่นั่น รูปแบบ `--color-xxx: rgb(var(--xxx));`)
 
 ## Field
 

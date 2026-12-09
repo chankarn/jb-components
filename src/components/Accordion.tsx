@@ -112,7 +112,7 @@ export function Accordion(props: AccordionProps) {
           <div
             key={it.id} data-open={open || undefined}
             className={cn(
-                            variant === 'separated' && 'rounded-card border border-ink/10 bg-surface transition-shadow duration-300 data-[open]:shadow-card',
+                            variant === 'separated' && 'rounded-card border border-ink/10 bg-surface transition-shadow duration-300 data-open:shadow-card',
             )}
           >
             <H className="m-0 font-sans">
@@ -122,10 +122,10 @@ export function Accordion(props: AccordionProps) {
                 disabled={it.disabled}
                 onClick={() => toggle(it.id)} onKeyDown={(e) => onKey(e, i)}
                 className={cn(
-                  'flex w-full items-center gap-3 text-left outline-none transition-colors',
+                  'flex w-full items-center gap-3 text-left outline-hidden transition-colors',
                   'focus-visible:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-45',
                   variant === 'flush' ? 'px-1 py-4' : 'px-5 py-4',
-                  !it.disabled && 'hover:bg-ink/[0.03]',
+                  !it.disabled && 'hover:bg-ink/3',
                   variant === 'separated' && 'rounded-card',
                   locked && 'cursor-default',
                 )}
@@ -139,7 +139,7 @@ export function Accordion(props: AccordionProps) {
                   aria-hidden
                   className={cn(
                     'grid size-7 shrink-0 place-items-center rounded-full text-ink-mute transition-[transform,background-color,color] duration-300',
-                    open ? 'rotate-180 bg-brand-100 text-brand-link' : 'bg-ink/[0.05]',
+                    open ? 'rotate-180 bg-brand-100 text-brand-link' : 'bg-ink/5',
                   )}
                 >
                   <ChevronDown size={16} />
@@ -147,7 +147,7 @@ export function Accordion(props: AccordionProps) {
               </button>
             </H>
             <Collapse open={open} id={pid} role="region" aria-labelledby={hid}>
-              <div className={cn('acc-content text-sm leading-relaxed text-ink-soft', variant === 'flush' ? 'px-1 pb-4' : 'px-5 pb-5', it.icon && variant !== 'flush' && 'pl-[3.25rem]')}>
+              <div className={cn('acc-content text-sm leading-relaxed text-ink-soft', variant === 'flush' ? 'px-1 pb-4' : 'px-5 pb-5', it.icon && variant !== 'flush' && 'pl-13')}>
                 {it.content}
               </div>
             </Collapse>

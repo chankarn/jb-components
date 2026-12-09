@@ -98,10 +98,10 @@ export function mergeRefs<T>(...refs: (React.Ref<T> | undefined)[]) {
 }
 
 const ARROW_SIDE: Record<Side, string> = {
-  bottom: 'bottom-full border-b-[var(--arrow-bg)] border-x-transparent border-t-0',
-  top: 'top-full border-t-[var(--arrow-bg)] border-x-transparent border-b-0',
-  right: 'right-full border-r-[var(--arrow-bg)] border-y-transparent border-l-0',
-  left: 'left-full border-l-[var(--arrow-bg)] border-y-transparent border-r-0',
+  bottom: 'bottom-full border-b-(--arrow-bg) border-x-transparent border-t-0',
+  top: 'top-full border-t-(--arrow-bg) border-x-transparent border-b-0',
+  right: 'right-full border-r-(--arrow-bg) border-y-transparent border-l-0',
+  left: 'left-full border-l-(--arrow-bg) border-y-transparent border-r-0',
 };
 
 /**
@@ -140,7 +140,7 @@ export const Floating = React.forwardRef<HTMLDivElement, {
             visibility: pos ? undefined : 'hidden', transformOrigin: pos ? originFor(pos) : undefined,
             ['--arrow-bg' as string]: arrowColor, ...style,
           }}
-          className={cn('z-[80]', className)}
+          className={cn('z-80', className)}
           {...(rest as object)}
         >
           {children}
@@ -220,7 +220,7 @@ export function Popover({ trigger, children, open: openProp, onOpenChange, side 
           const next = e.relatedTarget as Node | null;
           if (next && !panel.current?.contains(next) && !anchor.current?.contains(next) && !(next instanceof Element && next.closest('[data-floating]'))) close();
         }}
-        className={cn('max-w-[calc(100vw-16px)] rounded-2xl border border-ink/10 bg-surface p-4 text-sm text-ink shadow-lift outline-none', className)}
+        className={cn('max-w-[calc(100vw-16px)] rounded-2xl border border-ink/10 bg-surface p-4 text-sm text-ink shadow-lift outline-hidden', className)}
       >
         {typeof children === 'function' ? children(close) : children}
       </Floating>

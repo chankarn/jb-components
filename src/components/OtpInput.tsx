@@ -68,7 +68,7 @@ export function OtpInput({
           onFocus={(e) => e.target.select()}
           data-filled={value[i] ? '' : undefined}
           className={cn(
-            'otp-box h-12 w-10 rounded-xl border bg-surface text-center text-xl font-bold outline-none transition sm:w-11',
+            'otp-box h-12 w-10 rounded-xl border bg-surface text-center text-xl font-bold outline-hidden transition sm:w-11',
             invalid ? 'border-danger-500 focus:shadow-glow-danger' : 'border-ink/15 focus:border-brand-500 focus:shadow-glow',
             value[i] && !invalid && 'border-brand-500/50',
           )}

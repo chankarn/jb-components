@@ -61,7 +61,7 @@ export function SegmentedControl<V extends string>({
       <div
         role="radiogroup" aria-label={label} aria-disabled={disabled || undefined}
         className={cn(
-          'relative items-stretch rounded-pill bg-ink/[0.06] font-semibold',
+          'relative items-stretch rounded-pill bg-ink/6 font-semibold',
           fullWidth ? 'flex w-full' : 'inline-flex',
           s.box, disabled && 'pointer-events-none opacity-50', className,
         )}
@@ -75,7 +75,7 @@ export function SegmentedControl<V extends string>({
               tabIndex={i === tabStop ? 0 : -1} disabled={disabled || o.disabled}
               onClick={() => onChange(o.value)} onKeyDown={(e) => onKey(e, i)}
               className={cn(
-                'relative flex min-w-0 items-center justify-center whitespace-nowrap rounded-pill outline-none transition-colors duration-200',
+                'relative flex min-w-0 items-center justify-center whitespace-nowrap rounded-pill outline-hidden transition-colors duration-200',
                 'focus-visible:ring-2 focus-visible:ring-brand-500/50 disabled:cursor-not-allowed disabled:opacity-40',
                 active ? 'text-ink' : 'text-ink-mute hover:text-ink',
                 fullWidth && 'flex-auto', s.item,

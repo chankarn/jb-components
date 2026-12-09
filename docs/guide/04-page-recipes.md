@@ -118,7 +118,7 @@ export function LoginForm() {
     <div className="relative grid min-h-dvh place-items-center overflow-hidden px-4 py-10">
       <LoginBackdrop />
       <ThemeToggle className="absolute right-4 top-4" />
-      <div ref={card} className="relative w-full max-w-[26rem] rounded-[28px] bg-surface/95 p-7 shadow-lift backdrop-blur sm:p-9">
+      <div ref={card} className="relative w-full max-w-[26rem] rounded-[28px] bg-surface/95 p-7 shadow-lift backdrop-blur-sm sm:p-9">
         <h1 className="mb-6 text-center text-2xl font-bold">เข้าสู่ระบบ</h1>
         <form noValidate onSubmit={submit} className="space-y-4">
           <Field label="อีเมล" error={errors.email}>
@@ -554,7 +554,7 @@ export function CustomerForm({ initial }: { initial?: Customer }) {
       {/* แถบบันทึกติดล่างจอ — lg:pl-[var(--shell-w)] เว้นที่ให้ sidebar ของ AppShell */}
       <div className="pointer-events-none fixed inset-x-0 bottom-0 z-20 lg:pl-[var(--shell-w,0px)]">
         <div className="pointer-events-auto mx-auto mb-3 flex max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="flex w-full items-center gap-3 rounded-2xl bg-surface/90 px-4 py-3 shadow-lift backdrop-blur">
+          <div className="flex w-full items-center gap-3 rounded-2xl bg-surface/90 px-4 py-3 shadow-lift backdrop-blur-sm">
             <span className="flex min-w-0 flex-1 items-center gap-2 text-sm text-ink-soft">
               <span aria-hidden className={`size-2 shrink-0 rounded-full ${dirty ? 'bg-warn-500' : 'bg-ok-500'}`} />
               <span className="truncate">{dirty ? 'มีการแก้ไขที่ยังไม่บันทึก' : 'บันทึกแล้วทั้งหมด'}</span>
@@ -917,9 +917,9 @@ import { ArrowRight, BarChart3, Bell, Boxes, PlayCircle, Rocket, Upload, UserPlu
 import { CtaBand, FaqSection, FeatureBento, Hero, LogoCloud, SiteFooter, SiteNav, StatsBand, Steps, Testimonials } from '@/components/blocks';
 import { MediaLightbox } from '@/components/MediaLightbox';
 
-const BTN = 'inline-flex h-12 items-center justify-center gap-2 rounded-pill px-6 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60';
+const BTN = 'inline-flex h-12 items-center justify-center gap-2 rounded-pill px-6 text-sm font-semibold transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/60';
 const primary = `${BTN} bg-brand-600 text-white hover:-translate-y-0.5 hover:bg-brand-700`;
-const secondary = `${BTN} bg-surface/80 text-ink shadow-[0_0_0_1px_rgb(var(--ink)/0.12)] backdrop-blur hover:bg-surface`;
+const secondary = `${BTN} bg-surface/80 text-ink shadow-[0_0_0_1px_rgb(var(--ink)/0.12)] backdrop-blur-sm hover:bg-surface`;
 
 export function HomePage() {
   const [video, setVideo] = useState(false);

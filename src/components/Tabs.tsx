@@ -69,7 +69,7 @@ export function Tabs<T extends string>({
     <div className={cn('no-scrollbar overflow-x-auto', className)}>
       <div ref={wrap} role="tablist" aria-label={ariaLabel} className="relative flex min-w-max items-center gap-1.5 border-b border-ink/10 pb-1.5">
         {/* แถบ hover */}
-        <span aria-hidden className={cn('pointer-events-none absolute top-0 h-9 rounded-lg bg-ink/[.06]', motion)}
+        <span aria-hidden className={cn('pointer-events-none absolute top-0 h-9 rounded-lg bg-ink/6', motion)}
           style={{ left: hoverBox?.left ?? 0, width: hoverBox?.width ?? 0, opacity: hoverBox ? 1 : 0 }} />
         {/* เส้นใต้แท็บที่เลือก */}
         <span aria-hidden className={cn('pointer-events-none absolute -bottom-px h-0.5 rounded-full bg-ctl-sel-edge', motion)}
@@ -84,7 +84,7 @@ export function Tabs<T extends string>({
               onMouseEnter={() => setHover(it.key)} onMouseLeave={() => setHover(null)}
               onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) setHover(it.key); }} onBlur={() => setHover(null)}
               className={cn(
-                'relative flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-sm font-semibold outline-none transition-colors duration-300',
+                'relative flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-sm font-semibold outline-hidden transition-colors duration-300',
                 'focus-visible:ring-2 focus-visible:ring-brand-500/40',
                 on ? 'text-ink' : 'text-ink-mute hover:text-ink',
               )}

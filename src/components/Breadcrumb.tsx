@@ -59,7 +59,7 @@ function Trail({ entries, separator, compact, className }: { entries: Entry[]; s
             className={cn(
               'flex min-w-0 items-center',
               // หน้าปัจจุบันได้ที่ก่อน · ลิงก์ก่อนหน้ายอมหดก่อน (จอแคบให้หน้าแม่กว้างได้ราว 40%)
-              last ? 'flex-1' : 'more' in e ? 'shrink-0' : compact ? 'max-w-[40%] shrink-0' : 'shrink-[2]',
+              last ? 'flex-1' : 'more' in e ? 'shrink-0' : compact ? 'max-w-[40%] shrink-0' : 'shrink-2',
             )}
           >
             {i > 0 && (
@@ -72,7 +72,7 @@ function Trail({ entries, separator, compact, className }: { entries: Entry[]; s
                 label={t('breadcrumb.more')}
                 items={e.more.map((h) => ({ label: h.label, href: h.href, icon: h.icon }))}
                 trigger={
-                  <button type="button" aria-label={t('breadcrumb.more')} className="grid h-7 w-8 place-items-center rounded-lg text-ink-mute transition hover:bg-ink/[0.06] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50">
+                  <button type="button" aria-label={t('breadcrumb.more')} className="grid h-7 w-8 place-items-center rounded-lg text-ink-mute transition hover:bg-ink/6 hover:text-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/50">
                     <MoreHorizontal size={16} />
                   </button>
                 }
@@ -93,11 +93,11 @@ function Trail({ entries, separator, compact, className }: { entries: Entry[]; s
 }
 
 function CrumbLink({ crumb }: { crumb: Crumb }) {
-  const cls = 'group flex min-w-0 items-center gap-1.5 rounded-md text-ink-mute transition-colors hover:text-brand-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50';
+  const cls = 'group flex min-w-0 items-center gap-1.5 rounded-md text-ink-mute transition-colors hover:text-brand-link focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/50';
   const inner = (
     <>
       {crumb.icon && <span className="flex shrink-0">{crumb.icon}</span>}
-      <span className="max-w-[14rem] truncate underline-offset-4 group-hover:underline">{crumb.label}</span>
+      <span className="max-w-56 truncate underline-offset-4 group-hover:underline">{crumb.label}</span>
     </>
   );
   return crumb.href

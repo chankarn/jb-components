@@ -102,7 +102,7 @@ export function ProductList() {
       key: 'name', header: 'สินค้า',
       render: (p) => (
         <span className="flex min-w-0 items-center gap-3">
-          <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${CAT_TILE[p.category] ?? 'bg-ink/[0.06]'}`}><Package size={18} /></span>
+          <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${CAT_TILE[p.category] ?? 'bg-ink/6'}`}><Package size={18} /></span>
           <span className="min-w-0">
             <span className="flex items-center gap-1.5 font-medium text-ink">
               <span className="truncate">{p.name}</span>

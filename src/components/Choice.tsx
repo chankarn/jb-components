@@ -160,8 +160,8 @@ export function RadioGroup({
             key={o.value}
             className={cn(
               'relative flex items-start gap-3 rounded-2xl border border-ink/15 bg-surface p-3.5 transition',
-              'has-[:checked]:border-ctl-check-edge has-[:checked]:bg-ctl-check/15 has-[:checked]:shadow-[0_0_0_1px_rgb(var(--ctl-check-edge))]',
-              'has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500/40',
+              'has-checked:border-ctl-check-edge has-checked:bg-ctl-check/15 has-checked:shadow-[0_0_0_1px_rgb(var(--ctl-check-edge))]',
+              'has-focus-visible:ring-2 has-focus-visible:ring-brand-500/40',
               off ? 'cursor-not-allowed opacity-50' : 'cursor-pointer hover:border-brand-500/60',
             )}
           >
@@ -210,7 +210,7 @@ export const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(function S
         <span
           aria-hidden
           className={cn(
-            'switch-track pointer-events-none block size-full rounded-pill bg-ink/20 transition-colors duration-200 peer-hover:bg-ink/30 peer-checked:bg-ctl-switch peer-checked:peer-hover:bg-ctl-switch-hover',
+            'switch-track pointer-events-none block size-full rounded-pill bg-ink/20 transition-colors duration-200 peer-hover:bg-ink/30 peer-checked:bg-ctl-switch peer-hover:peer-checked:bg-ctl-switch-hover',
             FOCUS,
           )}
         />

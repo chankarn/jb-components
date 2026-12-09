@@ -108,7 +108,7 @@ export function Field({
 }
 
 const inputBase =
-  'w-full min-w-0 rounded-2xl border border-ink/15 bg-surface px-4 text-sm outline-none transition placeholder:text-ink-mute/60 focus:border-brand-500 focus:shadow-glow';
+  'w-full min-w-0 rounded-2xl border border-ink/15 bg-surface px-4 text-sm outline-hidden transition placeholder:text-ink-mute/60 focus:border-brand-500 focus:shadow-glow';
 
 export function Input(props: React.ComponentProps<'input'>) {
   return <input {...props} className={cn(inputBase, 'h-12', props.className)} />;

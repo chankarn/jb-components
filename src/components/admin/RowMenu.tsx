@@ -33,7 +33,7 @@ export function RowMenu({ items, label }: { items: RowMenuItem[]; label?: string
         trigger={
           <button
             type="button" aria-label={label ?? t('admin.menu.actions')}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-ink-mute transition hover:bg-ink/8 hover:text-ink aria-expanded:bg-ink/8 aria-expanded:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-ink-mute transition hover:bg-ink/8 hover:text-ink aria-expanded:bg-ink/8 aria-expanded:text-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/50"
           >
             <MoreHorizontal size={18} />
           </button>

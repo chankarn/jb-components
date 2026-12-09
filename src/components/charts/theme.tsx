@@ -85,7 +85,7 @@ export function ChartLegend({
               aria-label={onToggle ? t('chart.toggle_series', { name: s.label }) : undefined}
               onClick={() => onToggle?.(s.key)}
               className={cn(
-                'flex items-center gap-1.5 rounded-md py-0.5 text-xs font-medium text-ink-soft outline-none transition',
+                'flex items-center gap-1.5 rounded-md py-0.5 text-xs font-medium text-ink-soft outline-hidden transition',
                 'focus-visible:ring-2 focus-visible:ring-brand-500/40', off && 'opacity-40', onToggle && 'hover:text-ink',
               )}
             >
@@ -104,7 +104,7 @@ type TooltipRow = { key: string; label: string; value: string; color: string };
 /** กล่อง tooltip: ค่าเป็นตัวเด่น ชื่อซีรีส์เป็นรอง · คีย์เป็นขีดสั้นสีของซีรีส์ (ไม่ใช่กล่องสี) */
 export function TooltipCard({ title, rows, className }: { title?: string; rows: TooltipRow[]; className?: string }) {
   return (
-    <div className={cn('min-w-[9rem] rounded-xl border border-ink/10 bg-surface px-3 py-2.5 text-xs shadow-lift', className)}>
+    <div className={cn('min-w-36 rounded-xl border border-ink/10 bg-surface px-3 py-2.5 text-xs shadow-lift', className)}>
       {title && <p className="mb-1.5 font-semibold text-ink-mute">{title}</p>}
       <ul className="space-y-1">
         {rows.map((r) => (

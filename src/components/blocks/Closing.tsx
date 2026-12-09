@@ -77,9 +77,9 @@ export function CtaBand({ title, description, actions, points, className }: {
 }) {
   return (
     <section className={cn('px-3 py-16 sm:px-5 sm:py-24', className)}>
-      <Reveal className="cta-band relative isolate mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-gradient-to-br from-brand-600 via-brand-700 to-[rgb(var(--ink))] px-6 py-16 text-center text-brand-on shadow-[0_40px_100px_-40px_rgb(var(--brand-700)/0.8)] sm:px-12 sm:py-24">
+      <Reveal className="cta-band relative isolate mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-linear-to-br from-brand-600 via-brand-700 to-[rgb(var(--ink))] px-6 py-16 text-center text-brand-on shadow-[0_40px_100px_-40px_rgb(var(--brand-700)/0.8)] sm:px-12 sm:py-24">
         <div aria-hidden className="aurora opacity-70 mix-blend-screen"><span /><span /><span /></div>
-        <div aria-hidden className="absolute inset-0 [background-image:linear-gradient(rgb(255_255_255/.07)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/.07)_1px,transparent_1px)] [background-size:40px_40px] [mask-image:radial-gradient(ellipse_at_center,#000_20%,transparent_70%)]" />
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(rgb(255_255_255/.07)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/.07)_1px,transparent_1px)] bg-size-[40px_40px] mask-[radial-gradient(ellipse_at_center,#000_20%,transparent_70%)]" />
         <span aria-hidden className="beam" />
         <h2 className="relative mx-auto max-w-3xl text-balance font-display text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">{title}</h2>
         {description && <p className="relative mx-auto mt-5 max-w-2xl text-pretty text-base text-brand-on/80 sm:text-lg">{description}</p>}
@@ -126,7 +126,7 @@ export function SiteFooter({ brand, description, columns, onSubscribe, legal, cl
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr]">
           <div className="max-w-sm">
             <span className="flex items-center gap-2.5 font-display text-lg font-semibold text-ink">
-              <span className="brand-mark grid size-8 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-brand-on">{brand.mark ?? brand.name[0]}</span>{brand.name}
+              <span className="brand-mark grid size-8 place-items-center rounded-xl bg-linear-to-br from-brand-500 to-brand-700 text-brand-on">{brand.mark ?? brand.name[0]}</span>{brand.name}
             </span>
             {description && <p className="mt-4 text-sm leading-relaxed text-ink-mute">{description}</p>}
             {onSubscribe && (
@@ -138,7 +138,7 @@ export function SiteFooter({ brand, description, columns, onSubscribe, legal, cl
                   <div className={cn('mt-2 flex items-center gap-1 rounded-pill bg-surface p-1 pl-4 shadow-[0_0_0_1px_rgb(var(--ink)/0.12)] transition focus-within:shadow-[0_0_0_1px_rgb(var(--brand-500)),0_0_0_4px_rgb(var(--brand-500)/0.12)]', error && 'shadow-[0_0_0_1px_rgb(var(--danger-500))]')}>
                     <input
                       id="footer-email" type="email" value={email} onChange={(e) => { setEmail(e.target.value); setError(''); }} placeholder="name@company.com" aria-invalid={!!error || undefined} aria-describedby={error ? 'footer-email-err' : undefined}
-                      className="h-9 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-ink-mute/70"
+                      className="h-9 min-w-0 flex-1 bg-transparent text-sm outline-hidden placeholder:text-ink-mute/70"
                     />
                     <button type="submit" disabled={state === 'loading'} className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-pill bg-ctl-btn px-4 text-sm font-semibold text-ctl-btn-on transition hover:bg-ctl-btn-hover disabled:opacity-60">
                       {state === 'loading' ? 'กำลังส่ง…' : <>สมัคร <ArrowRight size={14} /></>}

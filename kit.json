@@ -3,18 +3,18 @@
   "name": "jb-components",
   "appliesTo": {
     "framework": "next",
-    "notes": "Next.js 15 App Router + React 19 + Tailwind CSS 3.4 only (Tailwind v4 not supported) + TypeScript; Thai/English UI, dark mode via data-theme (never Tailwind dark:), brand colors via CSS variables. Source: AGENTS.md, docs/guide/02-setup.md, package.json. Keep this file in sync with the kit: run `npm run kit:check`."
+    "notes": "Next.js 15 App Router + React 19 + Tailwind CSS v4 (CSS-first config in globals.css, no tailwind.config) + TypeScript; browsers: Safari 16.4+, Chrome 111+, Firefox 128+; Thai/English UI, dark mode via data-theme (never Tailwind dark:), brand colors via CSS variables. Source: AGENTS.md, docs/guide/02-setup.md, package.json. Keep this file in sync with the kit: run `npm run kit:check`."
   },
   "requires": {
     "framework": "next@^15.5.28 (App Router)",
     "react": "^19.3.1",
-    "tailwind": "^3.4.19 (v4 unsupported)",
+    "tailwind": "^4.3.5 (@tailwindcss/postcss; theme lives in src/app/globals.css @theme inline)",
     "typescript": "^5.9.3"
   },
   "target": "apps/web",
   "scaffoldHints": [
     "Pin the scaffold to Next 15: npx create-next-app@15 apps/web --ts --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --no-git --yes (the kit imports itself with @/ -> ./src/*; the STACK.md command without --src-dir gives \"@/*\": [\"./*\"]).",
-    "create-next-app installs Tailwind v4 (@tailwindcss/postcss, no tailwind.config); after scaffolding run in apps/web: npm uninstall @tailwindcss/postcss && npm install -D tailwindcss@^3.4.19 postcss autoprefixer. The installer overwrites postcss.config.mjs, tailwind.config.ts and src/app/globals.css.",
+    "create-next-app installs Tailwind v4 with @tailwindcss/postcss, which is what the kit uses; keep it. The installer overwrites postcss.config.mjs and src/app/globals.css (the kit theme is the @theme inline block there).",
     "Delete the scaffold src/app/layout.tsx before running install-kit.mjs: \"generated\" files are written only when missing, so the kit root layout (providers) would otherwise be kept out.",
     "Run install-kit.mjs with --install (or npm install the listed packages) in apps/web, then npm run build to confirm."
   ],
@@ -33,11 +33,6 @@
       "overwrite": true
     },
     {
-      "from": "tailwind.config.ts",
-      "to": "tailwind.config.ts",
-      "overwrite": true
-    },
-    {
       "from": "postcss.config.mjs",
       "to": "postcss.config.mjs",
       "overwrite": true
@@ -51,14 +46,14 @@
     "framer-motion@^14.4.0",
     "lucide-react@^0.474.0",
     "clsx@^2.1.1",
-    "tailwind-merge@^2.6.1",
+    "tailwind-merge@^3.7.3",
     "recharts@^3.10.1",
     "react-is@^19.3.1"
   ],
   "devDependencies": [
-    "tailwindcss@^3.4.19",
-    "postcss@^8.5.31",
-    "autoprefixer@^10.6.1"
+    "tailwindcss@^4.3.5",
+    "@tailwindcss/postcss@^4.3.5",
+    "postcss@^8.5.31"
   ],
   "generated": [
     {

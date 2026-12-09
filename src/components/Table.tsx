@@ -39,7 +39,7 @@ const TableCell = React.forwardRef<HTMLTableCellElement, React.TdHTMLAttributes<
 TableCell.displayName = 'TableCell';
 
 const TableFooter = React.forwardRef<HTMLTableSectionElement, React.HTMLAttributes<HTMLTableSectionElement>>(({ className, ...props }, ref) => (
-  <tfoot ref={ref} className={cn('border-t border-ink/10 bg-ink/[.03] font-medium [&>tr]:last:border-b-0', className)} {...props} />
+  <tfoot ref={ref} className={cn('border-t border-ink/10 bg-ink/3 font-medium last:[&>tr]:border-b-0', className)} {...props} />
 ));
 TableFooter.displayName = 'TableFooter';
 

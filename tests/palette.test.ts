@@ -158,9 +158,9 @@ describe('โหมดพาเลต: ส่วนที่เหลือ (ล
   });
 
   it('มุมการ์ด: ใส่ได้ทั้งสองโหมด · ปกติไม่ทับ', () => {
-    expect(ciStyleCss({ ...base, radius: 'round' })).toContain('--radius-card: 32px !important;');
-    expect(ciStyleCss({ colors: ['#FF0000'], harmonize: true, active: true, radius: 'soft' })).toContain('--radius-card: 24px !important;');
-    expect(ciStyleCss({ ...base, radius: 'default' })).not.toContain('--radius-card');
+    expect(ciStyleCss({ ...base, radius: 'round' })).toContain('--card-radius: 32px !important;');
+    expect(ciStyleCss({ colors: ['#FF0000'], harmonize: true, active: true, radius: 'soft' })).toContain('--card-radius: 24px !important;');
+    expect(ciStyleCss({ ...base, radius: 'default' })).not.toContain('--card-radius');
   });
 });
 

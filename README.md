@@ -1,7 +1,7 @@
 # jb-components
 
 คอมโพเนนต์ UI กลางที่ย้ายมาจาก CP-Meiji Non-Campus (อ่านอย่างเดียวจากต้นทาง)
-Stack: Next.js 15 · React 19 · Tailwind 3.4 · framer-motion · lucide-react · i18n ไทย/อังกฤษ (ย้าย `src/lib/i18n` มาทั้งโฟลเดอร์)
+Stack: Next.js 15 · React 19 · Tailwind v4 · framer-motion · lucide-react · i18n ไทย/อังกฤษ (ย้าย `src/lib/i18n` มาทั้งโฟลเดอร์)
 
 ```bash
 npm run dev     # http://localhost:3400 (หน้า Gallery)

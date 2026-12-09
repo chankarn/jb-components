@@ -52,7 +52,7 @@ export function SchedulerApp({ embedded = false }: { embedded?: boolean }) {
     setSelected(preset.defaultSelected ?? preset.resources.map((r) => r.id));
   }, [presetKey, today]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!date || !today) return <div className={cn('animate-pulse rounded-card bg-ink/[0.04]', embedded ? 'h-[760px]' : 'h-dvh')} />;
+  if (!date || !today) return <div className={cn('animate-pulse rounded-card bg-ink/4', embedded ? 'h-[760px]' : 'h-dvh')} />;
 
   const resources = preset.resources.filter((r) => selected.includes(r.id));
   const shown = events.filter((e) => !e.resourceId || selected.includes(e.resourceId));
@@ -112,15 +112,15 @@ export function SchedulerApp({ embedded = false }: { embedded?: boolean }) {
     <div className={cn('flex flex-col', embedded ? 'h-[780px] gap-4' : 'h-dvh bg-paper')}>
       {/* แถบบนของแอป (หน้าเต็มจอ) */}
       {!embedded ? (
-        <header className="flex flex-wrap items-center gap-3 border-b border-ink/[0.07] bg-surface/80 px-4 py-3 backdrop-blur sm:px-6">
-          <Link href="/" aria-label="กลับหน้า Gallery" className="grid size-9 place-items-center rounded-full text-ink-soft transition hover:bg-ink/[0.06] hover:text-ink"><ArrowLeft size={18} /></Link>
-          <span className="brand-mark grid size-9 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-brand-on shadow-[0_8px_20px_-8px_rgb(var(--brand-600)/.8)]"><CalendarClock size={18} /></span>
+        <header className="flex flex-wrap items-center gap-3 border-b border-ink/[0.07] bg-surface/80 px-4 py-3 backdrop-blur-sm sm:px-6">
+          <Link href="/" aria-label="กลับหน้า Gallery" className="grid size-9 place-items-center rounded-full text-ink-soft transition hover:bg-ink/6 hover:text-ink"><ArrowLeft size={18} /></Link>
+          <span className="brand-mark grid size-9 place-items-center rounded-xl bg-linear-to-br from-brand-500 to-brand-700 text-brand-on shadow-[0_8px_20px_-8px_rgb(var(--brand-600)/.8)]"><CalendarClock size={18} /></span>
           <div className="mr-auto min-w-0">
             <p className="truncate font-display text-lg font-semibold leading-tight">ตารางนัดหมาย</p>
             <p className="hidden truncate text-xs text-ink-mute sm:block">ตัวอย่างจาก jb-components · คอมโพเนนต์เดียวใช้ได้หลายประเภทงาน</p>
           </div>
           {/* จอแคบ: ตัวเลือกประเภทงานลงแถวใหม่เต็มความกว้าง */}
-          <div className="order-last w-full md:order-none md:w-auto">{presetSwitch}</div>
+          <div className="order-last w-full md:order-0 md:w-auto">{presetSwitch}</div>
           <ThemeToggle />
         </header>
       ) : (
@@ -158,7 +158,7 @@ export function SchedulerApp({ embedded = false }: { embedded?: boolean }) {
             </div>
             <ul className="space-y-1">
               {preset.resources.map((r) => (
-                <li key={r.id} className="flex items-center gap-2.5 rounded-xl px-1.5 py-1.5 transition hover:bg-ink/[0.03]">
+                <li key={r.id} className="flex items-center gap-2.5 rounded-xl px-1.5 py-1.5 transition hover:bg-ink/3">
                   <Checkbox aria-label={r.name} checked={selected.includes(r.id)} onChange={(e) => toggle(r.id, e.target.checked)} />
                   <Avatar name={r.name} seed={r.seed ?? 1} size={30} />
                   <span className="min-w-0 flex-1">

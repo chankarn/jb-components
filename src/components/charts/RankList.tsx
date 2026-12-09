@@ -31,7 +31,7 @@ export function RankList({
             {it.hint && <span className="shrink-0 text-xs text-ink-mute">{it.hint}</span>}
             <span className="shrink-0 font-bold tabular-nums text-ink">{valueFormat(it.value)}</span>
           </div>
-          <div className={cn('mt-1.5 h-1.5 overflow-hidden rounded-pill bg-ink/8', showRank && 'ml-[1.625rem]')}>
+          <div className={cn('mt-1.5 h-1.5 overflow-hidden rounded-pill bg-ink/8', showRank && 'ml-6.5')}>
             <div
               className="h-full rounded-pill transition-[width] duration-700 ease-out motion-reduce:transition-none"
               style={{ width: ready ? `${(it.value / max) * 100}%` : 0, background: seriesColor(slot), transitionDelay: `${Math.min(i, 8) * 50}ms` }}

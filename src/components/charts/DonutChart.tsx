@@ -94,15 +94,15 @@ export function DonutChart({
         </div>
       </div>
 
-      <ul className="min-w-[11rem] flex-1 space-y-0.5" onMouseLeave={() => setHover(null)}>
+      <ul className="min-w-44 flex-1 space-y-0.5" onMouseLeave={() => setHover(null)}>
         {slices.map((s, i) => (
           <li key={s.label}>
             <button
               type="button" aria-pressed={pinned === i} onClick={() => togglePin(i)} onMouseEnter={() => setHover(i)} onFocus={() => setHover(i)} onBlur={() => setHover(null)}
               onKeyDown={(e) => { if (e.key === 'Escape') setPinned(null); }}
               className={cn(
-                'flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-sm outline-none transition',
-                'focus-visible:ring-2 focus-visible:ring-brand-500/40', pinned === i ? 'bg-ink/[.08] ring-1 ring-ink/15' : active === i ? 'bg-ink/[.06]' : active != null && 'opacity-50',
+                'flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-sm outline-hidden transition',
+                'focus-visible:ring-2 focus-visible:ring-brand-500/40', pinned === i ? 'bg-ink/8 ring-1 ring-ink/15' : active === i ? 'bg-ink/6' : active != null && 'opacity-50',
               )}
             >
               <span aria-hidden className="size-2.5 shrink-0 rounded-[3px]" style={{ background: s.color }} />

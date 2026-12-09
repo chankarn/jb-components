@@ -157,7 +157,7 @@ export function FileDrop({
     // eslint-disable-next-line @next/next/no-img-element
     const img = <img src={src} alt="" className="size-11 rounded-xl object-cover transition duration-300 group-hover/thumb:scale-105" />;
     return preview ? (
-      <button type="button" onClick={() => open(key)} aria-label={t('file.view', { name })} className="group/thumb relative size-11 shrink-0 cursor-zoom-in overflow-hidden rounded-xl outline-none ring-brand-500/50 focus-visible:ring-2">
+      <button type="button" onClick={() => open(key)} aria-label={t('file.view', { name })} className="group/thumb relative size-11 shrink-0 cursor-zoom-in overflow-hidden rounded-xl outline-hidden ring-brand-500/50 focus-visible:ring-2">
         {img}
         <span aria-hidden className="absolute inset-0 grid place-items-center bg-black/35 text-white opacity-0 transition group-hover/thumb:opacity-100"><Maximize2 size={14} /></span>
       </button>
@@ -187,7 +187,7 @@ export function FileDrop({
           'dropzone group relative flex flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl border-2 border-dashed px-6 py-8 text-center transition-[border-color,background-color] duration-200',
           over ? 'border-brand-500 bg-brand-50' : 'border-ink/15 bg-surface',
           off ? 'cursor-not-allowed opacity-60' : 'cursor-pointer hover:border-brand-500/70 hover:bg-brand-50/60',
-          'has-[:focus-visible]:border-brand-500 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500/30',
+          'has-focus-visible:border-brand-500 has-focus-visible:ring-2 has-focus-visible:ring-brand-500/30',
         )}
       >
         <span className={cn('dropzone-icon grid size-12 place-items-center rounded-2xl bg-brand-100 text-brand-link transition-transform duration-300', over && 'scale-110')}>
@@ -213,7 +213,7 @@ export function FileDrop({
             className="overflow-hidden"
           >
             <div className="flex items-start gap-2 rounded-xl bg-danger-50 px-3 py-2 text-xs text-danger-700">
-              <ul className="min-w-0 flex-1 space-y-0.5">{rejected.map((r, i) => <li key={i} className="break-words">{reason(r)}</li>)}</ul>
+              <ul className="min-w-0 flex-1 space-y-0.5">{rejected.map((r, i) => <li key={i} className="wrap-break-word">{reason(r)}</li>)}</ul>
               <button type="button" onClick={() => setRejected([])} aria-label={t('file.dismiss')} className="-m-1 shrink-0 rounded-full p-1 transition hover:bg-danger-100">
                 <X size={14} />
               </button>

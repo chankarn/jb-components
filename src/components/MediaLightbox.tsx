@@ -104,7 +104,7 @@ export function MediaLightbox(props: ListProps | LegacyProps) {
 
   if (!mounted || !item) return null;
   const title = item.title ?? '';
-  const btn = 'grid size-10 shrink-0 place-items-center rounded-full bg-white/10 text-white backdrop-blur transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 disabled:opacity-30';
+  const btn = 'grid size-10 shrink-0 place-items-center rounded-full bg-white/10 text-white backdrop-blur-sm transition hover:bg-white/20 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white/70 disabled:opacity-30';
 
   return createPortal(
     <AnimatePresence>
@@ -112,7 +112,7 @@ export function MediaLightbox(props: ListProps | LegacyProps) {
         <motion.div
           ref={panel} role="dialog" aria-modal="true" aria-label={title || t('media.viewer')} tabIndex={-1}
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[70] flex flex-col bg-black/90 text-white outline-none backdrop-blur-sm"
+          className="fixed inset-0 z-70 flex flex-col bg-black/90 text-white outline-hidden backdrop-blur-xs"
         >
           {/* แถบบน */}
           <div className="flex shrink-0 items-center gap-3 px-3 py-3 sm:px-5">
@@ -203,7 +203,7 @@ export function MediaLightbox(props: ListProps | LegacyProps) {
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={it.poster ?? it.src} alt="" className="size-full object-cover" />
                       )}
-                      {v && <Play aria-hidden size={14} className="absolute inset-0 m-auto fill-white text-white drop-shadow" />}
+                      {v && <Play aria-hidden size={14} className="absolute inset-0 m-auto fill-white text-white drop-shadow-sm" />}
                     </button>
                   );
                 })}
@@ -233,7 +233,7 @@ export function MediaThumb({ item, onOpen, className }: { item: MediaItem; onOpe
     <button
       type="button" onClick={onOpen}
       aria-label={`${video ? t('media.play_video') : t('common.zoom')}${item.title ? `: ${item.title}` : ''}`}
-      className={cn('group relative block overflow-hidden rounded-2xl bg-ink/[0.06] outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60', video ? 'cursor-pointer' : 'cursor-zoom-in', className)}
+      className={cn('group relative block overflow-hidden rounded-2xl bg-ink/6 outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/60', video ? 'cursor-pointer' : 'cursor-zoom-in', className)}
     >
       {video && !item.poster ? (
         <video
@@ -244,16 +244,16 @@ export function MediaThumb({ item, onOpen, className }: { item: MediaItem; onOpe
         // eslint-disable-next-line @next/next/no-img-element
         <img src={item.poster ?? item.src} alt={item.alt ?? item.title ?? ''} loading="lazy" className="size-full object-cover transition duration-500 group-hover:scale-105" />
       )}
-      <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
+      <span aria-hidden className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/45 via-transparent to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
       {video ? (
         <>
-          <span aria-hidden className="absolute inset-0 m-auto grid size-12 place-items-center rounded-full bg-black/45 text-white backdrop-blur-sm transition duration-300 group-hover:scale-110 group-hover:bg-brand-600 group-hover:text-brand-on">
+          <span aria-hidden className="absolute inset-0 m-auto grid size-12 place-items-center rounded-full bg-black/45 text-white backdrop-blur-xs transition duration-300 group-hover:scale-110 group-hover:bg-brand-600 group-hover:text-brand-on">
             <Play size={20} className="ml-0.5 fill-current" />
           </span>
           {formatDuration(duration) && <span className="absolute bottom-2 right-2 rounded-md bg-black/60 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-white">{formatDuration(duration)}</span>}
         </>
       ) : (
-        <span aria-hidden className="absolute bottom-2 right-2 grid size-8 place-items-center rounded-full bg-black/45 text-white opacity-0 backdrop-blur-sm transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+        <span aria-hidden className="absolute bottom-2 right-2 grid size-8 place-items-center rounded-full bg-black/45 text-white opacity-0 backdrop-blur-xs transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
           <Maximize2 size={14} />
         </span>
       )}
@@ -270,7 +270,7 @@ export function MediaThumb({ item, onOpen, className }: { item: MediaItem; onOpe
  * MediaGallery: ตารางภาพย่อรูป+วิดีโอ กดแล้วเปิดดูเต็มจอเป็นชุด (เลื่อนดูต่อได้)
  * `columns` = จำนวนคอลัมน์บนจอกว้าง (จอแคบ 2 คอลัมน์) · `aspect` = สัดส่วนภาพย่อ
  */
-export function MediaGallery({ items, columns = 3, aspect = 'aspect-[4/3]', className }: { items: MediaItem[]; columns?: 2 | 3 | 4 | 5; aspect?: string; className?: string }) {
+export function MediaGallery({ items, columns = 3, aspect = 'aspect-4/3', className }: { items: MediaItem[]; columns?: 2 | 3 | 4 | 5; aspect?: string; className?: string }) {
   const [open, setOpen] = React.useState<number | null>(null);
   const cols = { 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3', 4: 'sm:grid-cols-4', 5: 'sm:grid-cols-5' }[columns];
   return (

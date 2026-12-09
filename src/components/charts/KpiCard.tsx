@@ -42,7 +42,7 @@ export function KpiCard({
       {...(onClick ? { type: 'button' as const, onClick } : {})}
       className={cn(
         'flex min-w-0 flex-col gap-3 rounded-card bg-surface p-5 text-left shadow-card',
-        onClick && 'outline-none transition hover:shadow-lift focus-visible:ring-2 focus-visible:ring-brand-500/40',
+        onClick && 'outline-hidden transition hover:shadow-lift focus-visible:ring-2 focus-visible:ring-brand-500/40',
         className,
       )}
     >
@@ -68,7 +68,7 @@ export function KpiCard({
                 <span
                   className={cn(
                     'inline-flex items-center gap-0.5 rounded-pill px-1.5 py-0.5 font-bold tabular-nums',
-                    good == null ? 'bg-ink/[.06] text-ink-soft' : good ? 'bg-ok-50 text-ok-700' : 'bg-danger-50 text-danger-700',
+                    good == null ? 'bg-ink/6 text-ink-soft' : good ? 'bg-ok-50 text-ok-700' : 'bg-danger-50 text-danger-700',
                   )}
                 >
                   <Arrow size={12} strokeWidth={2.5} aria-hidden />

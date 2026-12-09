@@ -1,6 +1,141 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+/*
+  ธีมของ Tailwind v4 — `inline` สำคัญมาก: ให้คลาสใส่ `rgb(var(--brand-600))` ลงไปตรงๆ แล้วอ่านค่าที่ตัว element
+  (สี CI / ฝั่งหลังบ้าน / โหมดมืด ทับตัวแปรไว้ที่ body) · ถ้าไม่ inline ค่าจะถูกแปลครั้งเดียวที่ :root แล้วสี CI ไม่มีผล
+*/
+@theme inline {
+  --breakpoint-adm: 900px;
+
+  --color-brand-50: rgb(var(--brand-50));
+  --color-brand-100: rgb(var(--brand-100));
+  --color-brand-200: rgb(var(--brand-200));
+  --color-brand-300: rgb(var(--brand-300));
+  --color-brand-400: rgb(var(--brand-400));
+  --color-brand-500: rgb(var(--brand-500));
+  --color-brand-600: rgb(var(--brand-600));
+  --color-brand-700: rgb(var(--brand-700));
+  --color-brand-link: rgb(var(--brand-link));
+  --color-brand-fill: rgb(var(--brand-fill));
+  --color-brand-on: rgb(var(--brand-on));
+
+  --color-ok-50: rgb(var(--ok-50));
+  --color-ok-500: rgb(var(--ok-500));
+  --color-ok-600: rgb(var(--ok-600));
+  --color-ok-700: rgb(var(--ok-700));
+
+  --color-warn-50: rgb(var(--warn-50));
+  --color-warn-500: rgb(var(--warn-500));
+  --color-warn-600: rgb(var(--warn-600));
+  --color-warn-700: rgb(var(--warn-700));
+
+  --color-danger-50: rgb(var(--danger-50));
+  --color-danger-100: rgb(var(--danger-100));
+  --color-danger-500: rgb(var(--danger-500));
+  --color-danger-600: rgb(var(--danger-600));
+  --color-danger-700: rgb(var(--danger-700));
+
+  --color-ink: rgb(var(--ink));
+  --color-ink-soft: rgb(var(--ink-soft));
+  --color-ink-mute: rgb(var(--ink-mute));
+
+  --color-accent-2: rgb(var(--accent2-500));
+  --color-accent-3: rgb(var(--accent3-500));
+  --color-accent-4: rgb(var(--accent4-500));
+  --color-accent-5: rgb(var(--accent5-500));
+  --color-accent-6: rgb(var(--accent6-500));
+  --color-accent: rgb(var(--accent-500));
+
+  --color-pal-1-bg: rgb(var(--pal-1-bg));
+  --color-pal-1-fg: rgb(var(--pal-1-fg));
+  --color-pal-1-solid: rgb(var(--pal-1-solid));
+  --color-pal-2-bg: rgb(var(--pal-2-bg));
+  --color-pal-2-fg: rgb(var(--pal-2-fg));
+  --color-pal-2-solid: rgb(var(--pal-2-solid));
+  --color-pal-3-bg: rgb(var(--pal-3-bg));
+  --color-pal-3-fg: rgb(var(--pal-3-fg));
+  --color-pal-3-solid: rgb(var(--pal-3-solid));
+  --color-pal-4-bg: rgb(var(--pal-4-bg));
+  --color-pal-4-fg: rgb(var(--pal-4-fg));
+  --color-pal-4-solid: rgb(var(--pal-4-solid));
+  --color-pal-5-bg: rgb(var(--pal-5-bg));
+  --color-pal-5-fg: rgb(var(--pal-5-fg));
+  --color-pal-5-solid: rgb(var(--pal-5-solid));
+  --color-pal-6-bg: rgb(var(--pal-6-bg));
+  --color-pal-6-fg: rgb(var(--pal-6-fg));
+  --color-pal-6-solid: rgb(var(--pal-6-solid));
+
+  --color-ctl-btn: rgb(var(--ctl-btn));
+  --color-ctl-btn-hover: rgb(var(--ctl-btn-hover));
+  --color-ctl-btn-on: rgb(var(--ctl-btn-on));
+  --color-ctl-check: rgb(var(--ctl-check));
+  --color-ctl-check-on: rgb(var(--ctl-check-on));
+  --color-ctl-check-edge: rgb(var(--ctl-check-edge));
+  --color-ctl-switch: rgb(var(--ctl-switch));
+  --color-ctl-switch-hover: rgb(var(--ctl-switch-hover));
+  --color-ctl-fill-edge: rgb(var(--ctl-fill-edge));
+  --color-ctl-sel: rgb(var(--ctl-sel));
+  --color-ctl-sel-on: rgb(var(--ctl-sel-on));
+  --color-ctl-sel-edge: rgb(var(--ctl-sel-edge));
+
+  --color-paper: rgb(var(--paper));
+  --color-surface: rgb(var(--surface));
+
+  --color-state-done: rgb(var(--ok-500));
+  --color-state-progress: rgb(var(--warn-500));
+  --color-state-overdue: rgb(var(--danger-600));
+  --color-state-idle: rgb(var(--ink-mute));
+
+  --font-sans: Anuphan, 'Noto Sans Thai', ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    Kanit, Anuphan, 'Noto Sans Thai', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: var(--card-radius);
+  --radius-pill: 999px;
+
+  --shadow-card:
+    0 1px 2px rgba(37, 31, 71, 0.06), 0 8px 24px -16px rgba(37, 31, 71, 0.24);
+  --shadow-lift:
+    0 2px 6px rgba(37, 31, 71, 0.08), 0 16px 32px -20px rgba(37, 31, 71, 0.35);
+  --shadow-glow: 0 0 0 4px rgb(var(--brand-500) / 0.12);
+  --shadow-glow-danger: 0 0 0 4px rgb(var(--danger-500) / 0.14);
+
+  --animate-pop: pop 0.16s ease-out;
+
+  @keyframes pop {
+    0% {
+      transform: scale(0.96);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+  /* v4 ไม่ใส่เคอร์เซอร์มือให้ปุ่มแล้ว — คงพฤติกรรมเดิมของคลัง */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 /* ฟอนต์ self-host (OFL) — ไม่มีคำขอไปภายนอก ใช้ได้บนเครื่องลูกค้าที่ออกอินเทอร์เน็ตไม่ได้ */
 @font-face { font-family: 'Kanit'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/kanit-thai-500.woff2') format('woff2'); unicode-range: U+0E01-0E5B,U+200C-200D,U+25CC; }
@@ -43,7 +178,7 @@
   --surface: 255 255 255;   /* พื้นการ์ด/ช่องกรอก */
   --brand-link: 214 0 0;    /* สีแบรนด์ที่เป็นตัวหนังสือ/ลิงก์ (dark mode ปรับให้สว่างขึ้น) */
   --brand-on: 255 255 255;  /* ตัวหนังสือ/ไอคอนบนพื้น brand-600 (ปุ่ม ช่องที่ติ๊ก) · โหมดพาเลตที่ปุ่มเป็นพาสเทลเป็นสีเข้ม */
-  --radius-card: 18px;      /* มุมการ์ด (rounded-card) · ปรับได้จากสี CI (มุมโค้ง) */
+  --card-radius: 18px;      /* มุมการ์ด (rounded-card) · ปรับได้จากสี CI (มุมโค้ง) */
 
   /* สำเร็จ: Seaweed (#00B295 ใช้เป็นพื้น/ไอคอน, 600-700 ใช้เป็นตัวหนังสือ) */
   --ok-50: 227 246 242;

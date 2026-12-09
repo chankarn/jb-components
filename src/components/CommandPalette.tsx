@@ -90,7 +90,7 @@ export function CommandPalette({
   return createPortal(
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-[60] flex items-start justify-center px-3 pt-[min(14vh,120px)] sm:px-4">
+        <div className="fixed inset-0 z-60 flex items-start justify-center px-3 pt-[min(14vh,120px)] sm:px-4">
           <motion.div
             aria-hidden onClick={close} className="absolute inset-0 bg-ink/40 backdrop-blur-[6px]"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}
@@ -100,7 +100,7 @@ export function CommandPalette({
             initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: -10, filter: 'blur(6px)' }}
             animate={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)', transition: reduce ? { duration: 0.1 } : { type: 'spring', stiffness: 420, damping: 32 } }}
             exit={{ opacity: 0, scale: reduce ? 1 : 0.97, transition: { duration: 0.12 } }}
-            className="relative flex max-h-[min(72dvh,560px)] w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-surface outline-none shadow-[0_28px_70px_-16px_rgb(0_0_0/0.45),0_0_0_1px_rgb(var(--ink)/0.08)]"
+            className="relative flex max-h-[min(72dvh,560px)] w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-surface outline-hidden shadow-[0_28px_70px_-16px_rgb(0_0_0/0.45),0_0_0_1px_rgb(var(--ink)/0.08)]"
           >
             <div className="flex shrink-0 items-center gap-3 border-b border-ink/[0.07] px-4">
               <Search aria-hidden size={18} className="shrink-0 text-ink-mute" />
@@ -109,7 +109,7 @@ export function CommandPalette({
                 placeholder={placeholder} autoComplete="off" spellCheck={false}
                 role="combobox" aria-expanded="true" aria-controls={`${uid}-list`} aria-autocomplete="list"
                 aria-activedescendant={flat.length ? `${uid}-${cur}` : undefined}
-                className="h-14 min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-ink-mute/70"
+                className="h-14 min-w-0 flex-1 bg-transparent text-[15px] outline-hidden placeholder:text-ink-mute/70"
               />
               {loading && <Loader size={16} />}
               <kbd className="hidden shrink-0 rounded-md border border-ink/10 px-1.5 py-0.5 font-sans text-[11px] text-ink-mute sm:inline">esc</kbd>
@@ -118,7 +118,7 @@ export function CommandPalette({
             <div ref={list} id={`${uid}-list`} role="listbox" aria-label={label} className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2">
               {flat.length === 0 ? (
                 <div className="flex flex-col items-center gap-2 px-6 py-10 text-center">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-ink/[0.05] text-ink-mute"><SearchX size={22} /></span>
+                  <span className="grid size-12 place-items-center rounded-2xl bg-ink/5 text-ink-mute"><SearchX size={22} /></span>
                   <p className="text-sm font-semibold text-ink">{emptyText}</p>
                   {query && <p className="text-xs text-ink-mute">ไม่มีอะไรตรงกับ “{query}”</p>}
                 </div>
@@ -144,13 +144,13 @@ export function CommandPalette({
                               />
                             )}
                             {item.icon && (
-                              <span className={cn('relative grid size-8 shrink-0 place-items-center rounded-lg transition-colors', on ? 'bg-surface text-brand-link shadow-card' : 'bg-ink/[0.05] text-ink-mute')}>
+                              <span className={cn('relative grid size-8 shrink-0 place-items-center rounded-lg transition-colors', on ? 'bg-surface text-brand-link shadow-card' : 'bg-ink/5 text-ink-mute')}>
                                 {item.icon}
                               </span>
                             )}
                             <span className="relative min-w-0 flex-1">
                               <span className="block truncate text-sm text-ink">
-                                {highlightParts(item.label, ranges).map((p, k) => (p.hit ? <mark key={k} className="rounded-sm bg-transparent font-bold text-brand-link">{p.text}</mark> : <React.Fragment key={k}>{p.text}</React.Fragment>))}
+                                {highlightParts(item.label, ranges).map((p, k) => (p.hit ? <mark key={k} className="rounded-xs bg-transparent font-bold text-brand-link">{p.text}</mark> : <React.Fragment key={k}>{p.text}</React.Fragment>))}
                               </span>
                               {item.description && <span className="block truncate text-xs text-ink-mute">{item.description}</span>}
                             </span>
@@ -165,10 +165,10 @@ export function CommandPalette({
               )}
             </div>
 
-            <div aria-hidden className="hidden shrink-0 items-center gap-4 border-t border-ink/[0.07] bg-ink/[0.02] px-4 py-2.5 text-[11px] text-ink-mute sm:flex">
-              <span className="flex items-center gap-1.5"><kbd className="rounded border border-ink/10 bg-surface px-1 font-sans">↑</kbd><kbd className="rounded border border-ink/10 bg-surface px-1 font-sans">↓</kbd>เลื่อน</span>
-              <span className="flex items-center gap-1.5"><kbd className="rounded border border-ink/10 bg-surface px-1 font-sans">↵</kbd>เลือก</span>
-              <span className="flex items-center gap-1.5"><kbd className="rounded border border-ink/10 bg-surface px-1 font-sans">esc</kbd>ปิด</span>
+            <div aria-hidden className="hidden shrink-0 items-center gap-4 border-t border-ink/[0.07] bg-ink/2 px-4 py-2.5 text-[11px] text-ink-mute sm:flex">
+              <span className="flex items-center gap-1.5"><kbd className="rounded-sm border border-ink/10 bg-surface px-1 font-sans">↑</kbd><kbd className="rounded-sm border border-ink/10 bg-surface px-1 font-sans">↓</kbd>เลื่อน</span>
+              <span className="flex items-center gap-1.5"><kbd className="rounded-sm border border-ink/10 bg-surface px-1 font-sans">↵</kbd>เลือก</span>
+              <span className="flex items-center gap-1.5"><kbd className="rounded-sm border border-ink/10 bg-surface px-1 font-sans">esc</kbd>ปิด</span>
               <span className="ml-auto">{flat.length.toLocaleString()} รายการ</span>
             </div>
           </motion.div>

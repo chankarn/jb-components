@@ -399,10 +399,10 @@ function TimeGrid({
       {g.today && <div className="absolute inset-0 bg-brand-50/60" />}
       {g.weekend && !g.today && <div className="absolute inset-0" style={{ backgroundImage: hatch }} />}
       {offHours.map(([a, b]) => (
-        <div key={a} className="absolute bg-ink/[0.025]" style={axis === 'y' ? { left: 0, right: 0, top: px(a - from), height: px(b - a) } : { top: 0, bottom: 0, left: px(a - from), width: px(b - a) }} />
+        <div key={a} className="absolute bg-ink/2.5" style={axis === 'y' ? { left: 0, right: 0, top: px(a - from), height: px(b - a) } : { top: 0, bottom: 0, left: px(a - from), width: px(b - a) }} />
       ))}
       {blockedBy[gi].map((b, i) => (
-        <div key={`blocked-${i}`} aria-hidden data-blocked className="pointer-events-none absolute overflow-hidden bg-ink/[0.04]"
+        <div key={`blocked-${i}`} aria-hidden data-blocked className="pointer-events-none absolute overflow-hidden bg-ink/4"
           style={{ ...(axis === 'y' ? { left: 0, right: 0, top: px(b.start - from), height: px(b.end - b.start) } : { top: 0, bottom: 0, left: px(b.start - from), width: px(b.end - b.start) }), backgroundImage: hatchStrong }}>
           {b.label && <span className="block truncate px-1.5 pt-0.5 text-[11px] font-medium text-ink-mute">{b.label}</span>}
         </div>
@@ -418,13 +418,13 @@ function TimeGrid({
         </div>
       ))}
       {cursor && cursor.gi === gi && (
-        <div aria-hidden data-slot-cursor className="pointer-events-none absolute z-[2] flex items-start rounded-lg border-2 border-brand-500 bg-brand-50/70 px-1.5 text-[11px] font-semibold text-brand-link"
+        <div aria-hidden data-slot-cursor className="pointer-events-none absolute z-2 flex items-start rounded-lg border-2 border-brand-500 bg-brand-50/70 px-1.5 text-[11px] font-semibold text-brand-link"
           style={axis === 'y' ? { left: 3, right: 3, top: px(cursor.t - from), height: px(step) } : { top: 4, bottom: 4, left: px(cursor.t - from), width: Math.max(px(step), 44) }}>
           + {timeRangeLabel(cursor.t, cursor.t + step).split('–')[0]}
         </div>
       )}
       {hover && hover.gi === gi && !creating && !preview && (
-        <div className="pointer-events-none absolute z-[1] flex items-start rounded-lg border border-dashed border-brand-500/50 bg-brand-50/70 px-1.5 text-[11px] font-semibold text-brand-link"
+        <div className="pointer-events-none absolute z-1 flex items-start rounded-lg border border-dashed border-brand-500/50 bg-brand-50/70 px-1.5 text-[11px] font-semibold text-brand-link"
           style={axis === 'y' ? { left: 3, right: 3, top: px(hover.t - from), height: px(step) } : { top: 4, bottom: 4, left: px(hover.t - from), width: Math.max(px(step), 44) }}>
           + {timeRangeLabel(hover.t, hover.t + step).split('–')[0]}
         </div>
@@ -432,7 +432,7 @@ function TimeGrid({
       {creating && creating.gi === gi && (
         <motion.div
           initial={reduce ? false : { opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
-          className="pointer-events-none absolute z-20 overflow-hidden rounded-xl border-2 border-dashed border-brand-500 bg-gradient-to-br from-brand-100/90 to-brand-50/90 px-2 py-1 shadow-glow"
+          className="pointer-events-none absolute z-20 overflow-hidden rounded-xl border-2 border-dashed border-brand-500 bg-linear-to-br from-brand-100/90 to-brand-50/90 px-2 py-1 shadow-glow"
           style={axis === 'y' ? { left: 3, right: 3, top: px(creating.start - from), height: px(creating.end - creating.start) } : { top: 6, bottom: 6, left: px(creating.start - from), width: px(creating.end - creating.start) }}
         >
           <p className="text-[12px] font-bold text-brand-link">{t('sched.new')}</p>
@@ -467,12 +467,12 @@ function TimeGrid({
   }
 
   const renderMore = (gi: number, more: ReturnType<typeof visible>['more']) => more.map((m) => (
-    <div key={`more-${m.start}`} className="absolute z-[15]" style={{ top: px(m.start - from) + 1, height: Math.max(26, px(m.end - m.start) - 2), left: `calc(${((m.lanes - 1) / m.lanes) * 100}% + 2px)`, width: `calc(${100 / m.lanes}% - 5px)` }}
+    <div key={`more-${m.start}`} className="absolute z-15" style={{ top: px(m.start - from) + 1, height: Math.max(26, px(m.end - m.start) - 2), left: `calc(${((m.lanes - 1) / m.lanes) * 100}% + 2px)`, width: `calc(${100 / m.lanes}% - 5px)` }}
       onPointerDown={(e) => e.stopPropagation()}>
       <Popover
         side="right" align="start" label={t('sched.events', { n: m.items.length })}
         trigger={
-          <button type="button" className="flex size-full flex-col items-center justify-start gap-0.5 rounded-xl border border-dashed border-ink/20 bg-surface/80 pt-1.5 text-[12px] font-bold text-ink-soft backdrop-blur transition hover:border-brand-500/60 hover:bg-brand-50 hover:text-brand-link">
+          <button type="button" className="flex size-full flex-col items-center justify-start gap-0.5 rounded-xl border border-dashed border-ink/20 bg-surface/80 pt-1.5 text-[12px] font-bold text-ink-soft backdrop-blur-sm transition hover:border-brand-500/60 hover:bg-brand-50 hover:text-brand-link">
             +{m.items.length}
             <span className="flex gap-0.5">{m.items.slice(0, 3).map((it) => <span key={it.event.id} className="size-1.5 rounded-full" style={{ background: colorOf(it.event) }} />)}</span>
           </button>
@@ -484,7 +484,7 @@ function TimeGrid({
               const tc = colorOf(it.event);
               return (
                 <li key={it.event.id}>
-                  <button type="button" onClick={() => { close(); onEventClick?.(it.event); }} className="flex w-full items-start gap-2.5 rounded-xl px-2.5 py-2 text-left transition hover:bg-ink/[0.05]">
+                  <button type="button" onClick={() => { close(); onEventClick?.(it.event); }} className="flex w-full items-start gap-2.5 rounded-xl px-2.5 py-2 text-left transition hover:bg-ink/5">
                     <span className="mt-1 h-8 w-1 shrink-0 rounded-full" style={{ background: tc }} />
                     <span className="min-w-0">
                       <span className="block truncate text-[13px] font-semibold">{it.event.title}</span>
@@ -534,19 +534,19 @@ function TimeGrid({
           onClick={(e) => { if (e.detail === 0) onEventClick?.(ev); }}
           onKeyDown={(e) => onEventKey(e, seg, gi)}
           className={cn(
-            'group/ev relative flex size-full flex-col overflow-hidden rounded-xl text-left text-ink outline-none transition-[box-shadow,transform] duration-200',
+            'group/ev relative flex size-full flex-col overflow-hidden rounded-xl text-left text-ink outline-hidden transition-[box-shadow,transform] duration-200',
             axis === 'y' ? 'border-l-[3px] px-2 py-1' : 'border-l-[3px] px-2.5 py-1.5',
             seg.clippedStart && (axis === 'y' ? 'rounded-t-sm border-t-2 border-dashed' : 'rounded-l-sm'),
             seg.clippedEnd && (axis === 'y' ? 'rounded-b-sm' : 'rounded-r-sm'),
             draggable ? (dragging ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-pointer',
             draggable && 'touch-none', // ลากย้ายด้วยนิ้วได้เฉพาะ event ที่แก้ไขได้ · event อ่านอย่างเดียวและช่องว่างปล่อยให้เลื่อนหน้าจอ
             dragging ? 'scale-[1.02] shadow-[0_18px_40px_-14px_rgb(0_0_0/.45)]' : 'shadow-[0_1px_2px_rgb(0_0_0/.06)] hover:-translate-y-px hover:shadow-[0_10px_24px_-12px_rgb(0_0_0/.35)]',
-            'focus-visible:[outline:2px_solid_var(--ev-c)] focus-visible:[outline-offset:1px]',
+            'focus-visible:[outline:2px_solid_var(--ev-c)] focus-visible:outline-offset-1',
           )}
           style={{ background: colorMix(tc, dragging ? 26 : 17), borderColor: tc, ['--ev-c' as string]: tc }}
         >
           {/* ประกายมันวาวด้านบน */}
-          <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/35 to-transparent dark:from-white/5" />
+          <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-linear-to-b from-white/35 to-transparent dark:from-white/5" />
           {renderEvent ? renderEvent(ev, { start: seg.start, end: seg.end, compact }) : compact ? (
             <span className="relative flex min-w-0 items-center gap-1.5 text-[11.5px] leading-tight">
               {!narrow && <span className="shrink-0 tabular-nums text-ink-soft">{timeTxt.split('–')[0]}</span>}
@@ -612,14 +612,14 @@ function TimeGrid({
       <section aria-label={label} className={cn('relative overflow-hidden rounded-card bg-surface shadow-card', className)}>
         <p id={hintId} className="sr-only">{t('sched.hint')}</p>
         <p aria-live="polite" className="sr-only">{live}</p>
-        <div ref={scroller} className="relative overflow-auto overscroll-contain [scrollbar-width:thin]" style={{ height }}>
+        <div ref={scroller} className="relative overflow-auto overscroll-contain scrollbar-thin" style={{ height }}>
           {axis === 'y' ? (
             <div className="relative" style={{ minWidth: 64 + groups.length * groupMin }}>
               {/* หัวคอลัมน์ */}
-              <div className="sticky top-0 z-30 flex border-b border-ink/[0.07] bg-surface/90 backdrop-blur">
+              <div className="sticky top-0 z-30 flex border-b border-ink/[0.07] bg-surface/90 backdrop-blur-sm">
                 <div className="sticky left-0 z-10 w-16 shrink-0 bg-surface/90" />
                 <div className="grid flex-1" style={{ gridTemplateColumns: `repeat(${groups.length}, minmax(${groupMin}px, 1fr))` }}>
-                  {groups.map((g) => <div key={g.key} className="min-w-0 border-l border-ink/[0.06]">{g.header}</div>)}
+                  {groups.map((g) => <div key={g.key} className="min-w-0 border-l border-ink/6">{g.header}</div>)}
                 </div>
               </div>
               <div className="flex">
@@ -640,10 +640,10 @@ function TimeGrid({
                     </span>
                   )}
                 </div>
-                <div ref={body} {...bodyHandlers} {...slotProps} className={cn('relative grid flex-1 select-none outline-none', onCreate && 'cursor-cell')}
+                <div ref={body} {...bodyHandlers} {...slotProps} className={cn('relative grid flex-1 select-none outline-hidden', onCreate && 'cursor-cell')}
                   style={{ height: px(span), gridTemplateColumns: `repeat(${groups.length}, minmax(${groupMin}px, 1fr))` }}>
                   {groups.map((g, gi) => (
-                    <div key={g.key} className="relative border-l border-ink/[0.06]" style={lines}>
+                    <div key={g.key} className="relative border-l border-ink/6" style={lines}>
                       {renderGroupBg(g, gi)}
                       {renderEvents(gi)}
                       {renderMore(gi, visible(gi).more)}
@@ -652,7 +652,7 @@ function TimeGrid({
                   ))}
                   {/* เส้น "ตอนนี้" จางๆ พาดทุกคอลัมน์ */}
                   {nowIn && groups.some((g) => g.ymd === nowIn.ymd) && groups.length > 1 && groups.every((g) => g.ymd !== nowIn.ymd || !g.resourceId) && (
-                    <div aria-hidden className="pointer-events-none absolute inset-x-0 z-[5] h-px opacity-30" style={{ top: px(nowIn.min - from), background: nowColor }} />
+                    <div aria-hidden className="pointer-events-none absolute inset-x-0 z-5 h-px opacity-30" style={{ top: px(nowIn.min - from), background: nowColor }} />
                   )}
                 </div>
               </div>
@@ -660,7 +660,7 @@ function TimeGrid({
           ) : (
             <div className="relative" style={{ width: `calc(${sideWidth} + ${px(span)}px)` }}>
               {/* หัวชั่วโมง */}
-              <div className="sticky top-0 z-30 flex h-11 border-b border-ink/[0.07] bg-surface/90 backdrop-blur">
+              <div className="sticky top-0 z-30 flex h-11 border-b border-ink/[0.07] bg-surface/90 backdrop-blur-sm">
                 <div className="sticky left-0 z-10 shrink-0 border-r border-ink/[0.07] bg-surface/90" style={{ width: sideWidth }} />
                 <div className="relative" style={{ width: px(span) }}>
                   {hours.map((h) => (
@@ -678,11 +678,11 @@ function TimeGrid({
               <div className="flex">
                 {/* ทรัพยากร */}
                 <div className="sticky left-0 z-20 shrink-0 border-r border-ink/[0.07] bg-surface" style={{ width: sideWidth }}>
-                  {groups.map((g, gi) => <div key={g.key} className="border-b border-ink/[0.06]" style={{ height: rowH[gi] }}>{g.header}</div>)}
+                  {groups.map((g, gi) => <div key={g.key} className="border-b border-ink/6" style={{ height: rowH[gi] }}>{g.header}</div>)}
                 </div>
-                <div ref={body} {...bodyHandlers} {...slotProps} className={cn('relative select-none outline-none', onCreate && 'cursor-cell')} style={{ width: px(span), height: rowTop[groups.length - 1] + rowH[groups.length - 1] }}>
+                <div ref={body} {...bodyHandlers} {...slotProps} className={cn('relative select-none outline-hidden', onCreate && 'cursor-cell')} style={{ width: px(span), height: rowTop[groups.length - 1] + rowH[groups.length - 1] }}>
                   {groups.map((g, gi) => (
-                    <motion.div key={g.key} layout={!reduce} transition={{ type: 'spring', stiffness: 420, damping: 40 }} className="absolute inset-x-0 border-b border-ink/[0.06]" style={{ top: rowTop[gi], height: rowH[gi], ...lines }}>
+                    <motion.div key={g.key} layout={!reduce} transition={{ type: 'spring', stiffness: 420, damping: 40 }} className="absolute inset-x-0 border-b border-ink/6" style={{ top: rowTop[gi], height: rowH[gi], ...lines }}>
                       {renderGroupBg(g, gi)}
                       {renderEvents(gi)}
                     </motion.div>
@@ -874,12 +874,12 @@ export function CalendarHeader({ title, subtitle, onPrev, onNext, onToday, direc
 }) {
   const t = useT();
   const reduce = useReducedMotion();
-  const btn = 'grid size-9 place-items-center rounded-full text-ink-soft transition hover:bg-ink/[0.06] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 active:scale-95';
+  const btn = 'grid size-9 place-items-center rounded-full text-ink-soft transition hover:bg-ink/6 hover:text-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/50 active:scale-95';
   return (
     <div className={cn('flex flex-wrap items-center gap-3', className)}>
       <div className="flex items-center gap-1 rounded-pill bg-surface p-1 shadow-card">
         <button type="button" aria-label={t('sched.prev')} onClick={onPrev} className={btn}><ChevronLeft size={18} /></button>
-        {onToday && <button type="button" onClick={onToday} className="h-9 rounded-pill px-3 text-sm font-semibold text-ink transition hover:bg-ink/[0.06] active:scale-95">{t('sched.today')}</button>}
+        {onToday && <button type="button" onClick={onToday} className="h-9 rounded-pill px-3 text-sm font-semibold text-ink transition hover:bg-ink/6 active:scale-95">{t('sched.today')}</button>}
         <button type="button" aria-label={t('sched.next')} onClick={onNext} className={btn}><ChevronRight size={18} /></button>
       </div>
       <div className="relative min-w-0 flex-1 overflow-hidden">

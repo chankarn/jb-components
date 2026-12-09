@@ -104,7 +104,7 @@ export function DashboardDemo() {
     <div {...(admin ? { 'data-surface': 'admin' } : {})} className="mx-auto max-w-6xl space-y-5 p-6">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <Link href="/" className="flex size-9 items-center justify-center rounded-full bg-ink/[.06] text-ink-soft transition hover:bg-ink/10" aria-label="กลับหน้า Gallery"><ArrowLeft size={16} /></Link>
+          <Link href="/" className="flex size-9 items-center justify-center rounded-full bg-ink/6 text-ink-soft transition hover:bg-ink/10" aria-label="กลับหน้า Gallery"><ArrowLeft size={16} /></Link>
           <h1 className="text-2xl font-semibold">Dashboard ตัวอย่าง</h1>
         </div>
         <div className="flex items-center gap-3">

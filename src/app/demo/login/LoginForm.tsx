@@ -59,7 +59,7 @@ export function LoginForm() {
     <div className="relative grid min-h-dvh place-items-center overflow-hidden px-4 py-10">
       <LoginBackdrop />
       <div className="absolute left-4 right-4 top-4 flex items-center justify-between sm:left-6 sm:right-6">
-        <Link href="/" className="inline-flex items-center gap-1.5 rounded-pill bg-surface/80 px-3 py-1.5 text-xs font-semibold text-ink-soft shadow-card backdrop-blur transition hover:text-ink">
+        <Link href="/" className="inline-flex items-center gap-1.5 rounded-pill bg-surface/80 px-3 py-1.5 text-xs font-semibold text-ink-soft shadow-card backdrop-blur-sm transition hover:text-ink">
           <ArrowLeft size={14} /> กลับหน้า Gallery
         </Link>
         <ThemeToggle />
@@ -70,10 +70,10 @@ export function LoginForm() {
         initial={{ opacity: 0, y: 24, scale: 0.97, filter: 'blur(6px)' }}
         animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
         transition={{ type: 'spring', stiffness: 260, damping: 26 }}
-        className="relative w-full max-w-[26rem] rounded-[28px] bg-surface/95 p-7 shadow-[0_30px_80px_-24px_rgb(0_0_0/0.35),0_0_0_1px_rgb(var(--ink)/0.06)] backdrop-blur sm:p-9"
+        className="relative w-full max-w-104 rounded-[28px] bg-surface/95 p-7 shadow-[0_30px_80px_-24px_rgb(0_0_0/0.35),0_0_0_1px_rgb(var(--ink)/0.06)] backdrop-blur-sm sm:p-9"
       >
         <div className="mb-7 flex flex-col items-center text-center">
-          <span className="brand-mark mb-4 grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-brand-on shadow-[0_12px_28px_-10px_rgb(var(--brand-600)/0.7)]">
+          <span className="brand-mark mb-4 grid size-14 place-items-center rounded-2xl bg-linear-to-br from-brand-500 to-brand-700 text-brand-on shadow-[0_12px_28px_-10px_rgb(var(--brand-600)/0.7)]">
             <Milk size={26} />
           </span>
           <h1 className="text-2xl font-bold tracking-tight">เข้าสู่ระบบ</h1>

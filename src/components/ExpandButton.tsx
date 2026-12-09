@@ -84,7 +84,7 @@ export function ExpandButton({ icon, label, href, onClick, className, size = 52,
     onFocus: () => setOpen(true),
     onBlur: () => setOpen(false),
   };
-  const common = "rounded-full outline-none focus-visible:ring-4 focus-visible:ring-brand-500/60 transition-transform active:scale-95";
+  const common = "rounded-full outline-hidden focus-visible:ring-4 focus-visible:ring-brand-500/60 transition-transform active:scale-95";
 
   if (href) {
     return (

@@ -141,7 +141,7 @@ function CloseButton({ onClick }: { onClick: () => void }) {
   return (
     <button
       type="button" onClick={onClick} aria-label={t('common.close')}
-      className="group/close relative -mr-1.5 -mt-1 grid size-9 shrink-0 place-items-center rounded-full text-ink-mute transition hover:bg-ink/[0.06] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50"
+      className="group/close relative -mr-1.5 -mt-1 grid size-9 shrink-0 place-items-center rounded-full text-ink-mute transition hover:bg-ink/6 hover:text-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/50"
     >
       <X size={18} className="transition-transform duration-300 group-hover/close:rotate-90" />
     </button>
@@ -234,7 +234,7 @@ export function Dialog({
             // ปัดลงได้จากที่จับ/หัวเท่านั้น (ลากในเนื้อหา = เลื่อน/เลือกข้อความตามปกติ)
             {...(sheet ? { drag: 'y' as const, dragControls: controls, dragListener: false, dragConstraints: { top: 0, bottom: 0 }, dragElastic: { top: 0, bottom: 0.5 }, dragSnapToOrigin: true, onDragEnd } : {})}
             className={cn(
-              'relative flex w-full flex-col overflow-hidden bg-surface outline-none',
+              'relative flex w-full flex-col overflow-hidden bg-surface outline-hidden',
               'shadow-[0_24px_60px_-12px_rgb(0_0_0/0.35),0_0_0_1px_rgb(var(--ink)/0.06)]',
               sheet ? 'max-h-[92dvh] rounded-t-[28px] pb-[env(safe-area-inset-bottom)]' : 'max-h-[min(90dvh,860px)] rounded-[28px]',
               alert ? 'sm:max-w-sm' : width,
@@ -247,7 +247,7 @@ export function Dialog({
               onPointerDown={(e) => { if (sheet && !(e.target as HTMLElement).closest('button')) controls.start(e); }}
               className={cn(
                 sheet && 'touch-none',
-                'relative z-[1] flex shrink-0 gap-4 transition-shadow duration-200',
+                'relative z-1 flex shrink-0 gap-4 transition-shadow duration-200',
                 alert ? 'flex-col items-center px-6 pb-2 pt-8 text-center' : 'items-start px-6 pb-4 pt-6 sm:px-8 sm:pt-7',
                 scroll.edges.top && 'shadow-[0_8px_16px_-12px_rgb(0_0_0/0.25)]',
               )}
@@ -275,9 +275,9 @@ export function Dialog({
             {footer && (
               <footer
                 className={cn(
-                  'relative z-[1] flex shrink-0 flex-wrap gap-2 transition-shadow duration-200',
-                  alert ? 'px-6 pb-6 pt-4 [&>*]:flex-1' : 'justify-end px-6 py-4 max-sm:[&>*]:flex-1 sm:px-8',
-                  scroll.edges.bottom ? 'border-t border-ink/[0.06] shadow-[0_-8px_16px_-12px_rgb(0_0_0/0.25)]' : '',
+                  'relative z-1 flex shrink-0 flex-wrap gap-2 transition-shadow duration-200',
+                  alert ? 'px-6 pb-6 pt-4 *:flex-1' : 'justify-end px-6 py-4 max-sm:*:flex-1 sm:px-8',
+                  scroll.edges.bottom ? 'border-t border-ink/6 shadow-[0_-8px_16px_-12px_rgb(0_0_0/0.25)]' : '',
                 )}
               >
                 {footer}
@@ -342,7 +342,7 @@ export function Drawer({
         <div className={cn('fixed inset-0 z-50 flex', side === 'right' ? 'justify-end' : side === 'left' ? 'justify-start' : 'items-end justify-center')}>
           <motion.div
             aria-hidden onClick={dismiss}
-            className="absolute inset-0 bg-ink/35 backdrop-blur-[4px]"
+            className="absolute inset-0 bg-ink/35 backdrop-blur-xs"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.22 }}
           />
           <motion.aside
@@ -350,7 +350,7 @@ export function Drawer({
             role="dialog" aria-modal="true" aria-labelledby={`${ids}-t`} aria-describedby={description ? `${ids}-d` : undefined}
             {...anim} {...drag}
             className={cn(
-              'relative flex w-full flex-col overflow-hidden bg-surface outline-none',
+              'relative flex w-full flex-col overflow-hidden bg-surface outline-hidden',
               'shadow-[0_24px_60px_-12px_rgb(0_0_0/0.35),0_0_0_1px_rgb(var(--ink)/0.06)]',
               side === 'bottom'
                 ? 'max-h-[88dvh] rounded-t-[28px] sm:max-w-3xl'
@@ -362,7 +362,7 @@ export function Drawer({
             <Aurora tone="brand" />
             <header
               onPointerDown={(e) => { if (!reduce && !(e.target as HTMLElement).closest('button')) controls.start(e); }}
-              className={cn('relative z-[1] flex shrink-0 touch-none select-none items-start gap-3 px-6 pb-4 pt-6 transition-shadow duration-200', scroll.edges.top && 'shadow-[0_8px_16px_-12px_rgb(0_0_0/0.25)]')}>
+              className={cn('relative z-1 flex shrink-0 touch-none select-none items-start gap-3 px-6 pb-4 pt-6 transition-shadow duration-200', scroll.edges.top && 'shadow-[0_8px_16px_-12px_rgb(0_0_0/0.25)]')}>
               <div className="min-w-0 flex-1">
                 <h2 id={`${ids}-t`} className="text-lg font-semibold leading-snug text-ink">{title}</h2>
                 {description && <p id={`${ids}-d`} className="mt-1 text-sm text-ink-mute">{description}</p>}
@@ -373,7 +373,7 @@ export function Drawer({
               <div className="modal-body space-y-4">{children}</div>
             </div>
             {footer && (
-              <footer className={cn('relative z-[1] flex shrink-0 flex-wrap justify-end gap-2 px-6 py-4 transition-shadow duration-200', scroll.edges.bottom && 'border-t border-ink/[0.06] shadow-[0_-8px_16px_-12px_rgb(0_0_0/0.25)]')}>
+              <footer className={cn('relative z-1 flex shrink-0 flex-wrap justify-end gap-2 px-6 py-4 transition-shadow duration-200', scroll.edges.bottom && 'border-t border-ink/6 shadow-[0_-8px_16px_-12px_rgb(0_0_0/0.25)]')}>
                 {footer}
               </footer>
             )}

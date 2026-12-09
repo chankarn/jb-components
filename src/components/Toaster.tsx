@@ -47,7 +47,7 @@ export function Toaster() {
       aria-label={t('toast.region')}
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setPaused(false); }}
-      className="pointer-events-none fixed inset-x-3 top-3 z-[200] sm:inset-x-auto sm:right-4 sm:top-4 sm:w-[22rem]"
+      className="pointer-events-none fixed inset-x-3 top-3 z-200 sm:inset-x-auto sm:right-4 sm:top-4 sm:w-88"
     >
       <ol className="flex flex-col items-center gap-2 sm:items-stretch">
         <AnimatePresence initial={false}>
@@ -95,7 +95,7 @@ function ToastCard({ item, paused }: { item: ToastItem; paused: boolean }) {
       transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.8 }}
       drag={reduce ? false : 'x'} dragSnapToOrigin dragElastic={0.6} onDragEnd={onDragEnd}
       className={cn(
-        'group pointer-events-auto relative flex w-full max-w-[24rem] list-none items-start gap-3 overflow-hidden rounded-2xl bg-surface/95 p-3 pr-2 backdrop-blur',
+        'group pointer-events-auto relative flex w-full max-w-[24rem] list-none items-start gap-3 overflow-hidden rounded-2xl bg-surface/95 p-3 pr-2 backdrop-blur-sm',
         'shadow-[0_12px_32px_-12px_rgb(0_0_0/0.3),0_0_0_1px_rgb(var(--ink)/0.07)] cursor-grab active:cursor-grabbing',
       )}
     >
@@ -109,7 +109,7 @@ function ToastCard({ item, paused }: { item: ToastItem; paused: boolean }) {
           <button
             type="button"
             onClick={() => { item.action!.onClick(); dismissToast(item.id); }}
-            className="mt-1.5 rounded-md text-xs font-bold text-brand-link underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50"
+            className="mt-1.5 rounded-md text-xs font-bold text-brand-link underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/50"
           >
             {item.action.label}
           </button>
@@ -117,12 +117,12 @@ function ToastCard({ item, paused }: { item: ToastItem; paused: boolean }) {
       </div>
       <button
         type="button" onClick={() => dismissToast(item.id)} aria-label={t('common.close')}
-        className="grid size-7 shrink-0 place-items-center rounded-full text-ink-mute opacity-60 transition hover:bg-ink/[0.06] hover:text-ink hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50"
+        className="grid size-7 shrink-0 place-items-center rounded-full text-ink-mute opacity-60 transition hover:bg-ink/6 hover:text-ink hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500/50"
       >
         <X size={15} />
       </button>
       {finite && (
-        <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] bg-ink/[0.05]">
+        <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] bg-ink/5">
           <span
             key={item.version}
             className={cn('toast-countdown block h-full origin-left', k.bar)}
