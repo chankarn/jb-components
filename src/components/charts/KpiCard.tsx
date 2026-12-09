@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Sparkline } from './Sparkline';
+import { autoPalette, palette } from '@/lib/palette';
 
 /**
  * การ์ดตัวเลขสรุป (stat tile): ป้าย · ค่า · เปลี่ยนแปลงเทียบช่วงก่อน · แนวโน้ม
@@ -13,7 +14,7 @@ import { Sparkline } from './Sparkline';
  * - `trend`: เส้นเล็กท้ายการ์ด · `onClick` ทำให้กดได้ (เช่น ไปหน้ารายละเอียด)
  */
 export function KpiCard({
-  label, value, unit, delta, deltaLabel, goodWhen = 'up', trend, icon, hint, onClick, className,
+  label, value, unit, delta, deltaLabel, goodWhen = 'up', trend, icon, palette: paletteSeed, hint, onClick, className,
 }: {
   label: string;
   value: string | number;
@@ -25,6 +26,8 @@ export function KpiCard({
   goodWhen?: 'up' | 'down';
   trend?: number[];
   icon?: ReactNode;
+  /** กรอบไอคอนสีจากพาเลต (seed = ชื่อ/ลำดับของการ์ด) ให้การ์ดในแถวต่างสีกัน */
+  palette?: string | number;
   hint?: string;
   onClick?: () => void;
   className?: string;
@@ -44,7 +47,12 @@ export function KpiCard({
       )}
     >
       <div className="flex items-center gap-2">
-        {icon && <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-link">{icon}</span>}
+        {icon && (
+          <span
+            className={cn('flex size-8 shrink-0 items-center justify-center rounded-xl', paletteSeed == null && 'auto-tile bg-brand-100 text-brand-link')}
+            style={paletteSeed != null ? { background: palette(paletteSeed).bg, color: palette(paletteSeed).fg } : autoPalette(label)}
+          >{icon}</span>
+        )}
         <span className="min-w-0 flex-1 truncate text-xs font-semibold text-ink-mute">{label}</span>
       </div>
 

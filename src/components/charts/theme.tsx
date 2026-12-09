@@ -31,7 +31,7 @@ export const INK = {
 
 /**
  * สเกลสีแบบแยกระดับ 0–4 ของ calendar heatmap (0 = ไม่มีกิจกรรม) — เฉดเดียวจากสีหลัก อ่อน→เข้ม ตามสี CI/ธีม/ฝั่งเอง
- * ระดับ 1–4 = สัดส่วนของ brand-700 ผสมลงใน brand-100
+ * ระดับ 1–4 = สัดส่วนของ --heat-hi ผสมลงใน --heat-lo (ตั้งต้น brand-700 / brand-100 · โหมดพาเลตเป็นสีของแถบ)
  */
 export const HEAT_MIX = [0, 22, 45, 72, 100];
 
@@ -41,7 +41,7 @@ export type CalendarCategory = { key: string; label: string; slot?: number };
 export const categoryIndex = (cats: CalendarCategory[] | undefined, key: string | undefined) => (cats && key !== undefined ? cats.findIndex((c) => c.key === key) : -1);
 export const categorySlot = (cats: CalendarCategory[], i: number) => (cats[i].slot ?? i) % 8;
 export const heatLevelColor = (level: number) =>
-  level <= 0 ? 'rgb(var(--ink) / 0.07)' : `color-mix(in srgb, rgb(var(--brand-700)) ${HEAT_MIX[Math.min(4, level)]}%, rgb(var(--brand-100)))`;
+  level <= 0 ? 'rgb(var(--ink) / 0.07)' : `color-mix(in srgb, rgb(var(--heat-hi)) ${HEAT_MIX[Math.min(4, level)]}%, rgb(var(--heat-lo)))`;
 
 export type Series = {
   key: string;

@@ -29,7 +29,17 @@ function readStorage(): CiState | null {
   try {
     const v = JSON.parse(localStorage.getItem(STATE_KEY) ?? 'null');
     if (!v || !Array.isArray(v.colors) || !v.colors.length) return null;
-    return { colors: v.colors.map(String), harmonize: v.harmonize !== false, active: !!v.active };
+    return {
+      colors: v.colors.map(String), harmonize: v.harmonize !== false, active: !!v.active,
+      paper: typeof v.paper === 'string' ? v.paper : undefined, ink: typeof v.ink === 'string' ? v.ink : undefined,
+      accentLed: typeof v.accentLed === 'boolean' ? v.accentLed : undefined,
+      mode: v.mode === 'palette' ? 'palette' : 'brand',
+      palette: Array.isArray(v.palette) ? v.palette.map(String) : undefined,
+      neutral: typeof v.neutral === 'string' ? v.neutral : undefined,
+      roles: v.roles && typeof v.roles === 'object' ? v.roles : undefined,
+      stash: v.stash && typeof v.stash === 'object' ? v.stash : undefined,
+      radius: v.radius === 'soft' || v.radius === 'round' ? v.radius : undefined,
+    };
   } catch {
     return null;
   }
@@ -54,7 +64,7 @@ export function setCiState(patch: Partial<CiState>) {
   emit();
 }
 
-export const resetCi = () => setCiState({ ...DEFAULT_CI });
+export const resetCi = () => setCiState({ ...DEFAULT_CI, paper: undefined, ink: undefined, accentLed: undefined, mode: 'brand', palette: undefined, neutral: undefined, roles: undefined, stash: undefined, radius: undefined });
 
 const subscribe = (f: () => void) => { subs.add(f); return () => { subs.delete(f); }; };
 export const useCiState = (): CiState => useSyncExternalStore(subscribe, () => state, () => DEFAULT_CI);

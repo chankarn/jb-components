@@ -62,7 +62,7 @@ export function SectionHeading({ eyebrow, title, highlight, description, align =
       {eyebrow && (
         <RevealItem>
           <span className="inline-flex items-center gap-2 rounded-pill bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-link ring-1 ring-brand-500/15">
-            <span className="size-1.5 rounded-full bg-brand-500" />{eyebrow}
+            <span className="size-1.5 rounded-full bg-brand-fill" />{eyebrow}
           </span>
         </RevealItem>
       )}

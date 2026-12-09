@@ -224,7 +224,7 @@ export function DatePicker({ value, onChange, min, max, withTime, clearable, dis
                               !c.inMonth && 'text-ink-mute/45',
                               !isSel && !off && 'hover:bg-brand-50 hover:text-brand-link',
                               isToday && !isSel && 'font-extrabold text-brand-link ring-1 ring-brand-500/50',
-                              isSel && 'bg-brand-600 font-bold text-white shadow-sm',
+                              isSel && 'bg-ctl-sel font-bold text-ctl-sel-on shadow-sm',
                               off && 'cursor-not-allowed text-ink-mute/30 line-through decoration-ink/20',
                               'focus-visible:ring-2 focus-visible:ring-brand-500/60',
                             )}
@@ -246,7 +246,7 @@ export function DatePicker({ value, onChange, min, max, withTime, clearable, dis
                       const isSel = !!selected && selected.y === view.y && selected.m === i + 1;
                       return (
                         <button key={name} type="button" disabled={off} onClick={() => { setView({ y: view.y, m: i + 1 }); setCursor(clampYmd({ y: view.y, m: i + 1, d: Math.min(cursor.d, last.d) }, minY, maxY)); setMode('days'); }}
-                          className={cn('h-11 rounded-xl text-sm font-semibold transition', isSel ? 'bg-brand-600 text-white' : 'hover:bg-brand-50 hover:text-brand-link', view.m === i + 1 && !isSel && 'ring-1 ring-brand-500/50', off && 'cursor-not-allowed opacity-30 hover:bg-transparent')}>
+                          className={cn('h-11 rounded-xl text-sm font-semibold transition', isSel ? 'bg-ctl-sel text-ctl-sel-on' : 'hover:bg-brand-50 hover:text-brand-link', view.m === i + 1 && !isSel && 'ring-1 ring-brand-500/50', off && 'cursor-not-allowed opacity-30 hover:bg-transparent')}>
                           {name}
                         </button>
                       );
@@ -261,7 +261,7 @@ export function DatePicker({ value, onChange, min, max, withTime, clearable, dis
                       const isSel = !!selected && selected.y === y;
                       return (
                         <button key={y} type="button" disabled={off} onClick={() => { setView((v) => ({ ...v, y })); setMode('months'); }}
-                          className={cn('h-11 rounded-xl text-sm font-semibold tabular-nums transition', isSel ? 'bg-brand-600 text-white' : 'hover:bg-brand-50 hover:text-brand-link', y === today.y && !isSel && 'ring-1 ring-brand-500/50', off && 'cursor-not-allowed opacity-30 hover:bg-transparent')}>
+                          className={cn('h-11 rounded-xl text-sm font-semibold tabular-nums transition', isSel ? 'bg-ctl-sel text-ctl-sel-on' : 'hover:bg-brand-50 hover:text-brand-link', y === today.y && !isSel && 'ring-1 ring-brand-500/50', off && 'cursor-not-allowed opacity-30 hover:bg-transparent')}>
                           {displayYear(y, lang)}
                         </button>
                       );
@@ -298,7 +298,7 @@ export function DatePicker({ value, onChange, min, max, withTime, clearable, dis
                       <button type="button" onClick={() => { onChange(''); close(); }} className="rounded-full px-3 py-1.5 text-xs font-semibold text-ink-mute transition hover:bg-ink/5 hover:text-ink">{t('cal.clear')}</button>
                     )}
                     {withTime && (
-                      <button type="button" onClick={() => close()} className="rounded-full bg-brand-600 px-4 py-1.5 text-xs font-bold text-white transition hover:bg-brand-700">{t('cal.done')}</button>
+                      <button type="button" onClick={() => close()} className="rounded-full bg-ctl-btn px-4 py-1.5 text-xs font-bold text-ctl-btn-on transition hover:bg-ctl-btn-hover">{t('cal.done')}</button>
                     )}
                   </div>
                 </div>

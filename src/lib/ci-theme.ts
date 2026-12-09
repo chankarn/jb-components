@@ -103,7 +103,12 @@ export type BrandScale = {
   exactAt: '500' | '600';
   /** contrast ของตัวหนังสือขาวบน 600 */
   whiteOn600: number;
+  /** สีหลักมืดมาก (ดำ กรมท่า) → ธีมมืดยกปุ่มให้สว่างขึ้น ไม่งั้นปุ่มจมหายไปกับพื้นมืด */
+  darkLifted: boolean;
 };
+
+/** ปุ่ม (600) ที่มืดกว่านี้ (OKLCH L) แยกไม่ออกจากพื้นธีมมืด (paper L≈0.19 · surface L≈0.24) */
+const DARK_LIFT_BELOW = 0.45;
 
 /**
  * สีหลัก → brand-50…700
@@ -134,13 +139,22 @@ export function brandScale(hex: string): BrandScale {
     'brand-link': channels(rgb600),
   };
   // ธีมมืด: เฉดอ่อน (พื้นป้าย/พื้นเน้น) กลายเป็นเฉดมืดอมสี · ลิงก์สว่างขึ้นให้อ่านบนพื้นมืด (ตามแนวเดิมของ globals.css)
-  const dark = {
+  const dark: Record<string, string> = {
     'brand-50': channels(at(o, 0.26, 0.3)),
     'brand-100': channels(at(o, 0.3, 0.38)),
     'brand-200': channels(at(o, 0.36, 0.5)),
     'brand-link': channels(oklchToRgb({ l: 0.76, c: Math.min(o.c, 0.15), h: o.h })),
   };
-  return { light, dark, exactAt: passes ? '600' : '500', whiteOn600: contrast(rgb600, WHITE) };
+  // สีหลักมืดมาก: ธีมมืดใช้เฉดเดียวกันที่สว่างที่สุดซึ่งตัวหนังสือขาวยังทับได้ · สีที่มีเฉด (กรมท่า) ดันความสดขึ้นให้ยังเห็นเป็นสีนั้น
+  // สีไม่มีเฉด (ดำ เทา) คงเป็นเทา
+  const darkLifted = s600.l < DARK_LIFT_BELOW;
+  if (darkLifted) {
+    const lifted = darkenForWhiteText({ l: 0.66, c: o.c < 0.02 ? o.c : Math.max(o.c, 0.1), h: o.h });
+    dark['brand-500'] = channels(oklchToRgb({ ...lifted, l: Math.min(0.75, lifted.l + 0.07) }));
+    dark['brand-600'] = channels(oklchToRgb(lifted));
+    dark['brand-700'] = channels(oklchToRgb({ ...lifted, l: lifted.l - 0.08 }));
+  }
+  return { light, dark, exactAt: passes ? '600' : '500', whiteOn600: contrast(rgb600, WHITE), darkLifted };
 }
 
 /** ดึงสีรองเข้าหาสีหลักนิดหน่อย (ความสว่าง 25% · ความสด 35%) คงเฉดสีเดิมไว้ */
@@ -153,13 +167,47 @@ export function harmonize(hex: string, toward: string): string {
   return toHex(oklchToRgb({ l: mix(s.l, p.l, 0.25), c: mix(s.c, p.c, 0.35), h: s.h }));
 }
 
-export type CiInput = { primary: string; secondary?: string; decor?: string; harmonize?: boolean };
+export type CiInput = {
+  primary: string;
+  secondary?: string;
+  decor?: string;
+  harmonize?: boolean;
+  /** สีพื้นหลังทั้งหน้า (โหมดสว่าง) เช่น ครีม #F7F3EF · ธีมมืดได้พื้นมืดอมเฉดเดียวกัน · ไม่ใส่ = ตามระบบ (หรือย้อมจากสีหลักเมื่อ harmonize) */
+  paper?: string;
+  /** สีตัวหนังสือหลัก (โหมดสว่าง) · ink-soft/ink-mute สร้างให้โดยคุมคอนทราสต์บนพื้น · ธีมมืดได้ตัวหนังสือสว่างอมเฉดเดียวกัน */
+  ink?: string;
+  /** สีตกแต่งเพิ่ม (สีที่ 4 ขึ้นไป สูงสุด 4 สี) → --accent3-500 … --accent6-500 (คลาส bg-accent-3 … bg-accent-6) */
+  extras?: string[];
+  /**
+   * สีเติม (brand-fill: แถบความคืบหน้า ตัวเลื่อน แถบ toast ลวดลาย BlobArt) ใช้สีรองแทนสีหลัก
+   * ไม่ใส่ = อัตโนมัติ (เปิดเมื่อสีหลักไม่มีเฉดสี เช่น ดำ เทา — ไม่งั้นแถบ/ลวดลายเป็นดำทึบ) · ส่วนพื้นเน้นยังเป็นเฉดของสีหลัก
+   * สีหลากหลายของแต่ละรายการมาจากพาเลต (`lib/palette`) ไม่ใช่จากตัวเลือกนี้
+   */
+  accentLed?: boolean;
+};
+
+/** สีหลักที่ความสด (OKLCH chroma) ต่ำกว่านี้ถือว่าไม่มีเฉดสี (ดำ เทา ขาว) */
+const ACHROMATIC_BELOW = 0.03;
+
+/** สีตกแต่งเพิ่มได้สูงสุดกี่สี (accent-3 … accent-6) */
+export const MAX_EXTRAS = 4;
+
+/** ไล่ความสว่างของ `o` จากมืดไปสว่าง เอาค่าที่สว่างที่สุดที่ยังได้คอนทราสต์ ≥ `min` บนพื้น `bg` ทุกสี */
+function lightestWithContrast(o: Oklch, bgs: Rgb[], min: number): Rgb {
+  let best = oklchToRgb(o);
+  for (let l = o.l; l <= 0.9; l += 0.01) {
+    const c = oklchToRgb({ ...o, l });
+    if (bgs.every((b) => contrast(c, b) >= min)) best = c;
+    else break;
+  }
+  return best;
+}
 
 /** ค่าเริ่มต้นของสีรอง/สีตกแต่ง เมื่อผู้ใช้ใส่มาไม่ครบ (ตรงกับ globals.css) */
 export const DEFAULT_SECONDARY = '#F5A623';
 export const DEFAULT_DECOR = '#00B295';
 
-export function ciTheme({ primary, secondary = DEFAULT_SECONDARY, decor = DEFAULT_DECOR, harmonize: tune = true }: CiInput) {
+export function ciTheme({ primary, secondary = DEFAULT_SECONDARY, decor = DEFAULT_DECOR, harmonize: tune = true, paper, ink, extras = [], accentLed }: CiInput) {
   const brand = brandScale(primary);
   const p = rgbToOklch(parseHex(primary)!);
   const sec = tune ? harmonize(secondary, primary) : secondary;
@@ -171,13 +219,46 @@ export function ciTheme({ primary, secondary = DEFAULT_SECONDARY, decor = DEFAUL
     'accent2-500': channels(parseHex(dec)!),
   };
   const dark: Record<string, string> = { ...brand.dark };
+
+  // สีเติมจากสีรอง (สีหลักดำ/เทา): แถบความคืบหน้า ตัวเลื่อน ลวดลาย ไม่เป็นดำทึบ
+  const led = accentLed ?? p.c < ACHROMATIC_BELOW;
+  if (led) light['brand-fill'] = dark['brand-fill'] = channels(parseHex(sec)!);
   if (tune) {
     // ย้อมพื้นหลังด้วยเฉดของสีหลักจางๆ ให้ทั้งหน้าดูเป็นชุดเดียวกับแบรนด์ (ตัวอักษรไม่ยุ่ง)
     light.paper = channels(oklchToRgb({ l: 0.968, c: Math.min(0.008, p.c * 0.06), h: p.h }));
     dark.paper = channels(oklchToRgb({ l: 0.19, c: Math.min(0.022, p.c * 0.12), h: p.h }));
     dark.surface = channels(oklchToRgb({ l: 0.24, c: Math.min(0.026, p.c * 0.14), h: p.h }));
   }
-  return { light, dark, info: { exactAt: brand.exactAt, whiteOn600: brand.whiteOn600, secondary: sec, decor: dec } };
+
+  const extraHexes = extras.filter((x) => parseHex(x)).slice(0, MAX_EXTRAS).map((x) => (tune ? harmonize(x, primary) : toHex(parseHex(x)!)));
+  extraHexes.forEach((x, i) => { light[`accent${i + 3}-500`] = channels(parseHex(x)!); });
+
+  // พื้นที่กำหนดเอง ชนะพื้นที่ย้อมจากสีหลัก · ธีมมืดได้พื้นมืดอมเฉดของพื้นนั้น (ครีม → น้ำตาลเข้มจางๆ)
+  const paperRgb = paper ? parseHex(paper) : null;
+  if (paperRgb) {
+    const q = rgbToOklch(paperRgb);
+    light.paper = channels(paperRgb);
+    dark.paper = channels(oklchToRgb({ l: 0.19, c: Math.min(0.02, q.c * 0.6), h: q.h }));
+    dark.surface = channels(oklchToRgb({ l: 0.24, c: Math.min(0.024, q.c * 0.7), h: q.h }));
+  }
+  // ตัวหนังสือ: soft ≥ 7:1 · mute ≥ 4.6:1 บนทั้งพื้นและการ์ดขาว (อ่านออกตามเกณฑ์ AA เสมอ)
+  const inkRgb = ink ? parseHex(ink) : null;
+  if (inkRgb) {
+    const k = rgbToOklch(inkRgb);
+    const bgs: Rgb[] = [paperRgb ?? [245 / 255, 245 / 255, 247 / 255], WHITE];
+    light.ink = channels(inkRgb);
+    light['ink-soft'] = channels(lightestWithContrast(k, bgs, 7));
+    light['ink-mute'] = channels(lightestWithContrast(k, bgs, 4.6));
+    const kc = Math.min(0.02, k.c);
+    dark.ink = channels(oklchToRgb({ l: 0.96, c: kc, h: k.h }));
+    dark['ink-soft'] = channels(oklchToRgb({ l: 0.84, c: kc, h: k.h }));
+    dark['ink-mute'] = channels(oklchToRgb({ l: 0.72, c: kc, h: k.h }));
+  }
+
+  return {
+    light, dark,
+    info: { exactAt: brand.exactAt, whiteOn600: brand.whiteOn600, darkLifted: brand.darkLifted, accentLed: led, secondary: sec, decor: dec, extras: extraHexes },
+  };
 }
 
 /**

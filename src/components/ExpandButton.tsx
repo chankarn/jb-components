@@ -14,7 +14,7 @@ type Props = {
   /** มี href = ลิงก์เปิดแท็บใหม่ ไม่มี = ปุ่มที่เรียก onClick */
   href?: string;
   onClick?: () => void;
-  /** ทับสีตั้งต้น (พื้น brand-600 ตัวหนังสือขาว) เช่น "bg-[#06C755] text-white" · ใช้ได้ทั่วไป ไม่ผูกกับการแชร์ */
+  /** ทับสีตั้งต้น (พื้น brand-600 ตัวหนังสือขาว) เช่น "bg-[#06C755] text-brand-on" · ใช้ได้ทั่วไป ไม่ผูกกับการแชร์ */
   className?: string;
   /** เส้นผ่านศูนย์กลางตอนหด (px) */
   size?: number;
@@ -41,7 +41,7 @@ export function ExpandButton({ icon, label, href, onClick, className, size = 52,
   const [open, setOpen] = React.useState(false);
 
   const shell = cn(
-    "relative flex items-center justify-center overflow-hidden bg-brand-600 font-bold text-white shadow-md",
+    "relative flex items-center justify-center overflow-hidden bg-ctl-btn font-bold text-ctl-btn-on shadow-md",
     className,
   );
 

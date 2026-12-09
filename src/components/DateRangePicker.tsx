@@ -326,7 +326,7 @@ export function DateRangePicker({
                                     key={toYmd(c)}
                                     className={cn(
                                       'flex h-9 items-center justify-center',
-                                      inBand && !single && (anchor ? 'bg-brand-50' : 'bg-brand-100'),
+                                      inBand && !single && (anchor ? 'bg-ctl-sel/15' : 'bg-ctl-sel/25'),
                                       inBand && !single && (isStart || col === 0) && 'rounded-l-full',
                                       inBand && !single && (isEnd || col === 6) && 'rounded-r-full',
                                     )}
@@ -338,7 +338,7 @@ export function DateRangePicker({
                                       onClick={() => pick(c)} onMouseEnter={() => anchor && setHover(c)}
                                       className={cn(
                                         'flex h-9 w-9 items-center justify-center rounded-full text-sm tabular-nums outline-none transition',
-                                        edge ? 'bg-brand-600 font-bold text-white shadow-sm' : inBand ? 'text-ink' : selectable && 'hover:bg-brand-50 hover:text-brand-link',
+                                        edge ? 'bg-ctl-sel font-bold text-ctl-sel-on shadow-sm' : inBand ? 'text-ink' : selectable && 'hover:bg-brand-50 hover:text-brand-link',
                                         isToday && !edge && 'font-extrabold text-brand-link ring-1 ring-brand-500/50',
                                         !selectable && 'cursor-not-allowed text-ink-mute/30',
                                         'focus-visible:ring-2 focus-visible:ring-brand-500/60',

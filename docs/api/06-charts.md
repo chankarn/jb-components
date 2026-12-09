@@ -260,6 +260,7 @@ import { KpiCard } from '@/components/charts/KpiCard';
 | `goodWhen` | `"up" \| "down"` | `'up'` |  |
 | `trend` | `number[]` |  |  |
 | `icon` | `ReactNode` |  |  |
+| `palette` | `string \| number` |  | กรอบไอคอนสีจากพาเลต (seed = ชื่อ/ลำดับของการ์ด) ให้การ์ดในแถวต่างสีกัน |
 | `hint` | `string` |  |  |
 | `onClick` | `(() => void)` |  |  |
 | `className` | `string` |  |  |
@@ -407,7 +408,7 @@ seriesColor(slot: number) => string
 ### `HEAT_MIX`
 
 สเกลสีแบบแยกระดับ 0–4 ของ calendar heatmap (0 = ไม่มีกิจกรรม) — เฉดเดียวจากสีหลัก อ่อน→เข้ม ตามสี CI/ธีม/ฝั่งเอง
-ระดับ 1–4 = สัดส่วนของ brand-700 ผสมลงใน brand-100
+ระดับ 1–4 = สัดส่วนของ --heat-hi ผสมลงใน --heat-lo (ตั้งต้น brand-700 / brand-100 · โหมดพาเลตเป็นสีของแถบ)
 
 ชนิด: `number[]`
 

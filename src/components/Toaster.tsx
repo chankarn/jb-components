@@ -13,8 +13,8 @@ const KIND: Record<ToastKind, { tile: string; bar: string }> = {
   success: { tile: 'bg-ok-50 text-ok-600', bar: 'bg-ok-500' },
   error: { tile: 'bg-danger-50 text-danger-600', bar: 'bg-danger-500' },
   warning: { tile: 'bg-warn-50 text-warn-700', bar: 'bg-warn-500' },
-  info: { tile: 'bg-brand-100 text-brand-link', bar: 'bg-brand-500' },
-  loading: { tile: 'bg-brand-100 text-brand-link', bar: 'bg-brand-500' },
+  info: { tile: 'bg-brand-100 text-brand-link', bar: 'bg-brand-fill' },
+  loading: { tile: 'bg-brand-100 text-brand-link', bar: 'bg-brand-fill' },
 };
 
 function KindIcon({ kind }: { kind: ToastKind }) {

@@ -86,7 +86,7 @@ export function Steps({ id, eyebrow, title, highlight, description, steps, class
             <Reveal key={s.title} delay={i * 0.12} className="relative flex gap-5 md:flex-col md:items-center md:text-center">
               <span className="relative z-10 grid size-14 shrink-0 place-items-center rounded-2xl bg-surface text-brand-link shadow-[0_10px_30px_-12px_rgb(var(--brand-600)/0.5),0_0_0_1px_rgb(var(--ink)/0.07)]">
                 {s.icon}
-                <span className="absolute -right-2 -top-2 grid size-6 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-[11px] font-bold text-white">{i + 1}</span>
+                <span className="brand-mark absolute -right-2 -top-2 grid size-6 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-[11px] font-bold text-brand-on">{i + 1}</span>
               </span>
               <div className="pt-1 md:pt-0">
                 <h3 className="font-display text-lg font-semibold text-ink">{s.title}</h3>

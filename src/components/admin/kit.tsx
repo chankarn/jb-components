@@ -13,6 +13,7 @@ import { AnimatedNumber } from '@/components/AnimatedNumber';
 import { Collapse } from '@/components/Accordion';
 import { sparkPath } from '@/lib/chart-math';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, rowClass } from '@/components/Table';
+import { autoPalette, palette } from '@/lib/palette';
 
 /* ── ตาราง ── */
 export type Column<T> = {
@@ -242,7 +243,7 @@ export function Pagination({
                 key={n}
                 onClick={() => onChange(n)}
                 aria-current={n === page ? 'page' : undefined}
-                className={cn(nav, n === page ? 'bg-brand-600 text-white' : 'hover:bg-ink/5')}
+                className={cn(nav, n === page ? 'bg-ctl-sel text-ctl-sel-on' : 'hover:bg-ink/5')}
               >
                 {n}
               </button>
@@ -295,9 +296,9 @@ export function SectionCard({ title, hint, help, icon, actions, collapsible, def
   const heading = (
     <span className="flex min-w-0 items-start gap-3">
       {icon ? (
-        <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-100 text-brand-link">{icon}</span>
+        <span aria-hidden className="auto-tile grid size-10 shrink-0 place-items-center rounded-xl bg-brand-100 text-brand-link" style={autoPalette(title)}>{icon}</span>
       ) : (
-        <span aria-hidden className="mt-1 h-5 w-1 shrink-0 rounded-full bg-gradient-to-b from-brand-500 to-brand-700" />
+        <span aria-hidden className="brand-mark mt-1 h-5 w-1 shrink-0 rounded-full bg-gradient-to-b from-brand-500 to-brand-700" />
       )}
       <span className="min-w-0">
         <span className="flex items-center gap-1.5 text-base font-semibold leading-snug text-ink">{title}{help && <HelpTip text={help} />}</span>
@@ -357,12 +358,14 @@ function MiniTrend({ values, tone }: { values: number[]; tone: Tone }) {
  * - การ์ดในแถวเดียวกันสูงเท่ากันเสมอ (มี/ไม่มี hint ก็ตรงกัน)
  */
 export function StatCard({
-  label, value, hint, tone = 'default', onClick, icon, delta, deltaInverse, trend, format,
+  label, value, hint, tone = 'default', palette: paletteSeed, onClick, icon, delta, deltaInverse, trend, format,
 }: {
   label: string;
   value: string | number;
   hint?: string;
   tone?: Tone;
+  /** กรอบไอคอนสีจากพาเลต (seed = ชื่อ/ลำดับของการ์ด) ให้การ์ดในแถวต่างสีกัน · ใช้เมื่อ tone เป็น default (tone สถานะชนะ) */
+  palette?: string | number;
   onClick?: () => void;
   icon?: React.ReactNode;
   delta?: number | null;
@@ -387,7 +390,12 @@ export function StatCard({
       <span aria-hidden className="pointer-events-none absolute -right-10 -top-10 size-32 rounded-full opacity-60 transition-opacity duration-300 group-hover:opacity-100" style={{ background: `radial-gradient(circle, rgb(${TONE_RGB[tone]} / 0.14), transparent 70%)` }} />
       <div className="relative flex items-start justify-between gap-2">
         <p className="text-xs font-semibold text-ink-mute">{label}</p>
-        {icon && <span aria-hidden className={cn('grid size-8 shrink-0 place-items-center rounded-lg', TONE_TILE[tone])}>{icon}</span>}
+        {icon && (
+          <span
+            aria-hidden className={cn('grid size-8 shrink-0 place-items-center rounded-lg', !(paletteSeed != null && tone === 'default') && TONE_TILE[tone], paletteSeed == null && tone === 'default' && 'auto-tile')}
+            style={paletteSeed != null && tone === 'default' ? { background: palette(paletteSeed).bg, color: palette(paletteSeed).fg } : tone === 'default' ? autoPalette(label) : undefined}
+          >{icon}</span>
+        )}
       </div>
       <p className={cn('relative mt-1 text-[1.75rem] font-semibold leading-tight tracking-tight', tone === 'default' ? 'text-ink' : { done: 'text-ok-700', warn: 'text-warn-700', danger: 'text-danger-700' }[tone])}>
         {typeof value === 'number' ? <AnimatedNumber value={value} format={format} /> : value}

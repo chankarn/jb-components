@@ -47,7 +47,7 @@ export function PillSwitch({
       </span>
       <span
         className={cn(
-          'relative flex size-6 items-center justify-center rounded-full bg-brand-600 text-white shadow-sm',
+          'relative flex size-6 items-center justify-center rounded-full bg-ctl-sel text-ctl-sel-on shadow-sm',
           animate && 'transition-transform duration-300',
           index === 1 ? 'translate-x-8' : 'translate-x-0',
         )}

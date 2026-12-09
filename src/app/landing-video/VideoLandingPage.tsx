@@ -29,7 +29,7 @@ export function VideoLandingPage() {
         onDark
         brand={{ name: 'Bloom Studio', mark: <Flower2 size={16} />, href: '#' }}
         links={[{ href: '#flowers', label: 'บริการ' }, { href: '#how', label: 'สั่งยังไง' }, { href: '#reviews', label: 'รีวิว' }]}
-        actions={<Link href="#flowers" className="inline-flex h-10 items-center justify-center gap-1.5 rounded-pill bg-brand-600 px-4 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brand-700">สั่งดอกไม้ <ArrowRight size={14} /></Link>}
+        actions={<Link href="#flowers" className="inline-flex h-10 items-center justify-center gap-1.5 rounded-pill bg-brand-600 px-4 text-sm font-semibold text-brand-on transition hover:-translate-y-0.5 hover:bg-brand-700">สั่งดอกไม้ <ArrowRight size={14} /></Link>}
       />
 
       <main>

@@ -72,7 +72,7 @@ export function Tabs<T extends string>({
         <span aria-hidden className={cn('pointer-events-none absolute top-0 h-9 rounded-lg bg-ink/[.06]', motion)}
           style={{ left: hoverBox?.left ?? 0, width: hoverBox?.width ?? 0, opacity: hoverBox ? 1 : 0 }} />
         {/* เส้นใต้แท็บที่เลือก */}
-        <span aria-hidden className={cn('pointer-events-none absolute -bottom-px h-0.5 rounded-full bg-brand-600', motion)}
+        <span aria-hidden className={cn('pointer-events-none absolute -bottom-px h-0.5 rounded-full bg-ctl-sel-edge', motion)}
           style={{ left: active?.left ?? 0, width: active?.width ?? 0, opacity: active ? 1 : 0 }} />
         {items.map((it, i) => {
           const on = it.key === value;

@@ -23,6 +23,7 @@ import { RowMenu } from '@/components/admin/RowMenu';
 import { Pencil, Trash2 } from 'lucide-react';
 import { SchedulerApp } from './scheduler/SchedulerApp';
 import { CalendarSkyline } from '@/components/charts';
+import { palette } from '@/lib/palette';
 import { BlobArt, LoginBackdrop, LoginPattern, AdminLoginBackdrop, HeroPattern } from '@/components/BlobArt';
 import { ImagePicker } from '@/components/admin/ImagePicker';
 import { OtpInput } from '@/components/OtpInput';
@@ -283,7 +284,7 @@ export function Gallery() {
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <h1 className="text-2xl font-semibold">jb-components</h1>
           <Link href="/dashboard" className="rounded-pill bg-brand-100 px-3 py-1 text-xs font-bold text-brand-link transition hover:bg-brand-200">Dashboard →</Link>
-          <Link href="/demo/login" className="rounded-pill bg-brand-600 px-3 py-1 text-xs font-bold text-white transition hover:bg-brand-700">ตัวอย่างแอป (login → หลังบ้าน) →</Link>
+          <Link href="/demo/login" className="rounded-pill bg-brand-600 px-3 py-1 text-xs font-bold text-brand-on transition hover:bg-brand-700">ตัวอย่างแอป (login → หลังบ้าน) →</Link>
           <Link href="/landing" className="rounded-pill bg-ink px-3 py-1 text-xs font-bold text-paper transition hover:opacity-90">ตัวอย่างหน้าบ้าน (landing) →</Link>
           <Link href="/landing-video" className="rounded-pill bg-ink/[0.07] px-3 py-1 text-xs font-bold text-ink transition hover:bg-ink/[0.12]">landing วิดีโอเลื่อนตาม →</Link>
         </div>
@@ -312,10 +313,44 @@ export function Gallery() {
           <div className="flex flex-wrap items-center gap-3 text-sm">
             <span className="text-ink">ink</span><span className="text-ink-soft">ink-soft</span><span className="text-ink-mute">ink-mute</span>
             <span className="text-brand-link">brand-link</span>
-            <span className="rounded-pill bg-brand-600 px-3 py-1 text-white">brand-600 + white</span>
+            <span className="rounded-pill bg-brand-600 px-3 py-1 text-brand-on">brand-600 + white</span>
             <span className="rounded-card bg-paper px-3 py-1">paper</span>
             <span className="rounded-card border border-ink/10 bg-surface px-3 py-1 shadow-lift">surface</span>
           </div>
+        </div>
+      </Section>
+
+      <Section title="พาเลต (สีหมวดหมู่ · ธีมพาสเทล)">
+        <div className="space-y-4">
+        <p className="text-sm text-ink-mute">แต่ละรายการได้สีประจำตัวจากพาเลต 6 ช่อง (ตาม seed — ค่าเดิมได้สีเดิม) แยกจากสีของปุ่ม · ลองเลือก &quot;พาเลตหลายสี&quot; ในแผงสี CI ด้านบน: ชิป แท็ก กรอบไอคอนการ์ด และ Avatar ทั้งหน้าจะได้สีพาเลตเอง</p>
+        <div className="flex flex-wrap gap-2">
+          {['แบรนดิ้ง', 'โลโก้', 'แพ็กเกจ', 'บรรณาธิการ', 'เว็บไซต์', 'โมชัน'].map((c, i) => <Chip key={c} tone="palette" seed={i}>{c}</Chip>)}
+        </div>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {[['Kakure', 'แบรนดิ้ง'], ['Usagi Books', 'โลโก้ / VI'], ['HARE', 'แพ็กเกจ']].map(([name, kind], i) => (
+            <div key={name} className="rounded-card border border-ink/10 bg-surface p-3">
+              <div className="grid h-28 place-items-center rounded-2xl" style={{ background: palette(i + 2).bg }}>
+                <span className="size-16 rounded-[45%_55%_50%_50%/55%_45%_55%_45%]" style={{ background: palette(i + 2).solid }} />
+              </div>
+              <p className="mt-2 text-sm font-semibold text-ink">{name}</p>
+              <p className="text-xs text-ink-mute">{kind}</p>
+            </div>
+          ))}
+        </div>
+        <ul className="divide-y divide-ink/[0.06] rounded-card border border-ink/10 bg-surface px-4">
+          {[['2026-05-01', 'วันหยุดยาวเดือนพฤษภาคม'], ['2026-04-15', 'ปรับปรุงหน้าเว็บไซต์ใหม่'], ['2026-03-01', 'นิทรรศการ "กลม สามเหลี่ยม สี่เหลี่ยม"']].map(([d, t], i) => (
+            <li key={d} className="flex items-center gap-3 py-3 text-sm">
+              <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: palette(i + 2).solid }} />
+              <span className="w-24 shrink-0 tabular-nums text-ink-mute">{d}</span>
+              <span className="text-ink">{t}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="grid gap-3 sm:grid-cols-3">
+          <StatCard label="โปรเจกต์" value={48} icon={<Folder size={16} />} palette={0} />
+          <StatCard label="ลูกค้า" value={21} icon={<User size={16} />} palette={2} />
+          <StatCard label="งานค้าง" value={5} icon={<Clock size={16} />} palette={3} />
+        </div>
         </div>
       </Section>
 
@@ -1053,10 +1088,10 @@ export function Gallery() {
 
       <Section title="เส้นเชื่อมไหล (.flow-line) — ชี้เมาส์ที่เส้น">
         <div className="flow-chain flex items-center py-4">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 font-bold text-white">1</span>
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 font-bold text-brand-on">1</span>
           <span className="flow-line mx-1 h-0.5 flex-1" />
           <span className="flow-head h-0 w-0 border-y-[6px] border-l-[9px] border-y-transparent" />
-          <span className="ml-1 flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 font-bold text-white">2</span>
+          <span className="ml-1 flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 font-bold text-brand-on">2</span>
         </div>
       </Section>
 
@@ -1140,7 +1175,7 @@ export function Gallery() {
 
           <div className="rounded-2xl border border-dashed border-ink/15 p-4">
             <div className="flex flex-wrap items-center gap-3">
-              <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-pill bg-brand-600 px-4 text-xs font-semibold text-white transition hover:bg-brand-700 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500/50">
+              <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-pill bg-brand-600 px-4 text-xs font-semibold text-brand-on transition hover:bg-brand-700 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500/50">
                 <Plus size={14} /> ลองไฟล์จากเครื่อง (รูป/คลิป)
                 <input
                   type="file" accept="image/*,video/*" multiple className="sr-only"

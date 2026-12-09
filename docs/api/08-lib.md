@@ -213,7 +213,7 @@ toast.promise(save(), { loading: 'กำลังบันทึก…', success
 ## `@/lib/ci-theme`
 
 ```ts
-import { parseHex, toHex, rgbToOklch, oklchToRgb, contrast, brandScale, harmonize, ciTheme, ciThemeCss, Oklch, BrandScale, CiInput, DEFAULT_SECONDARY, DEFAULT_DECOR } from '@/lib/ci-theme';
+import { parseHex, toHex, rgbToOklch, oklchToRgb, contrast, brandScale, harmonize, ciTheme, ciThemeCss, Oklch, BrandScale, CiInput, MAX_EXTRAS, DEFAULT_SECONDARY, DEFAULT_DECOR } from '@/lib/ci-theme';
 ```
 
 ### ฟังก์ชัน `parseHex`
@@ -273,7 +273,7 @@ harmonize(hex: string, toward: string) => string
 ### ฟังก์ชัน `ciTheme`
 
 ```ts
-ciTheme({ primary, secondary, decor, harmonize: tune }: CiInput) => { light: Record<string, string>; dark: Record<string, string>; info: { exactAt: "500" | "600"; whiteOn600: number; secondary: string; decor: string; }; }
+ciTheme({ primary, secondary, decor, harmonize: tune, paper, ink, extras, accentLed }: CiInput) => { light: Record<string, string>; dark: Record<string, string>; info: { exactAt: "500" | "600"; whiteOn600: number; darkLifted: boolean; accentLed: boolean; secondary: string; decor: string; extras: string[]; }; }
 ```
 
 ### ฟังก์ชัน `ciThemeCss`
@@ -282,7 +282,7 @@ CSS ที่ทับตัวแปรของ globals.css · ใช้ !impo
 ธีมมืดมี selector ที่เจาะจงกว่า จึงชนะกฎของธีมสว่างในกลุ่ม !important ด้วยกัน
 
 ```ts
-ciThemeCss(theme: { light: Record<string, string>; dark: Record<string, string>; info: { exactAt: "500" | "600"; whiteOn600: number; secondary: string; decor: string; }; }) => string
+ciThemeCss(theme: { light: Record<string, string>; dark: Record<string, string>; info: { exactAt: "500" | "600"; whiteOn600: number; darkLifted: boolean; accentLed: boolean; secondary: string; decor: string; extras: string[]; }; }) => string
 ```
 
 ### type `Oklch`
@@ -312,14 +312,39 @@ type BrandScale = {
   exactAt: '500' | '600';
   /** contrast ของตัวหนังสือขาวบน 600 */
   whiteOn600: number;
+  /** สีหลักมืดมาก (ดำ กรมท่า) → ธีมมืดยกปุ่มให้สว่างขึ้น ไม่งั้นปุ่มจมหายไปกับพื้นมืด */
+  darkLifted: boolean;
 };
 ```
 
 ### type `CiInput`
 
 ```ts
-type CiInput = { primary: string; secondary?: string; decor?: string; harmonize?: boolean };
+type CiInput = {
+  primary: string;
+  secondary?: string;
+  decor?: string;
+  harmonize?: boolean;
+  /** สีพื้นหลังทั้งหน้า (โหมดสว่าง) เช่น ครีม #F7F3EF · ธีมมืดได้พื้นมืดอมเฉดเดียวกัน · ไม่ใส่ = ตามระบบ (หรือย้อมจากสีหลักเมื่อ harmonize) */
+  paper?: string;
+  /** สีตัวหนังสือหลัก (โหมดสว่าง) · ink-soft/ink-mute สร้างให้โดยคุมคอนทราสต์บนพื้น · ธีมมืดได้ตัวหนังสือสว่างอมเฉดเดียวกัน */
+  ink?: string;
+  /** สีตกแต่งเพิ่ม (สีที่ 4 ขึ้นไป สูงสุด 4 สี) → --accent3-500 … --accent6-500 (คลาส bg-accent-3 … bg-accent-6) */
+  extras?: string[];
+  /**
+   * สีเติม (brand-fill: แถบความคืบหน้า ตัวเลื่อน แถบ toast ลวดลาย BlobArt) ใช้สีรองแทนสีหลัก
+   * ไม่ใส่ = อัตโนมัติ (เปิดเมื่อสีหลักไม่มีเฉดสี เช่น ดำ เทา — ไม่งั้นแถบ/ลวดลายเป็นดำทึบ) · ส่วนพื้นเน้นยังเป็นเฉดของสีหลัก
+   * สีหลากหลายของแต่ละรายการมาจากพาเลต (`lib/palette`) ไม่ใช่จากตัวเลือกนี้
+   */
+  accentLed?: boolean;
+};
 ```
+
+### `MAX_EXTRAS`
+
+สีตกแต่งเพิ่มได้สูงสุดกี่สี (accent-3 … accent-6)
+
+ชนิด: `4`
 
 ### `DEFAULT_SECONDARY`
 
@@ -335,7 +360,23 @@ type CiInput = { primary: string; secondary?: string; decor?: string; harmonize?
 ## `@/lib/ci-css`
 
 ```ts
-import { ciStyleCss, CiState } from '@/lib/ci-css';
+import { defaultRoles, shuffleRoles, ciStyleCss, paletteSource, paletteBrand, controlVars, paletteExtras, CiState, CONTROL_ROLES, ControlRole, ControlRoles, DEFAULT_ROLES, CardRadius, CARD_RADIUS, MIN_PALETTE, MAX_PALETTE, DEFAULT_NEUTRAL, PALETTE_PRESETS, AUTO_PALETTE_CSS } from '@/lib/ci-css';
+```
+
+### ฟังก์ชัน `defaultRoles`
+
+การจับคู่ตั้งต้นสำหรับพาเลต n สี: ใช้เฉพาะสีที่ใส่มา (วนซ้ำเมื่อมีน้อยกว่า 5) ไม่ใช้สีที่ระบบสร้างเติม
+
+```ts
+defaultRoles(n: number) => ControlRoles
+```
+
+### ฟังก์ชัน `shuffleRoles`
+
+สุ่มจับคู่ชนิด → ช่องพาเลตใหม่ (ไม่ซ้ำกันเท่าที่มีช่อง) · `n` = จำนวนสีที่ใส่มา (สุ่มเฉพาะในสีเหล่านั้น) · `rand` ส่งเข้ามาได้เพื่อทดสอบ
+
+```ts
+shuffleRoles(rand?: () => number, n?: number) => ControlRoles
 ```
 
 ### ฟังก์ชัน `ciStyleCss`
@@ -347,6 +388,41 @@ CSS ที่ทับตัวแปรสีทั้งหมด (แบร�
 
 ```ts
 ciStyleCss(s: CiState) => string | null
+```
+
+### ฟังก์ชัน `paletteSource`
+
+ที่มาของพาเลต: สีหลัก (ถ้ามีเฉดสี — ดำ/เทาไม่ใช่สีหมวดหมู่) สีรอง ตกแต่ง สีเพิ่ม แล้วสร้างเฉดที่ขาดให้ครบ 6 ช่อง
+ใช้ชุดเดียวกันทั้งสองโหมด (paletteVars แปลงบทบาทของโหมดมืดเอง)
+
+```ts
+paletteSource(primary: string, rest: string[]) => string[]
+```
+
+### ฟังก์ชัน `paletteBrand`
+
+สเกลแบรนด์ของโหมดพาเลตจากสีแรก (ไม่มีดำ): ปุ่ม/ช่องที่ติ๊ก (600) = สีนั้นตามที่ใส่ ตัวหนังสือบนปุ่ม (brand-on) = สีตัวหนังสือหรือขาว แล้วแต่อันไหนอ่านง่ายกว่า
+เส้นขอบ/วงโฟกัส/จุด radio (500) = เฉดเข้มของสีเดียวกัน (≥ 3:1 บนพื้นขาว) · ลิงก์ = เฉดเข้มที่อ่านได้ · พื้นเน้น 50–300 = เฉดอ่อน
+
+```ts
+paletteBrand(hex: string, ink: string) => { light: Record<string, string>; dark: Record<string, string>; }
+```
+
+### ฟังก์ชัน `controlVars`
+
+สีของตัวควบคุมหนึ่งชนิดจากสีพาเลตหนึ่งสี: พื้น = สีนั้น · hover = เข้มขึ้นนิด · on = สีตัวหนังสือหรือขาว (อันที่อ่านง่ายกว่า) · edge = เฉดเข้ม ≥ 3:1
+
+```ts
+controlVars(role: "switch" | "fill" | "btn" | "check" | "sel", hex: string, ink: string, mode: "dark" | "light") => Record<string, string>
+```
+
+### ฟังก์ชัน `paletteExtras`
+
+ส่วนที่เหลือของโหมดพาเลตที่ไม่ใช่ตัวควบคุม: ลิงก์ = สีตัวหนังสือ (ดำได้แค่ตัวหนังสือ) · วงโฟกัส/ขอบเน้น (brand-500) + พื้นเน้นอ่อน (brand-50…300)
+= สีของ "ที่ถูกเลือก" · heatmap / วงความคืบหน้า = สีของแถบ · `link` = ค่า "R G B" ของตัวหนังสือในโหมดนั้น
+
+```ts
+paletteExtras(sel: string, fill: string, link: string, mode: "dark" | "light") => Record<string, string>
 ```
 
 ### type `CiState`
@@ -361,8 +437,83 @@ type CiState = {
   harmonize: boolean;
   /** false = ใช้สีตั้งต้นของระบบ (globals.css) */
   active: boolean;
-};
+  /** สีพื้นหลังทั้งหน้า (ไม่ใส่ = ตามระบบ) */
+  paper?: string;
+  /** สีตัวหนังสือหลัก (ไม่ใส่ = ตามระบบ) */
+  ink?: string;
+  /** ให้สีรองเป็นสีเน้น (พื้นเน้นอ่อน + สีเติม) · ไม่ใส่ = อัตโนมัติ (เปิดเมื่อสีหลักเป็นดำ/เทา) */
+  accentLed?: boolean;
+  /**
+   * 'brand' (ตั้งต้น) = สีหลัก + สีรอง + ตกแต่ง (`colors`) · ทั้งแอปเป็นเฉดของสีหลัก
+   * 'palette' = ไม่มีสีหลัก: พาเลตหลายสี (`palette` อย่างน้อย 3) กระจายไปตามคอมโพเนนต์เอง · ปุ่ม/ช่องติ๊ก/สวิตช์ = สีแรกของพาเลต
+   *   ตัวหนังสือบนปุ่มเป็นสีเข้ม (`ink`) · ไม่มีส่วนไหนเป็นดำนอกจากตัวหนังสือ
+   */
+  mode?: 'brand' | 'palette';
+  /** โหมดพาเลต: ชุดสี 3–6 สี (ลำดับแรก = สีเติมของแถบความคืบหน้า/ตัวเลื่อน) */
+  palette?: string[];
+  /** โหมดพาเลต: ชนิดตัวควบคุม → ช่องพาเลต 1–6 (ชนิดเดียวกันสีเดียวกันทุกตัว) · ไม่ใส่ = DEFAULT_ROLES · ปุ่ม "สุ่มใหม่" ในแผงสลับให้ */
+  roles?: Partial<ControlRoles>;
+  /** พื้นหลัง/ตัวหนังสือของโหมดที่ไม่ได้ใช้อยู่ (เก็บไว้ตอนสลับโหมด ไม่ให้พื้นของโหมดหนึ่งค
+// …
 ```
+
+### `CONTROL_ROLES`
+
+ชนิดตัวควบคุมที่ได้สีของตัวเองในโหมดพาเลต
+
+ชนิด: `readonly [{ readonly key: "btn"; readonly name: "ปุ่มหลัก"; }, { readonly key: "check"; readonly name: "ช่องติ๊ก / radio"; }, { readonly …`
+
+### type `ControlRole`
+
+```ts
+type ControlRole = (typeof CONTROL_ROLES)[number]['key'];
+```
+
+### type `ControlRoles`
+
+```ts
+type ControlRoles = Record<ControlRole, number>;
+```
+
+### `DEFAULT_ROLES`
+
+ชนิด: `ControlRoles`
+
+### type `CardRadius`
+
+```ts
+type CardRadius = 'default' | 'soft' | 'round';
+```
+
+### `CARD_RADIUS`
+
+ชนิด: `Record<CardRadius, { px: number; name: string; }>`
+
+### `MIN_PALETTE`
+
+โหมดพาเลตต้องมีอย่างน้อยกี่สี (น้อยกว่านี้ไม่หลากพอ) และมากสุดกี่สี (= จำนวนช่องพาเลต)
+
+ชนิด: `3`
+
+### `MAX_PALETTE`
+
+ชนิด: `6`
+
+### `DEFAULT_NEUTRAL`
+
+ชนิด: `"#111111"`
+
+### `PALETTE_PRESETS`
+
+ชุดพาเลตสำเร็จรูป (โหมดพาเลต) — paper/ink ใส่ให้เข้าชุด
+
+ชนิด: `{ key: string; name: string; palette: string[]; neutral: string; paper?: string \| undefined; ink?: string \| undefined; }[]`
+
+### `AUTO_PALETTE_CSS`
+
+คอมโพเนนต์ใส่คลาส auto-* + ตัวแปร --auto-* (ช่องพาเลตตาม seed) ไว้เสมอ · กฎนี้มีเฉพาะโหมดพาเลต จึงไม่มีผลกับโหมดสีหลัก
+
+ชนิด: `"body .auto-tile { background: rgb(var(--auto-bg)) !important; color: rgb(var(--auto-fg)) !important; }\nbody .auto-dot { background: rgb…`
 
 
 ## `@/lib/ci-store`

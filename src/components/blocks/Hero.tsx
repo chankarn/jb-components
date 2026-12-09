@@ -63,7 +63,7 @@ export function Hero({
           href={badge.href ?? '#'} {...fade(0)}
           className="group inline-flex items-center gap-2 rounded-pill bg-surface/80 py-1 pl-1 pr-3 text-xs font-medium text-ink-soft shadow-[0_0_0_1px_rgb(var(--ink)/0.08)] backdrop-blur transition hover:shadow-[0_0_0_1px_rgb(var(--brand-500)/0.4)]"
         >
-          {badge.tag && <span className="rounded-pill bg-gradient-to-r from-brand-500 to-brand-700 px-2 py-0.5 text-[11px] font-bold text-white">{badge.tag}</span>}
+          {badge.tag && <span className="brand-mark rounded-pill bg-gradient-to-r from-brand-500 to-brand-700 px-2 py-0.5 text-[11px] font-bold text-brand-on">{badge.tag}</span>}
           {badge.label}
           <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
         </motion.a>
@@ -199,7 +199,7 @@ export function ProductMock({ className }: { className?: string }) {
             <div className="hidden rounded-xl bg-surface p-3 shadow-[0_0_0_1px_rgb(var(--ink)/0.05)] sm:block">
               <p className="text-xs font-semibold text-ink-soft">รายสัปดาห์</p>
               <div className="mt-3 flex h-32 items-end gap-1.5">
-                {bars.map((b, i) => <span key={i} className={cn('flex-1 rounded-t-md', i === 5 ? 'bg-brand-500' : 'bg-ink/10')} style={{ height: `${b}%` }} />)}
+                {bars.map((b, i) => <span key={i} className={cn('flex-1 rounded-t-md', i === 5 ? 'bg-brand-fill' : 'bg-ink/10')} style={{ height: `${b}%` }} />)}
               </div>
             </div>
           </div>

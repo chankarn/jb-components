@@ -73,7 +73,7 @@ export function LoginForm() {
         className="relative w-full max-w-[26rem] rounded-[28px] bg-surface/95 p-7 shadow-[0_30px_80px_-24px_rgb(0_0_0/0.35),0_0_0_1px_rgb(var(--ink)/0.06)] backdrop-blur sm:p-9"
       >
         <div className="mb-7 flex flex-col items-center text-center">
-          <span className="mb-4 grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-[0_12px_28px_-10px_rgb(var(--brand-600)/0.7)]">
+          <span className="brand-mark mb-4 grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-brand-on shadow-[0_12px_28px_-10px_rgb(var(--brand-600)/0.7)]">
             <Milk size={26} />
           </span>
           <h1 className="text-2xl font-bold tracking-tight">เข้าสู่ระบบ</h1>

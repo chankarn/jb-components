@@ -26,10 +26,14 @@ import { Card, Button, Chip, Field, Input, Textarea, Progress, Empty, Skeleton, 
 
 ### `Chip`
 
+ป้ายเล็ก · `tone="palette"` = สีจากพาเลตตาม `seed` (หมวด/แท็ก/ประเภท — ค่าเดิมได้สีเดิมเสมอ · ไม่ใส่ seed ใช้ข้อความในชิป)
+ห้ามใช้ palette แทนสถานะ (สำเร็จ/ผิดพลาด) — ใช้ `done` หรือ StatusBadge
+
 
 | prop | ชนิด | ค่าตั้งต้น | คำอธิบาย |
 |---|---|---|---|
-| `tone` | `"dark" \| "brand" \| "mute" \| "done"` | `'brand'` |  |
+| `tone` | `"dark" \| "brand" \| "mute" \| "done" \| "palette"` | `'brand'` |  |
+| `seed` | `string \| number` |  |  |
 
 และรับ props มาตรฐานของ element HTML ด้านในได้ทั้งหมด (`className`, `onClick`, `disabled`, `aria-*` ฯลฯ)
 
@@ -527,7 +531,7 @@ TagInput: พิมพ์แล้วกด Enter หรือ comma เป็�
 | `validate` | `((tag: string) => boolean)` |  | ตรวจแท็กก่อนเพิ่ม (เช่น รูปแบบอีเมล) · ไม่ผ่าน = ช่องสั่นพร้อมข้อความ `invalidText` |
 | `invalidText` | `string` |  |  |
 | `transform` | `((tag: string) => string)` |  | แปลงก่อนเพิ่ม เช่น ตัด # หรือทำเป็นตัวเล็ก |
-| `variant` | `"brand" \| "colorful"` | `'brand'` | `colorful` = ชิปแต่ละแท็กได้สีประจำตัว (จากชุดสีกราฟที่ตามสี CI · แท็กเดิมได้สีเดิมเสมอ) |
+| `variant` | `"brand" \| "colorful"` | `'brand'` | `colorful` = ชิปแต่ละแท็กได้สีประจำตัวจากพาเลต (ตามสี CI · แท็กเดิมได้สีเดิมเสมอ) |
 | `disabled` | `boolean` |  |  |
 | `id` | `string` |  |  |
 | `className` | `string` |  |  |
@@ -549,7 +553,7 @@ type TagInputProps = {
   invalidText?: string;
   /** แปลงก่อนเพิ่ม เช่น ตัด # หรือทำเป็นตัวเล็ก */
   transform?: (tag: string) => string;
-  /** `colorful` = ชิปแต่ละแท็กได้สีประจำตัว (จากชุดสีกราฟที่ตามสี CI · แท็กเดิมได้สีเดิมเสมอ) */
+  /** `colorful` = ชิปแต่ละแท็กได้สีประจำตัวจากพาเลต (ตามสี CI · แท็กเดิมได้สีเดิมเสมอ) */
   variant?: Variant;
   disabled?: boolean;
   id?: string;

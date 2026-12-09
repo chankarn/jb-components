@@ -81,7 +81,7 @@ export function Stepper({
                   aria-hidden
                   className={cn('absolute overflow-hidden rounded-pill bg-ink/10', vertical ? 'bottom-1 left-[15px] top-10 w-0.5' : 'left-[calc(50%+22px)] right-[calc(-50%+22px)] top-[15px] h-0.5')}
                 >
-                  <span className={cn('step-fill block size-full bg-brand-500', vertical ? 'origin-top' : 'origin-left')} data-filled={filled || undefined} data-axis={vertical ? 'y' : 'x'} />
+                  <span className={cn('step-fill block size-full bg-brand-fill', vertical ? 'origin-top' : 'origin-left')} data-filled={filled || undefined} data-axis={vertical ? 'y' : 'x'} />
                 </span>
               )}
               <Tag
@@ -96,8 +96,8 @@ export function Stepper({
                   data-state={st}
                   className={cn(
                     'step-dot relative z-[1] grid size-8 shrink-0 place-items-center rounded-full text-xs font-bold tabular-nums transition-[background-color,border-color,color,box-shadow] duration-300',
-                    st === 'done' && 'bg-brand-600 text-white',
-                    st === 'current' && 'border-2 border-brand-600 bg-surface text-brand-link',
+                    st === 'done' && 'bg-ctl-sel text-ctl-sel-on',
+                    st === 'current' && 'border-2 border-ctl-sel-edge bg-surface text-brand-link',
                     st === 'upcoming' && 'border-2 border-ink/15 bg-surface text-ink-mute',
                     st === 'error' && 'bg-danger-600 text-white',
                     Tag === 'button' && 'group-hover/step:shadow-[0_0_0_4px_rgb(var(--brand-500)/0.15)]',

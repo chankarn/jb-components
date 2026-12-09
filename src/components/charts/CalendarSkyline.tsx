@@ -153,8 +153,9 @@ export function CalendarSkyline({
     const retheme = () => {
       const cs = getComputedStyle(canvas);
       const v = (k: string, fb: RGB) => parseChannels(cs.getPropertyValue(k), fb);
-      const lo = v('--brand-100', [220, 230, 255]);
-      const hi = v('--brand-700', [30, 60, 160]);
+      // --heat-lo/hi ประกาศเป็น var(--brand-…) → getPropertyValue ได้ค่าที่แทนแล้ว
+      const lo = v('--heat-lo', [220, 230, 255]);
+      const hi = v('--heat-hi', [30, 60, 160]);
       const ink = v('--ink', [20, 20, 30]);
       const surface = v('--surface', [255, 255, 255]);
       fg = ink;

@@ -154,7 +154,7 @@ export function DropdownMenu({
                 key={n} role="menuitemcheckbox" aria-checked={item.checked} {...common}
                 onClick={() => select(item)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(item); } }}
               >
-                <span className={cn('grid size-4 shrink-0 place-items-center rounded-[5px] border-[1.5px] transition-colors', item.checked ? 'border-brand-600 bg-brand-600 text-white' : 'border-ink/30')}>
+                <span className={cn('grid size-4 shrink-0 place-items-center rounded-[5px] border-[1.5px] transition-colors', item.checked ? 'border-ctl-check bg-ctl-check text-ctl-check-on' : 'border-ink/30')}>
                   {item.checked && <Check size={11} strokeWidth={3.5} />}
                 </span>
                 {item.icon && <span className="flex shrink-0 text-ink-mute">{item.icon}</span>}

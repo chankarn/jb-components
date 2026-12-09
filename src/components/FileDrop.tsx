@@ -8,6 +8,7 @@ import { useT } from '@/lib/i18n/client';
 import { fileKind, formatBytes, validateFiles, type Rejection } from '@/lib/file-drop';
 import { shake } from '@/lib/motion-fx';
 import { MediaLightbox, type MediaItem } from './MediaLightbox';
+import { autoPalette } from '@/lib/palette';
 
 /** อัปโหลดไฟล์หนึ่งไฟล์ แล้วคืนค่าที่จะเก็บ (เช่น asset_key หรือ URL) · เรียก onProgress(0..1) ระหว่างทาง · ยกเลิกได้ผ่าน signal · โยน Error = ไม่สำเร็จ */
 export type UploadFn = (file: File, ctx: { onProgress: (ratio: number) => void; signal: AbortSignal }) => Promise<string>;
@@ -150,7 +151,9 @@ export function FileDrop({
   const open = (key: string) => { const at = gallery.findIndex((g) => g.key === key); if (preview && at >= 0) setViewing(at); };
   const thumb = (key: string, src: string | undefined, kind: keyof typeof KIND_ICON, name: string) => {
     const Icon = KIND_ICON[kind];
-    if (!src) return <span className={cn('grid size-11 shrink-0 place-items-center rounded-xl', KIND_TONE[kind])}><Icon size={20} /></span>;
+    // รูป/วิดีโอ/เสียง: โหมดพาเลตได้สีพาเลตตามชนิด · pdf/ตาราง/บีบอัด คงสีที่บอกชนิดไฟล์
+    const media = kind === 'image' || kind === 'video' || kind === 'audio';
+    if (!src) return <span className={cn('grid size-11 shrink-0 place-items-center rounded-xl', KIND_TONE[kind], media && 'auto-tile')} style={media ? autoPalette(kind) : undefined}><Icon size={20} /></span>;
     // eslint-disable-next-line @next/next/no-img-element
     const img = <img src={src} alt="" className="size-11 rounded-xl object-cover transition duration-300 group-hover/thumb:scale-105" />;
     return preview ? (
@@ -277,7 +280,7 @@ export function FileDrop({
                     </p>
                     {item.status === 'uploading' && (
                       <div className="mt-1.5 h-1 overflow-hidden rounded-pill bg-ink/8">
-                        <div className="file-progress h-full origin-left rounded-pill bg-brand-500" style={{ transform: `scaleX(${item.progress})` }} />
+                        <div className="file-progress h-full origin-left rounded-pill bg-brand-fill" style={{ transform: `scaleX(${item.progress})` }} />
                       </div>
                     )}
                   </div>

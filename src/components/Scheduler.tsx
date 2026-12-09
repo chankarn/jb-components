@@ -707,7 +707,7 @@ function DayHeader({ ymd, today, colors, lang }: { ymd: string; today: boolean; 
       <span className={cn('text-[11px] font-semibold uppercase tracking-wide', today ? 'text-brand-link' : 'text-ink-mute')}>{DAY_NAMES[lang][weekdayOf(ymd)]}</span>
       <span className={cn(
         'grid size-9 place-items-center rounded-full text-[15px] font-bold tabular-nums transition',
-        today ? 'bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-[0_8px_20px_-8px_rgb(var(--brand-600)/.8)]' : 'text-ink',
+        today ? 'bg-ctl-sel text-ctl-sel-on shadow-[0_8px_20px_-8px_rgb(var(--ctl-sel-edge)/.8)]' : 'text-ink',
       )}>{v.d}</span>
       <span className="flex h-1.5 gap-0.5">
         {colors.slice(0, 4).map((c, i) => <span key={i} className="size-1.5 rounded-full opacity-70" style={{ background: c }} />)}

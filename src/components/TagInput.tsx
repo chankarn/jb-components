@@ -6,6 +6,7 @@ import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useT } from '@/lib/i18n/client';
 import { addTags, splitTags, tagKey } from '@/lib/tags';
+import { autoPalette, paletteSlot } from '@/lib/palette';
 import { shake as shakeEl } from '@/lib/motion-fx';
 
 type Variant = 'brand' | 'colorful';
@@ -23,7 +24,7 @@ export type TagInputProps = {
   invalidText?: string;
   /** แปลงก่อนเพิ่ม เช่น ตัด # หรือทำเป็นตัวเล็ก */
   transform?: (tag: string) => string;
-  /** `colorful` = ชิปแต่ละแท็กได้สีประจำตัว (จากชุดสีกราฟที่ตามสี CI · แท็กเดิมได้สีเดิมเสมอ) */
+  /** `colorful` = ชิปแต่ละแท็กได้สีประจำตัวจากพาเลต (ตามสี CI · แท็กเดิมได้สีเดิมเสมอ) */
   variant?: Variant;
   disabled?: boolean;
   id?: string;
@@ -34,11 +35,8 @@ export type TagInputProps = {
 const SPRING = { type: 'spring' as const, stiffness: 520, damping: 26, mass: 0.7 };
 
 /** แท็กเดิม → สีเดิมเสมอ (แฮชชื่อ → ช่องสี 1–8) */
-function hue(tag: string) {
-  let h = 0;
-  for (const ch of tagKey(tag)) h = (h * 31 + ch.codePointAt(0)!) >>> 0;
-  return (h % 8) + 1;
-}
+/** แท็กเดิม (ไม่สนตัวพิมพ์/ช่องว่าง) ได้ช่องพาเลตเดิมเสมอ */
+const hue = (tag: string) => paletteSlot(tagKey(tag));
 
 /**
  * TagInput: พิมพ์แล้วกด Enter หรือ comma เป็นชิป
@@ -198,10 +196,10 @@ export function TagInput({
                 aria-description={t('tag.hint')}
                 onKeyDown={(e) => onChipKey(e, tag, i)}
                 onDoubleClick={() => { if (!disabled) setEditing(tag); }}
-                style={colorful ? { ['--tag' as string]: `var(--chart-${n})` } : undefined}
+                style={colorful ? { ['--tag-bg' as string]: `var(--pal-${n}-bg)`, ['--tag-fg' as string]: `var(--pal-${n}-fg)`, ['--tag' as string]: `var(--pal-${n}-solid)` } : autoPalette(tagKey(tag))}
                 className={cn(
                   'tag-chip group relative inline-flex h-7 max-w-full select-none items-center gap-1.5 rounded-lg pl-2.5 pr-1 font-medium outline-none transition-[background-color,box-shadow,color]',
-                  colorful ? 'border border-[rgb(var(--tag)/0.35)] bg-[rgb(var(--tag)/0.12)] text-ink' : 'bg-brand-100 text-brand-link',
+                  colorful ? 'bg-[rgb(var(--tag-bg))] text-[rgb(var(--tag-fg))]' : cn('bg-brand-100 text-brand-link', !isArmed && 'auto-tile'),
                   'focus-visible:ring-2 focus-visible:ring-brand-500/60',
                   isArmed && '!border-transparent !bg-danger-600 !text-white shadow-[0_0_0_4px_rgb(var(--danger-500)/0.2)]',
                 )}

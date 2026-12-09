@@ -182,7 +182,7 @@ function SidebarBody({ brand, nav, path, collapsed, user }: { brand: { name: str
   return (
     <>
       <Link href={brand.href ?? '/'} className={cn('flex h-16 shrink-0 items-center gap-3 px-5 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500/50', collapsed && 'justify-center px-0')}>
-        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-sm font-black text-white shadow-[0_6px_16px_-6px_rgb(var(--brand-600)/0.6)]">
+        <span className="brand-mark grid size-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-sm font-black text-brand-on shadow-[0_6px_16px_-6px_rgb(var(--brand-600)/0.6)]">
           {brand.mark ?? brand.name.slice(0, 1)}
         </span>
         {!collapsed && <span className="truncate text-[15px] font-bold tracking-tight text-ink">{brand.name}</span>}
@@ -235,13 +235,13 @@ function SidebarNav({ nav, path, collapsed, idPrefix }: { nav: NavGroup[]; path:
                         transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 500, damping: 38 }}
                       />
                     )}
-                    {active && !collapsed && <motion.span layoutId="nav-bar" aria-hidden className="absolute -left-3 top-2 h-6 w-1 rounded-r-full bg-brand-600" transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 500, damping: 38 }} />}
+                    {active && !collapsed && <motion.span layoutId="nav-bar" aria-hidden className="absolute -left-3 top-2 h-6 w-1 rounded-r-full bg-ctl-sel-edge" transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 500, damping: 38 }} />}
                     <span className="relative flex shrink-0">{item.icon}</span>
                     {!collapsed && <span className="relative min-w-0 flex-1 truncate">{item.label}</span>}
                     {item.badge != null && !collapsed && (
-                      <span className="relative rounded-pill bg-brand-600 px-1.5 py-px text-[10px] font-bold tabular-nums text-white">{item.badge}</span>
+                      <span className="relative rounded-pill bg-ctl-sel px-1.5 py-px text-[10px] font-bold tabular-nums text-ctl-sel-on">{item.badge}</span>
                     )}
-                    {item.badge != null && collapsed && <span aria-hidden className="absolute right-3 top-2 size-2 rounded-full bg-brand-600 ring-2 ring-surface" />}
+                    {item.badge != null && collapsed && <span aria-hidden className="absolute right-3 top-2 size-2 rounded-full bg-ctl-sel ring-2 ring-surface" />}
                   </Link>
                 );
                 return (

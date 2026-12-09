@@ -14,7 +14,7 @@ import { toast } from '@/components/feedback';
 
 // ปุ่มแบบลิงก์ (ห้ามซ้อน <button> ใน <a>)
 const BTN = 'inline-flex h-12 items-center justify-center gap-2 rounded-pill px-6 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60';
-const primary = `${BTN} bg-brand-600 text-white shadow-[0_10px_30px_-10px_rgb(var(--brand-600)/0.8)] hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-[0_16px_36px_-12px_rgb(var(--brand-600)/0.9)]`;
+const primary = `${BTN} bg-brand-600 text-brand-on shadow-[0_10px_30px_-10px_rgb(var(--brand-600)/0.8)] hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-[0_16px_36px_-12px_rgb(var(--brand-600)/0.9)]`;
 const secondary = `${BTN} bg-surface/80 text-ink shadow-[0_0_0_1px_rgb(var(--ink)/0.12)] backdrop-blur hover:bg-surface hover:shadow-[0_0_0_1px_rgb(var(--ink)/0.25)]`;
 
 /* ── ภาพประกอบเล็กในการ์ดจุดเด่น (UI จำลอง — สีตาม CI) ── */

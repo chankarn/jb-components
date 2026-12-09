@@ -182,7 +182,8 @@ export function Badges() {
 ```
 
 - `StatusBadge` รู้จัก: `passed completed published active resolved sent` (เขียว) · `in_progress queued open draft` (อำพัน) · `not_started archived closed skipped` (เทา) · `overdue failed suspended` (แดง + ไอคอนสำหรับ overdue) — ข้อความแปลจาก dict `badge.<status>` · สถานะอื่นแสดงข้อความดิบสีเทา → เพิ่ม tone + คำแปลใน `StatusBadge.tsx` และ `dict.th.ts`/`dict.en.ts`
-- `Chip tone`: `brand` · `dark` · `mute` · `done` — สีอื่นใส่ `className="bg-warn-50 text-warn-700"`
+- `Chip tone`: `brand` · `dark` · `mute` · `done` · `palette` (สีหมวดหมู่ตาม `seed` เช่น ชื่อหมวด/ลำดับ — ค่าเดิมได้สีเดิม · ไม่ใส่ seed ใช้ข้อความในชิป) — สีอื่นใส่ `className="bg-warn-50 text-warn-700"`
+- `StatCard` / `KpiCard` `palette={i}`: กรอบไอคอนสีจากพาเลต ให้การ์ดในแถวต่างสีกัน (ไม่ใช้กับการ์ดที่สีบอกสถานะ — ใช้ `tone`)
 - `Avatar seed` ต้องคงที่ต่อคน (id) ไม่งั้นสีเปลี่ยนทุก render
 
 ## ว่าง · โหลด

@@ -12,7 +12,7 @@ export default async function Page({ params }: { params: Promise<{ section: stri
       <EmptyState
         card title="หน้านี้ยังไม่มีในตัวอย่าง"
         description="flow ตัวอย่างมีหน้า ภาพรวม · รายการสินค้า · เพิ่ม/แก้ไขสินค้า"
-        action={<Link href="/demo/products" className="inline-flex h-10 items-center rounded-pill bg-brand-600 px-5 text-sm font-semibold text-white transition hover:bg-brand-700">ไปหน้าสินค้า</Link>}
+        action={<Link href="/demo/products" className="inline-flex h-10 items-center rounded-pill bg-brand-600 px-5 text-sm font-semibold text-brand-on transition hover:bg-brand-700">ไปหน้าสินค้า</Link>}
       />
     </div>
   );

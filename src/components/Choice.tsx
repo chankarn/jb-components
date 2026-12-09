@@ -62,9 +62,9 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(functi
         <span
           aria-hidden
           className={cn(
-            'cb-box pointer-events-none grid size-full place-items-center border-2 border-ink/25 bg-surface text-white transition-[background-color,border-color,transform] duration-200',
+            'cb-box pointer-events-none grid size-full place-items-center border-2 border-ink/25 bg-surface text-ctl-check-on transition-[background-color,border-color,transform] duration-200',
             'peer-hover:border-brand-500 peer-active:scale-90',
-            'peer-checked:border-brand-600 peer-checked:bg-brand-600 peer-indeterminate:border-brand-600 peer-indeterminate:bg-brand-600',
+            'peer-checked:border-ctl-check peer-checked:bg-ctl-check peer-indeterminate:border-ctl-check peer-indeterminate:bg-ctl-check',
             FOCUS, box,
           )}
         >
@@ -93,11 +93,11 @@ const RadioMark = React.forwardRef<HTMLInputElement, Omit<RadioProps, 'label' | 
         aria-hidden
         className={cn(
           'radio-dot pointer-events-none grid size-full place-items-center rounded-full border-2 border-ink/25 bg-surface transition-[border-color,transform] duration-200',
-          'peer-hover:border-brand-500 peer-active:scale-90 peer-checked:border-brand-600',
+          'peer-hover:border-ctl-check-edge peer-active:scale-90 peer-checked:border-ctl-check-edge',
           FOCUS,
         )}
       >
-        <span className="size-1/2 rounded-full bg-brand-600" />
+        <span className="size-1/2 rounded-full bg-ctl-check-edge" />
       </span>
     </span>
   );
@@ -160,7 +160,7 @@ export function RadioGroup({
             key={o.value}
             className={cn(
               'relative flex items-start gap-3 rounded-2xl border border-ink/15 bg-surface p-3.5 transition',
-              'has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:shadow-[0_0_0_1px_rgb(var(--brand-500))]',
+              'has-[:checked]:border-ctl-check-edge has-[:checked]:bg-ctl-check/15 has-[:checked]:shadow-[0_0_0_1px_rgb(var(--ctl-check-edge))]',
               'has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500/40',
               off ? 'cursor-not-allowed opacity-50' : 'cursor-pointer hover:border-brand-500/60',
             )}
@@ -210,7 +210,7 @@ export const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(function S
         <span
           aria-hidden
           className={cn(
-            'switch-track pointer-events-none block size-full rounded-pill bg-ink/20 transition-colors duration-200 peer-hover:bg-ink/30 peer-checked:bg-brand-600 peer-checked:peer-hover:bg-brand-700',
+            'switch-track pointer-events-none block size-full rounded-pill bg-ink/20 transition-colors duration-200 peer-hover:bg-ink/30 peer-checked:bg-ctl-switch peer-checked:peer-hover:bg-ctl-switch-hover',
             FOCUS,
           )}
         />

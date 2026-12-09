@@ -128,7 +128,7 @@ export function Slider(props: SliderProps) {
         onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}
       >
         <div ref={rail} className="relative h-1.5 w-full rounded-pill bg-ink/10">
-          <div className="slider-anim absolute inset-y-0 rounded-pill bg-brand-500" style={fill} />
+          <div className="slider-anim absolute inset-y-0 rounded-pill bg-brand-fill" style={fill} />
           {markList.map((m) => {
             const p = toPercent(m.value, min, max);
             const inFill = props.range ? m.value >= values[0] && m.value <= values[1] : m.value <= values[0];
@@ -163,7 +163,7 @@ export function Slider(props: SliderProps) {
                 <span
                   aria-hidden
                   className={cn(
-                    'size-full rounded-full border-2 border-brand-600 bg-white shadow-[0_1px_3px_rgb(0_0_0/0.2)] transition-[transform,box-shadow] duration-150',
+                    'size-full rounded-full border-2 border-ctl-fill-edge bg-white shadow-[0_1px_3px_rgb(0_0_0/0.2)] transition-[transform,box-shadow] duration-150',
                     'group-hover:shadow-[0_0_0_6px_rgb(var(--brand-500)/0.15)] group-focus-visible:shadow-[0_0_0_6px_rgb(var(--brand-500)/0.3)]',
                     drag === i && 'scale-110 shadow-[0_0_0_8px_rgb(var(--brand-500)/0.18)]',
                   )}

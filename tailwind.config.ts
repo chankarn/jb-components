@@ -7,6 +7,7 @@ import type { Config } from 'tailwindcss';
  * กติกาการใช้ `brand`
  *   500 = สีสด (#FF0000) ใช้กับไอคอน เส้น แถบความคืบหน้า พื้นที่ตกแต่ง  — ขาวบนสีนี้ได้ 4.0:1 ไม่พอสำหรับตัวหนังสือเล็ก
  *   600 = สีที่มีตัวหนังสือขาวทับ (ปุ่ม แถบหัว แท็บที่เลือก)
+ *   fill = สีเติมที่ไม่มีตัวหนังสือทับ (แถบความคืบหน้า ตัวเลื่อน) — ปกติ = 500 · ธีมสีหลักดำ/เทาใช้สีรอง
  *   link = ตัวหนังสือ/ลิงก์สีแบรนด์ (ใช้ text-brand-link ไม่ใช่ text-brand-600 เพราะ dark mode ต้องสว่างขึ้น)
  *   surface = พื้นการ์ด/ช่องกรอก (แทน bg-white)
  */
@@ -23,7 +24,7 @@ export default {
       // ต้นทางใช้ `/8` (bg-ink/8, border-ink/8 …) แต่สเกลเริ่มต้นของ Tailwind ไม่มี 8 คลาสเหล่านั้นเลยไม่ถูกสร้าง — เพิ่มไว้ที่นี่
       opacity: { 8: '0.08' },
       colors: {
-        brand: { ...scale('brand', [50, 100, 200, 300, 400, 500, 600, 700]), link: channel('brand-link') },
+        brand: { ...scale('brand', [50, 100, 200, 300, 400, 500, 600, 700]), link: channel('brand-link'), fill: channel('brand-fill'), on: channel('brand-on') },
         // สถานะ ใช้ซ้ำทั้งหน้าบ้านและหลังบ้าน ไม่ขึ้นกับสีแบรนด์ (หลังบ้านแบรนด์เป็นฟ้า แต่ error ต้องยังเป็นแดง)
         ok: scale('ok', [50, 500, 600, 700]),
         warn: scale('warn', [50, 500, 600, 700]),
@@ -34,7 +35,15 @@ export default {
           mute: channel('ink-mute'),
         },
         // สีตกแต่ง (สีรอง/สีที่สามของ CI) ใช้กับภาพประกอบและลวดลาย ไม่ใช้กับข้อความ
-        accent: { DEFAULT: channel('accent-500'), 2: channel('accent2-500') },
+        // 3–6 = สีตกแต่งเพิ่มจาก CI (สีที่ 4 ขึ้นไป) เช่น พาสเทลชุดชิป/blob
+        accent: {
+          DEFAULT: channel('accent-500'), 2: channel('accent2-500'),
+          3: channel('accent3-500'), 4: channel('accent4-500'), 5: channel('accent5-500'), 6: channel('accent6-500'),
+        },
+        // พาเลต: bg-pal-3-bg text-pal-3-fg (ชิป/กรอบไอคอน) · bg-pal-3-solid (จุด) — เลือกช่องตาม seed ด้วย palette() ใน lib/palette
+        pal: Object.fromEntries([1, 2, 3, 4, 5, 6].flatMap((n) => ['bg', 'fg', 'solid'].map((r) => [`${n}-${r}`, channel(`pal-${n}-${r}`)]))),
+        // สีตามชนิดตัวควบคุม (ดู globals.css) — bg-ctl-btn text-ctl-btn-on · bg-ctl-check · bg-ctl-switch · bg-ctl-sel …
+        ctl: Object.fromEntries(['btn', 'btn-hover', 'btn-on', 'check', 'check-on', 'check-edge', 'switch', 'switch-hover', 'fill-edge', 'sel', 'sel-on', 'sel-edge'].map((k) => [k, channel(`ctl-${k}`)])),
         paper: channel('paper'),
         surface: channel('surface'),
         state: {
@@ -49,7 +58,7 @@ export default {
         display: ['Kanit', 'Anuphan', '"Noto Sans Thai"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
-        card: '18px',
+        card: 'var(--radius-card, 18px)',
         pill: '999px',
       },
       boxShadow: {

@@ -44,7 +44,7 @@ const PATH = Object.fromEntries(Object.entries(RADII).map(([k, v]) => [k, blobPa
 const CYCLE: Record<Shape, Shape[]> = { a: ['a', 'b', 'c', 'a'], b: ['b', 'd', 'a', 'b'], c: ['c', 'a', 'd', 'c'], d: ['d', 'c', 'b', 'd'] };
 
 export const BLOB_PALETTE = {
-  red: 'rgb(var(--brand-500))',
+  red: 'rgb(var(--brand-fill))',
   amber: 'rgb(var(--accent-500))',
   teal: 'rgb(var(--accent2-500))',
 };
@@ -493,13 +493,13 @@ function Network({ id, glow }: { id: string; glow: boolean }) {
   return (
     <>
       <defs>
-        <radialGradient id={`${id}-halo`}><stop offset="0" stopColor="rgb(var(--brand-500))" stopOpacity=".4" /><stop offset="1" stopColor="rgb(var(--brand-500))" stopOpacity="0" /></radialGradient>
+        <radialGradient id={`${id}-halo`}><stop offset="0" stopColor="rgb(var(--brand-fill))" stopOpacity=".4" /><stop offset="1" stopColor="rgb(var(--brand-fill))" stopOpacity="0" /></radialGradient>
       </defs>
       <g stroke="rgb(var(--ink))" strokeOpacity=".14" strokeWidth="1.25">
         {LINKS.map(([a, b]) => <line key={`${a}-${b}`} x1={NODES[a][0]} y1={NODES[a][1]} x2={NODES[b][0]} y2={NODES[b][1]} />)}
       </g>
       {/* สัญญาณวิ่งบนบางเส้น */}
-      <g stroke="rgb(var(--brand-500))" strokeWidth="2" strokeLinecap="round">
+      <g stroke="rgb(var(--brand-fill))" strokeWidth="2" strokeLinecap="round">
         {LINKS.filter((_, i) => i % 3 === 0).map(([a, b], i) => (
           <line key={`p${a}-${b}`} className="bf-pulse-line" x1={NODES[a][0]} y1={NODES[a][1]} x2={NODES[b][0]} y2={NODES[b][1]} pathLength={100} style={vars({ '--delay': `${-i * 1.3}s` })} />
         ))}
@@ -508,10 +508,10 @@ function Network({ id, glow }: { id: string; glow: boolean }) {
         i % 4 === 0 ? (
           <g key={i} transform={`translate(${x} ${y})`}>
             {glow && <circle className="bf-beat" r="26" fill={`url(#${id}-halo)`} style={vars({ '--delay': `${-i * 0.4}s` })} />}
-            <circle r="7" fill="rgb(var(--login-bg))" stroke="rgb(var(--brand-500))" strokeWidth="2.5" />
+            <circle r="7" fill="rgb(var(--login-bg))" stroke="rgb(var(--brand-fill))" strokeWidth="2.5" />
           </g>
         ) : (
-          <circle key={i} cx={x} cy={y} r={i % 3 === 0 ? 4.5 : 3} fill={i % 2 ? 'rgb(var(--brand-500))' : BLOB_PALETTE.teal} opacity=".75" />
+          <circle key={i} cx={x} cy={y} r={i % 3 === 0 ? 4.5 : 3} fill={i % 2 ? 'rgb(var(--brand-fill))' : BLOB_PALETTE.teal} opacity=".75" />
         )
       ))}
       <g stroke="rgb(var(--ink))" strokeOpacity=".22" strokeWidth="2" strokeLinecap="round" fill="none">
@@ -565,7 +565,7 @@ export function AdminLoginBackdrop({ variant = '3d', interactive = true }: { var
         <g transform="translate(200 -200)">
           {/* วงกลมเต็มวงที่มุม (ล้นขอบ) — parallax เลื่อนแล้วไม่เห็นช่องที่ขอบกล่อง */}
           <circle r="340" fill={flat ? tint : mix('rgb(var(--brand-300))', 45)} />
-          <circle className="bf-spin" r="250" fill="none" stroke="rgb(var(--brand-500))" strokeOpacity=".3" strokeWidth="1.5" strokeDasharray="4 8" />
+          <circle className="bf-spin" r="250" fill="none" stroke="rgb(var(--brand-fill))" strokeOpacity=".3" strokeWidth="1.5" strokeDasharray="4 8" />
           <Float amp={10} dur={9} tilt={2}>
             {flat ? <rect x="-260" y="-70" width="120" height="340" rx="60" fill={brand} transform="rotate(35 -200 100)" /> : <Capsule id={`${id}a`} tone="brand" x={-200} y={100} w={120} h={340} rot={35} />}
           </Float>

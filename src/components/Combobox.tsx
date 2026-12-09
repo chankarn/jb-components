@@ -293,7 +293,7 @@ export function Combobox(props: ComboboxProps) {
                         )}
                       >
                         {multi && (
-                          <span aria-hidden className={cn('flex size-4 shrink-0 items-center justify-center rounded-[5px] border transition-colors', isSel ? 'border-brand-600 bg-brand-600 text-white' : 'border-ink/25')}>
+                          <span aria-hidden className={cn('flex size-4 shrink-0 items-center justify-center rounded-[5px] border transition-colors', isSel ? 'border-ctl-check bg-ctl-check text-ctl-check-on' : 'border-ink/25')}>
                             {isSel && <Check size={11} strokeWidth={3.5} />}
                           </span>
                         )}

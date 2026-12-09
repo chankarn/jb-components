@@ -247,7 +247,7 @@ export function MediaThumb({ item, onOpen, className }: { item: MediaItem; onOpe
       <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
       {video ? (
         <>
-          <span aria-hidden className="absolute inset-0 m-auto grid size-12 place-items-center rounded-full bg-black/45 text-white backdrop-blur-sm transition duration-300 group-hover:scale-110 group-hover:bg-brand-600">
+          <span aria-hidden className="absolute inset-0 m-auto grid size-12 place-items-center rounded-full bg-black/45 text-white backdrop-blur-sm transition duration-300 group-hover:scale-110 group-hover:bg-brand-600 group-hover:text-brand-on">
             <Play size={20} className="ml-0.5 fill-current" />
           </span>
           {formatDuration(duration) && <span className="absolute bottom-2 right-2 rounded-md bg-black/60 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-white">{formatDuration(duration)}</span>}

@@ -2,6 +2,7 @@ import { cn } from '@/lib/utils';
 import { HelpTip } from '@/components/HelpTip';
 import { EmptyState } from '@/components/EmptyState';
 import { FieldMessage } from '@/components/FieldMessage';
+import { autoPalette, palette } from '@/lib/palette';
 
 /* ── Card ── */
 export function Card({ className, ...props }: React.ComponentProps<'div'>) {
@@ -21,8 +22,8 @@ export function Button({ className, variant = 'primary', size = 'md', ...props }
         'inline-flex items-center justify-center gap-2 rounded-pill font-semibold transition disabled:pointer-events-none disabled:opacity-40',
         size === 'md' ? 'h-12 px-6 text-sm' : 'h-9 px-4 text-xs',
         {
-          primary: 'bg-brand-600 text-white hover:bg-brand-700 disabled:bg-ink/10 disabled:text-ink-mute disabled:opacity-100',
-          dark: 'bg-ink text-paper hover:bg-ink-soft',
+          primary: 'bg-ctl-btn text-ctl-btn-on hover:bg-ctl-btn-hover disabled:bg-ink/10 disabled:text-ink-mute disabled:opacity-100',
+          dark: 'variant-dark bg-ink text-paper hover:bg-ink-soft',
           outline: 'border border-ink/15 bg-surface text-ink hover:border-brand-500 hover:text-brand-link',
           ghost: 'bg-ink/5 text-ink-soft hover:bg-ink/10',
           danger: 'bg-state-overdue text-white hover:opacity-90',
@@ -35,23 +36,35 @@ export function Button({ className, variant = 'primary', size = 'md', ...props }
 }
 
 /* ── Chip ── */
+/**
+ * ป้ายเล็ก · `tone="palette"` = สีจากพาเลตตาม `seed` (หมวด/แท็ก/ประเภท — ค่าเดิมได้สีเดิมเสมอ · ไม่ใส่ seed ใช้ข้อความในชิป)
+ * ห้ามใช้ palette แทนสถานะ (สำเร็จ/ผิดพลาด) — ใช้ `done` หรือ StatusBadge
+ */
 export function Chip({
   className,
   tone = 'brand',
+  seed,
+  style,
   ...props
-}: React.ComponentProps<'span'> & { tone?: 'brand' | 'dark' | 'mute' | 'done' }) {
+}: React.ComponentProps<'span'> & { tone?: 'brand' | 'dark' | 'mute' | 'done' | 'palette'; seed?: string | number }) {
+  const key = seed ?? (typeof props.children === 'string' || typeof props.children === 'number' ? props.children : '');
+  const pal = tone === 'palette' ? palette(key) : null;
+  // tone brand: โหมดพาเลตของ CI ให้แต่ละชิปได้สีพาเลตของตัวเอง (auto-tile) · โหมดสีหลักเป็นสีแบรนด์ตามเดิม
+  const auto = tone === 'brand' ? autoPalette(key) : null;
   return (
     <span
       className={cn(
         'inline-flex items-center whitespace-nowrap rounded-pill px-2.5 py-0.5 text-[11px] font-semibold',
         {
-          brand: 'bg-brand-100 text-brand-link',
-          dark: 'bg-ink text-paper',
+          brand: 'auto-tile bg-brand-100 text-brand-link',
+          dark: 'variant-dark bg-ink text-paper',
           mute: 'bg-ink/8 text-ink-mute',
           done: 'bg-ok-50 text-ok-700',
+          palette: '',
         }[tone],
         className,
       )}
+      style={pal ? { background: pal.bg, color: pal.fg, ...style } : auto ? { ...auto, ...style } : style}
       {...props}
     />
   );
@@ -112,7 +125,7 @@ export function Progress({ percent, className }: { percent: number; className?: 
   return (
     <div className={cn('h-2 w-full overflow-hidden rounded-pill bg-ink/8', className)}>
       <div
-        className="h-full rounded-pill bg-brand-500 transition-all"
+        className="h-full rounded-pill bg-brand-fill transition-all"
         style={{ width: `${Math.min(100, Math.max(0, percent))}%` }}
       />
     </div>

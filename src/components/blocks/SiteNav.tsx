@@ -73,7 +73,7 @@ export function SiteNav({ brand, links, actions, onDark = false, className }: {
         )}
       >
         <Link href={brand.href ?? '#'} className={cn('flex shrink-0 items-center gap-2.5 rounded-lg font-display text-lg font-semibold tracking-tight outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand-500/50', light ? 'text-white' : 'text-ink')}>
-          <span className="grid size-8 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-[0_6px_16px_-6px_rgb(var(--brand-600)/0.7)]">{brand.mark ?? brand.name[0]}</span>
+          <span className="brand-mark grid size-8 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-brand-on shadow-[0_6px_16px_-6px_rgb(var(--brand-600)/0.7)]">{brand.mark ?? brand.name[0]}</span>
           {brand.name}
         </Link>
 

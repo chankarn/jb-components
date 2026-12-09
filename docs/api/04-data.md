@@ -88,6 +88,7 @@ import { DataTable, Toolbar, FilterSelect, Pagination, SectionCard, StatCard, Ad
 | `value` **(จำเป็น)** | `string \| number` |  |  |
 | `hint` | `string` |  |  |
 | `tone` | `"danger" \| "done" \| "default" \| "warn"` | `'default'` |  |
+| `palette` | `string \| number` |  | กรอบไอคอนสีจากพาเลต (seed = ชื่อ/ลำดับของการ์ด) ให้การ์ดในแถวต่างสีกัน · ใช้เมื่อ tone เป็น default (tone สถานะชนะ) |
 | `onClick` | `(() => void)` |  |  |
 | `icon` | `ReactNode` |  |  |
 | `delta` | `number \| null` |  |  |
@@ -349,7 +350,7 @@ import { ProgressRing } from '@/components/ProgressRing';
 
 วงแหวนความคืบหน้า (SVG) — ตัวเลขกลางวง · ใช้สีแบรนด์ปัจจุบัน
 - วงเดินและตัวเลขนับขึ้นพร้อมกันตอนแสดงครั้งแรกและทุกครั้งที่ค่าเปลี่ยน (ต่อจากค่าเดิม ไม่เริ่มจาก 0 ใหม่)
-- ปลายวงไล่เฉดจาก brand-400 ไปเป็น brand-600 · ครบ 100% วงเปลี่ยนเป็นสีเขียว (ok) พร้อมวงคลื่นเด้งออกหนึ่งครั้ง
+- ปลายวงไล่เฉดจาก --ring-from ไป --ring-to (ตั้งต้น brand-400 → brand-600 · โหมดพาเลตเป็นสีของแถบ) · ครบ 100% วงเปลี่ยนเป็นสีเขียว (ok) พร้อมวงคลื่นเด้งออกหนึ่งครั้ง
 - ผู้ใช้ตั้งลดการเคลื่อนไหวในระบบ → แสดงค่าสุดท้ายทันที ไม่เล่นอนิเมชัน
 - เข้าถึงได้: role=progressbar บอกค่าจริงเสมอ (ไม่ใช่ค่าระหว่างนับ)
 `animated={false}` ปิดอนิเมชัน · `completeTone={false}` ไม่เปลี่ยนเป็นสีเขียวเมื่อครบ
@@ -483,7 +484,7 @@ import { ExpandButton } from '@/components/ExpandButton';
 | `label` **(จำเป็น)** | `string` |  |  |
 | `href` | `string` |  | มี href = ลิงก์เปิดแท็บใหม่ ไม่มี = ปุ่มที่เรียก onClick |
 | `onClick` | `(() => void)` |  |  |
-| `className` | `string` |  | ทับสีตั้งต้น (พื้น brand-600 ตัวหนังสือขาว) เช่น "bg-[#06C755] text-white" · ใช้ได้ทั่วไป ไม่ผูกกับการแชร์ |
+| `className` | `string` |  | ทับสีตั้งต้น (พื้น brand-600 ตัวหนังสือขาว) เช่น "bg-[#06C755] text-brand-on" · ใช้ได้ทั่วไป ไม่ผูกกับการแชร์ |
 | `size` | `number` | `52` | เส้นผ่านศูนย์กลางตอนหด (px) |
 | `expandedWidth` | `number` | `200` | ความกว้างตอนยืด (px) |
 
