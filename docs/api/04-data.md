@@ -314,7 +314,7 @@ import { Avatar } from '@/components/Avatar';
 ## `@/components/EmptyState`
 
 ```ts
-import { NoDataArt, EmptyState } from '@/components/EmptyState';
+import { NoDataArt, EmptyState, EmptyKind, EmptyAltArt, EmptyArt, EMPTY_ART } from '@/components/EmptyState';
 ```
 
 ### `NoDataArt`
@@ -326,18 +326,71 @@ import { NoDataArt, EmptyState } from '@/components/EmptyState';
 
 ### `EmptyState`
 
-สถานะ "ไม่มีข้อมูล": ภาพประกอบ + หัวข้อ + คำอธิบาย + ปุ่ม (ไม่บังคับ)
-size: md = ทั้งหน้า/การ์ดใหญ่ · sm = ในตาราง/กล่องเล็ก
+สถานะว่าง/ผิดปกติ: ภาพประกอบ + หัวข้อ + คำอธิบาย + ปุ่ม (ไม่บังคับ)
+- `kind` เลือกภาพและข้อความตั้งต้น (ไทย/อังกฤษตามภาษา) · ใส่ `title`/`description` เองเพื่อทับข้อความ
+- `art` เปลี่ยนเฉพาะภาพ (ข้อความยังตาม kind) — ภาพทางเลือก: slot ช่องรอการ์ด · seedling ต้นกล้า · rocket จรวด
+  · box กล่องเปิด · paper กระดาษบรรทัดแรก · blocks ตัวต่อ (ชุดเริ่มต้น)
+  · binoculars กล้องส่องทางไกล · searchbar ช่องค้นหาผลว่าง · fishing ตกปลา · funnel กรวยกรอง · map แผนที่ · tumbleweed ทะเลทราย (ชุดค้นไม่เจอ)
+  · retry หน้าต่างแจ้งผิดพลาด + ปุ่มลองใหม่ (ทางการ) · robot หุ่นยนต์เสีย · server เซิร์ฟเวอร์ไฟแดง · bug แมลงในโค้ด · link การเชื่อมต่อขาด · bandage กระดาษแปะพลาสเตอร์ · stuck แถบโหลดค้าง (ชุดโหลดไม่สำเร็จ)
+  · banner แถบแจ้งออฟไลน์ (ทางการ) · phone มือถือไม่มีสัญญาณ (ทางการ) · satellite จานดาวเทียม · island เกาะร้าง · tincan โทรศัพท์กระป๋องเชือกขาด · paperplane เครื่องบินกระดาษร่วง (ชุดออฟไลน์)
+  · denied หน้าต่างล็อก + ขอสิทธิ์ (ทางการ) · keycard บัตรแตะไม่ผ่าน (ทางการ) · rope เชือกกั้น · door ประตูล็อก · vault ตู้เซฟ · barrier ไม้กั้นทาง (ชุดไม่มีสิทธิ์)
+  · browser หน้า 404 ในเบราว์เซอร์ (ทางการ) · sitemap แผนผังหน้าหาย (ทางการ) · ufo ยูเอฟโอดูดหน้า · deadend ทางตัน · maze เขาวงกต · ghost ผีน้อย (ชุดไม่พบหน้า)
+  · allclear รายการติ๊กครบ (ทางการ) · inbox กล่องจดหมายว่าง (ทางการ) · trophy ถ้วยรางวัล · summit ปักธงยอดเขา · party ฉลอง · coffee พักกาแฟ (ชุดทำครบแล้ว)
+  · panel กล่องแจ้งเตือนว่าง (ทางการ) · lockscreen จอล็อกห้ามรบกวน (ทางการ) · mailbox ตู้จดหมายว่าง · zen สวนเซน · beach ชายหาด · paperboat เรือกระดาษ (ชุดไม่มีการแจ้งเตือน)
+  · table ตารางว่าง (ทางการ) · chart กราฟว่าง (ทางการ) · drawer ลิ้นชักว่าง · shelf ชั้นวางว่าง (เหลือรอยของที่เคยวาง) · fishbowl โหลปลาไม่มีปลา · nest รังนกว่าง (ชุดไม่มีข้อมูล)
+  (หรือใส่ชื่อ kind อื่นเพื่อยืมภาพก็ได้)
+  แนะนำเลือกภาพเดียวต่อสถานะทั้งโปรเจกต์ ไม่สลับไปมาคนละหน้า · ส่ง element เองได้ (เช่น ภาพจาก unDraw ที่แปลงสีแล้ว)
+  nodata ไม่มีข้อมูล · first ใช้ครั้งแรก (ควรมีปุ่มเพิ่ม) · search ค้น/กรองไม่เจอ · error โหลดไม่สำเร็จ (ควรมีปุ่มลองอีกครั้ง)
+  offline ไม่มีเน็ต · locked ไม่มีสิทธิ์ · notfound ไม่พบหน้า · done ทำครบแล้ว · quiet ไม่มีการแจ้งเตือน
+- size: md = ทั้งหน้า/การ์ดใหญ่ · sm = ในตาราง/กล่องเล็ก
+- ภาพใช้โทเคนสีทั้งหมด เปลี่ยนตามสี CI / โหมดพาเลต / โหมดมืดเอง
 
 
 | prop | ชนิด | ค่าตั้งต้น | คำอธิบาย |
 |---|---|---|---|
-| `title` **(จำเป็น)** | `string` |  |  |
-| `description` | `string` |  |  |
+| `kind` | `"search" \| "done" \| "error" \| "nodata" \| "first" \| "offline" \| "locked" \| "notfound" \| "quiet"` | `'nodata'` |  |
+| `art` | `ReactElement<unknown, string \| JSXElementConstructor<any>> \| EmptyArt` |  | เปลี่ยนเฉพาะภาพ — ชื่อภาพในคลัง หรือ element ที่วาดเอง (จัดขนาดเอง) · ไม่ใส่ = ภาพของ kind |
+| `title` | `string` |  | ไม่ใส่ = ข้อความตั้งต้นของ kind |
+| `description` | `string` |  | ไม่ใส่ = ข้อความตั้งต้นของ kind (เฉพาะเมื่อไม่ได้ใส่ title เอง) · ใส่ '' เพื่อไม่แสดง |
 | `action` | `ReactNode` |  |  |
 | `size` | `"md" \| "sm"` | `'md'` |  |
 | `className` | `string` |  |  |
 | `card` | `boolean` |  | ห่อด้วยการ์ด — ใช้เมื่อสถานะว่างอยู่โดดๆ บนพื้นหน้า (ถ้าอยู่ในการ์ด/ตารางอยู่แล้วไม่ต้องใส่) |
+
+### type `EmptyKind`
+
+```ts
+type EmptyKind = 'nodata' | 'first' | 'search' | 'error' | 'offline' | 'locked' | 'notfound' | 'done' | 'quiet';
+```
+
+### type `EmptyAltArt`
+
+ภาพทางเลือกที่ไม่มีข้อความตั้งต้นของตัวเอง — ใช้ผ่าน `art` คู่กับ kind ใดก็ได้
+
+```ts
+type EmptyAltArt =
+  | 'slot' | 'seedling' | 'rocket' | 'box' | 'paper' | 'blocks' // เริ่มต้น/ยังไม่มีรายการ
+  | 'binoculars' | 'searchbar' | 'fishing' | 'funnel' | 'map' | 'tumbleweed' // ค้นไม่เจอ
+  | 'retry' | 'robot' | 'server' | 'bug' | 'link' | 'bandage' | 'stuck' // โหลดไม่สำเร็จ
+  | 'banner' | 'phone' | 'satellite' | 'island' | 'tincan' | 'paperplane' // ออฟไลน์
+  | 'denied' | 'keycard' | 'rope' | 'door' | 'vault' | 'barrier' // ไม่มีสิทธิ์
+  | 'browser' | 'sitemap' | 'ufo' | 'deadend' | 'maze' | 'ghost' // ไม่พบหน้า
+  | 'allclear' | 'inbox' | 'trophy' | 'summit' | 'party' | 'coffee' // ทำครบแล้ว
+  | 'panel' | 'lockscreen' | 'mailbox' | 'zen' | 'beach' | 'paperboat' // ไม่มีการแจ้งเตือน
+  | 'table' | 'chart' | 'drawer' | 'shelf' | 'fishbowl' | 'nest';
+```
+
+### type `EmptyArt`
+
+```ts
+type EmptyArt = EmptyKind | EmptyAltArt;
+```
+
+### `EMPTY_ART`
+
+ภาพทั้งหมด (ตาม kind + ภาพทางเลือก) — ใช้เดี่ยวๆ ได้ (เช่น ในหน้า 404 ที่จัดเอง)
+
+ชนิด: `Record<EmptyArt, (p: { className?: string \| undefined; }) => ReactElement<unknown, string \| JSXElementConstructor<any>>>`
 
 
 ## `@/components/ProgressRing`

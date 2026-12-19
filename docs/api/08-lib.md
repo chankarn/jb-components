@@ -360,7 +360,7 @@ type CiInput = {
 ## `@/lib/ci-css`
 
 ```ts
-import { defaultRoles, shuffleRoles, ciStyleCss, paletteSource, paletteBrand, controlVars, paletteExtras, CiState, CONTROL_ROLES, ControlRole, ControlRoles, DEFAULT_ROLES, CardRadius, CARD_RADIUS, MIN_PALETTE, MAX_PALETTE, DEFAULT_NEUTRAL, PALETTE_PRESETS, AUTO_PALETTE_CSS } from '@/lib/ci-css';
+import { defaultRoles, shuffleRoles, ciStyleCss, paletteSource, paletteBrand, controlVars, paletteExtras, CiState, CONTROL_ROLES, ControlRole, ControlRoles, DEFAULT_ROLES, CardRadius, CARD_RADIUS, MIN_PALETTE, MAX_PALETTE, DEFAULT_NEUTRAL, BRAND_PRESETS, PALETTE_PRESETS, AUTO_PALETTE_CSS } from '@/lib/ci-css';
 ```
 
 ### ฟังก์ชัน `defaultRoles`
@@ -502,6 +502,13 @@ type CardRadius = 'default' | 'soft' | 'round';
 ### `DEFAULT_NEUTRAL`
 
 ชนิด: `"#111111"`
+
+### `BRAND_PRESETS`
+
+ชุดสำเร็จรูปของโหมดสีหลัก + สีรอง: `colors` = [หลัก, รอง, ตกแต่ง, …สีตกแต่งเพิ่ม] · paper/ink ใส่ให้เข้าชุด
+สีหลักที่สดเกินให้ตัวหนังสือขาวทับ ระบบหรี่ปุ่ม (600) ให้อ่านออกเอง — สีจริงยังใช้กับไอคอน/เส้น/แถบ (500)
+
+ชนิด: `{ key: string; name: string; colors: string[]; harmonize: boolean; paper?: string \| undefined; ink?: string \| undefined; }[]`
 
 ### `PALETTE_PRESETS`
 

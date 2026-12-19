@@ -146,7 +146,7 @@ export function ProductForm({ id }: { id?: number }) {
     );
   }
   if (editing && original === null) {
-    return <EmptyState card title="ไม่พบสินค้านี้" description="อาจถูกลบไปแล้ว หรือลิงก์ไม่ถูกต้อง" action={<Link href="/demo/products"><Button size="sm">กลับไปหน้าสินค้า</Button></Link>} />;
+    return <EmptyState kind="notfound" card title="ไม่พบสินค้านี้" description="อาจถูกลบไปแล้ว หรือลิงก์ไม่ถูกต้อง" action={<Link href="/demo/products"><Button size="sm">กลับไปหน้าสินค้า</Button></Link>} />;
   }
 
   const margin = marginPercent(form.price, form.cost);

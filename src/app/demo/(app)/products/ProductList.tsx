@@ -179,7 +179,7 @@ export function ProductList() {
 
       {data && data.total === 0 && !loading ? (
         <EmptyState
-          card title={filtered ? 'ไม่พบสินค้าที่ตรงกับตัวกรอง' : 'ยังไม่มีสินค้าในสถานะนี้'}
+          kind={filtered ? 'search' : 'first'} card title={filtered ? 'ไม่พบสินค้าที่ตรงกับตัวกรอง' : 'ยังไม่มีสินค้าในสถานะนี้'}
           description={filtered ? 'ลองเปลี่ยนคำค้นหรือล้างตัวกรอง' : undefined}
           action={filtered ? <Button size="sm" variant="outline" onClick={() => router.replace('/demo/products')}>ล้างตัวกรอง</Button> : <Link href="/demo/products/new"><Button size="sm"><Plus size={14} /> เพิ่มสินค้า</Button></Link>}
         />

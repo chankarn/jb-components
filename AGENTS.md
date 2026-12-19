@@ -29,6 +29,7 @@
 | `/landing` | `src/app/landing/LandingPage.tsx` | เว็บหน้าบ้านที่ประกอบจากบล็อก |
 | `/landing-video` | `src/app/landing-video/VideoLandingPage.tsx` | landing ที่ hero เป็นวิดีโอเล่นตามการเลื่อน (`ScrollVideoHero`) |
 | `/dashboard` | `src/app/dashboard/DashboardDemo.tsx` | กราฟทุกแบบ + KPI |
+| `/empty-states` | `src/app/empty-states/EmptyStatesShowcase.tsx` | ภาพ EmptyState ทุกแบบขนาดเต็ม (ตาม kind + ภาพทางเลือก `art`) |
 | `/scheduler` | `src/app/scheduler/**` | ปฏิทินนัด/จองทรัพยากรเต็มจอ 5 ประเภทงาน (คลินิก ช่าง ร้านเสริมสวย ห้องประชุม ตารางสอน) |
 
 บัญชีทดลองของ `/demo`: `demo@jb.dev` / `demo1234` (ข้อมูลจำลองใน localStorage)

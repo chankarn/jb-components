@@ -7,7 +7,7 @@ import { ThemeToggle, useTheme } from '@/components/ThemeProvider';
 import { CommandPalette, useCommandHotkey, type CommandItem } from '@/components/CommandPalette';
 import { Kbd, useShortcutLabel } from '@/components/Kbd';
 import { HelpTip } from '@/components/HelpTip';
-import { EmptyState } from '@/components/EmptyState';
+import { EmptyState, EMPTY_ART, type EmptyArt, type EmptyKind } from '@/components/EmptyState';
 import { MediaGallery, ZoomImage, type MediaItem } from '@/components/MediaLightbox';
 import { Button, Card, Chip, Field, Input, Textarea, Progress, Skeleton, SkeletonText, Empty } from '@/components/ui';
 import { Select } from '@/components/Select';
@@ -52,6 +52,19 @@ import { Stepper } from '@/components/Stepper';
 import { TagInput } from '@/components/TagInput';
 import { Loader, LoadingButton, LoadingOverlay, TopProgress, type LoaderVariant, type LoadingStatus } from '@/components/Loading';
 import { ArrowUp, BarChart3, Hash, LayoutDashboard, Moon, Search, Sun, AlertTriangle, CheckCircle2, Clock, Bell, Bold, ChevronDown, Copy, CreditCard, FileDown, Filter, Folder, Home, Italic, LogOut, Package, Settings, Share2, ShieldCheck, Underline, User } from 'lucide-react';
+
+/** ภาพที่การ์ด EmptyState สลับได้ (ภาพตั้งต้นของ kind + ภาพทางเลือก) */
+const ART_SETS: Partial<Record<EmptyKind, EmptyArt[]>> = {
+  nodata: ['nodata', 'table', 'chart', 'drawer', 'shelf', 'fishbowl', 'nest'],
+  first: ['first', 'slot', 'seedling', 'rocket', 'box', 'paper', 'blocks'],
+  search: ['search', 'binoculars', 'searchbar', 'fishing', 'funnel', 'map', 'tumbleweed'],
+  error: ['error', 'retry', 'robot', 'server', 'bug', 'link', 'bandage', 'stuck'],
+  offline: ['offline', 'banner', 'phone', 'satellite', 'island', 'tincan', 'paperplane'],
+  locked: ['locked', 'denied', 'keycard', 'rope', 'door', 'vault', 'barrier'],
+  notfound: ['notfound', 'browser', 'sitemap', 'ufo', 'deadend', 'maze', 'ghost'],
+  done: ['done', 'allclear', 'inbox', 'trophy', 'summit', 'party', 'coffee'],
+  quiet: ['quiet', 'panel', 'lockscreen', 'mailbox', 'zen', 'beach', 'paperboat'],
+};
 
 const SCALES: [string, string[]][] = [
   ['brand', ['50', '100', '200', '300', '400', '500', '600', '700']],
@@ -189,6 +202,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export function Gallery() {
   const [tab, setTab] = useState('all');
   const [sw, setSw] = useState<0 | 1>(0);
+  const [arts, setArts] = useState<Partial<Record<EmptyKind, EmptyArt>>>({});
   const [admin, setAdmin] = useState(false);
   const ci = useCiState().active;
   const [sel, setSel] = useState('a');
@@ -287,6 +301,7 @@ export function Gallery() {
           <Link href="/demo/login" className="rounded-pill bg-brand-600 px-3 py-1 text-xs font-bold text-brand-on transition hover:bg-brand-700">ตัวอย่างแอป (login → หลังบ้าน) →</Link>
           <Link href="/landing" className="rounded-pill bg-ink px-3 py-1 text-xs font-bold text-paper transition hover:opacity-90">ตัวอย่างหน้าบ้าน (landing) →</Link>
           <Link href="/landing-video" className="rounded-pill bg-ink/[0.07] px-3 py-1 text-xs font-bold text-ink transition hover:bg-ink/12">landing วิดีโอเลื่อนตาม →</Link>
+          <Link href="/empty-states" className="rounded-pill bg-ink/[0.07] px-3 py-1 text-xs font-bold text-ink transition hover:bg-ink/12">ภาพ EmptyState ทั้งหมด →</Link>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-2 text-sm text-ink-soft">
@@ -1164,8 +1179,27 @@ export function Gallery() {
         </div>
       </Section>
 
-      <Section title="EmptyState">
-        <EmptyState title="ยังไม่มีข้อมูล" description="เริ่มต้นด้วยการเพิ่มรายการแรก" />
+      <Section title="EmptyState (9 แบบตาม kind · การ์ดที่มีจุดใต้ภาพ ปัดเปลี่ยนภาพได้)">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {(['nodata', 'first', 'search', 'error', 'offline', 'locked', 'notfound', 'done', 'quiet'] as const).map((k) => (
+            <div key={k} className="rounded-card border border-ink/10">
+              <EmptyState
+                kind={k} size="sm"
+                art={ART_SETS[k] ? (
+                  // ภาพตั้งต้น + ภาพทางเลือก ปัด/ลากหรือกดจุดเพื่อเปลี่ยน
+                  <Carousel label={`ภาพของ EmptyState ${k}`} className="mb-2 w-full" onIndexChange={(i) => setArts((cur) => ({ ...cur, [k]: ART_SETS[k]![i] }))}>
+                    {ART_SETS[k]!.map((a) => { const A = EMPTY_ART[a]; return <A key={a} className="mx-auto w-44 text-brand-300" />; })}
+                  </Carousel>
+                ) : undefined}
+                action={k === 'first' ? <Button size="sm"><Plus size={14} /> เพิ่มรายการ</Button> : k === 'error' || k === 'offline' ? <Button size="sm" variant="outline">ลองอีกครั้ง</Button> : undefined}
+              />
+              <p className="pb-3 text-center font-mono text-[11px] text-ink-mute" aria-live={ART_SETS[k] ? 'polite' : undefined}>
+                kind=&quot;{k}&quot;{arts[k] && arts[k] !== k && <> art=&quot;{arts[k]}&quot;</>}
+              </p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-ink-mute">ภาพทางเลือก (ชุดเริ่มต้น: slot · seedling · rocket · box · paper · blocks · ชุดค้นไม่เจอ: binoculars · searchbar · fishing · funnel · map · tumbleweed · ชุดโหลดไม่สำเร็จ: retry · robot · server · bug · link · bandage · stuck · ชุดออฟไลน์: banner · phone · satellite · island · tincan · paperplane · ชุดไม่มีสิทธิ์: denied · keycard · rope · door · vault · barrier · ชุดไม่พบหน้า: browser · sitemap · ufo · deadend · maze · ghost · ชุดทำครบแล้ว: allclear · inbox · trophy · summit · party · coffee · ชุดไม่มีแจ้งเตือน: panel · lockscreen · mailbox · zen · beach · paperboat · ชุดไม่มีข้อมูล: table · chart · drawer · shelf · fishbowl · nest) ใช้กับ kind ไหนก็ได้ผ่าน <code className="font-mono">art</code> — ข้อความยังตาม kind · <Link href="/empty-states" className="font-semibold text-brand-link hover:underline">ดูภาพทั้งหมดขนาดเต็ม →</Link></p>
       </Section>
 
       <Section title="MediaLightbox · MediaGallery (รูป + วิดีโอ)">

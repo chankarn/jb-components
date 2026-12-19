@@ -59,7 +59,7 @@ MediaGallery: ตารางภาพย่อรูป+วิดีโอ ก�
 |---|---|---|---|
 | `items` **(จำเป็น)** | `MediaItem[]` |  |  |
 | `columns` | `2 \| 3 \| 4 \| 5` | `3` |  |
-| `aspect` | `string` | `'aspect-[4/3]'` |  |
+| `aspect` | `string` | `'aspect-4/3'` |  |
 | `className` | `string` |  |  |
 
 ### `ZoomImage`

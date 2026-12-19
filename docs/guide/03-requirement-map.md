@@ -85,7 +85,7 @@
 | ตัวเลขวิ่งขึ้น | `AnimatedNumber` | `c/AnimatedNumber` | |
 | ความคืบหน้า % (แถบ) | `Progress` | `c/ui` | |
 | ความคืบหน้า % (วงแหวน) | `ProgressRing` | `c/ProgressRing` | ครบ 100% เป็นสีเขียว |
-| ไม่มีข้อมูล, ค้นไม่เจอ, ยังไม่มีรายการ | `EmptyState` | `c/EmptyState` | `card` เมื่ออยู่โดดๆ · `size="sm"` ในกล่องเล็ก |
+| ไม่มีข้อมูล, ค้นไม่เจอ, ยังไม่มีรายการ, โหลดไม่สำเร็จ, ออฟไลน์, ไม่มีสิทธิ์, 404, ทำครบแล้ว, ไม่มีแจ้งเตือน | `EmptyState kind=…` | `c/EmptyState` | `kind`: nodata · first · search · error · offline · locked · notfound · done · quiet · `art` เปลี่ยนภาพ: table · chart · drawer · shelf · fishbowl · nest (ไม่มีข้อมูล) · slot · seedling · rocket · box · paper · blocks (เริ่มต้น) · binoculars · searchbar · fishing · funnel · map · tumbleweed (ค้นไม่เจอ) · retry · robot · server · bug · link · bandage · stuck (โหลดไม่สำเร็จ) · banner · phone · satellite · island · tincan · paperplane (ออฟไลน์) · denied · keycard · rope · door · vault · barrier (ไม่มีสิทธิ์) · browser · sitemap · ufo · deadend · maze · ghost (ไม่พบหน้า) · allclear · inbox · trophy · summit · party · coffee (ทำครบแล้ว) · panel · lockscreen · mailbox · zen · beach · paperboat (ไม่มีแจ้งเตือน) · `card` เมื่ออยู่โดดๆ · `size="sm"` ในกล่องเล็ก |
 | กล่องหมายเหตุ/คำเตือน/เคล็ดลับในหน้า | `InfoNote` | `c/admin/kit` | `tone`: info tip success warn danger |
 | การ์ดทั่วไป | `Card` | `c/ui` | |
 
